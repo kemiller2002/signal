@@ -142,6 +142,23 @@ let ``an unknown outcome that landed is reconciled, not imported twice`` () =
     let reopened = GroupStore.openGroup resolve groupId at group.Dataset |> run |> ok
     Assert.Equal(1, reopened.Accumulator.Accepted.Count)
 
+[<Fact>]
+let ``an unknown outcome that cannot be resolved is held for reconciliation, never resent or counted`` () =
+    let github = InMemoryStore()
+    let unresolved (provider: StorageProvider) = { provider with Reconcile = fun _ pending -> async.Return(Ok(ReconcileOutcome.StillUnknown pending)) }
+    let group = setUpOn (reshaped unresolved (backend github (fun () -> true))) AnonymousGroup GroupRecord.NoneAfterImport
+    let commitsBefore = github.State.History.Length
+    github.Arrange InMemoryFault.OutcomeUnknownLost
+    let imported = import [ anonymous 1uy Often ] group
+
+    // The batch says it needs reconciliation and names the artifact as such.
+    Assert.Equal(Intake.NeedsReconciliation, imported.Summary.Status)
+    Assert.Equal((0, 1), (imported.Summary.AcceptedCount, imported.Summary.ReconciliationRequiredCount))
+    // The outcome stayed unknown: the import is not retried (no commit landed) and nothing is accepted.
+    Assert.Equal(commitsBefore, github.State.History.Length)
+    let reopened = GroupStore.openGroup resolve groupId at group.Dataset |> run |> ok
+    Assert.Equal(0, reopened.Accumulator.Accepted.Count)
+
 // ---- ADM-060: resumable batches; offline without a queue ----------------------------------------
 
 [<Fact>]

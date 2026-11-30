@@ -536,7 +536,18 @@ the exact head green) is unchanged.
 
 ## Next action
 
-Highest-value remaining gaps, in order: administrator import UI and storage
-(WI-0011, WI-0012, WI-0013) over the existing `Import`/`Aggregation` core;
-template authoring/publication (WI-0003); flow, validation and
-recommendations (WI-0006); report data contract (WI-0009, SRPP).
+Status as of WI-0101 (2026-11-30): 74 of 183 requirement groups are `tested`,
+90 `partial`, 18 `missing`, 1 `n/a`. The 24 groups that independent
+verification (WI-0100) found partial stay partial; SEC-01 (record hash
+verified on every read, ADM-025 and ADM-046) is independently re-verified by
+mutation. Remaining work, in the order of
+`docs/modernization/EXECUTION-PLAN.md`:
+
+1. C3: refuse imports into a complete group (ARP-005, SECURITY-REVIEW SEC-02),
+   and reachability analysis for required content (ACR-008, AUT-004, ARX-010).
+2. C4: wire library-only capabilities into production paths (ADM-041,
+   ADM-054, SCS-006, SCS-007, SCS-015, ARX-013 section banks, SCS-013
+   allocation running total; ARX-002 either derive capabilities from the
+   state systems or retire the parallel models through a DF record).
+3. C5: accessibility negative tests (SCS-014, ADM-017 touch targets and zoom).
+4. C7 and C8 need owner resources and decisions (see the plan).
