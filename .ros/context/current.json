@@ -4,7 +4,7 @@
   "repository": "echelon-signal",
   "actor": "claude",
   "startedAt": "2026-08-31T18:55:58.931Z",
-  "updatedAt": "2026-11-26T01:28:47Z",
+  "updatedAt": "2026-11-30T07:23:04Z",
   "baselineDirtyPaths": [],
   "workItems": [
     {
@@ -5433,6 +5433,48 @@
         }
       },
       "completedAt": "2026-11-26T01:28:47Z"
+    },
+    {
+      "id": "WI-0101",
+      "type": "task",
+      "state": "complete",
+      "semanticState": "complete",
+      "evidence": [
+        {
+          "type": "implementation",
+          "path": "docs/requirements/implementation-gap-analysis.md"
+        },
+        {
+          "type": "tests",
+          "path": "tests/Echelon.Signal.Tests/DurableImportTests.fs"
+        }
+      ],
+      "updatedAt": "2026-11-30T07:23:04Z",
+      "telemetryExecutionIds": [
+        "EXE-20261130T071123890Z-ebd98321"
+      ],
+      "latestCheckpoint": {
+        "id": "5753d4863f2d113209d2650a",
+        "recordedAt": "2026-11-30T07:22:48Z",
+        "executionId": "EXE-20261130T071123890Z-ebd98321",
+        "repository": "echelon-signal",
+        "branch": "claude/signal-wi-0101-reverify",
+        "commit": "17d5027b82ff4ab107f595713da0831d4c5ff094",
+        "remote": {
+          "name": "origin",
+          "url": "https://github.com/kemiller2002/signal"
+        },
+        "remoteBranch": "claude/signal-wi-0101-reverify",
+        "remoteCommit": "17d5027b82ff4ab107f595713da0831d4c5ff094",
+        "summary": "Re-verified SEC-01 by mutation; added ADM-017 and ARX-008 tests; corrected rows, HANDOFF, CURRENT-STATE",
+        "nextAction": "Dispatcher review and merge; then C3 ARP-005 and reachability",
+        "verification": {
+          "status": "verified",
+          "mechanism": "git-remote-observation"
+        }
+      },
+      "completedAt": "2026-11-30T07:23:04Z",
+      "conclusion": "SEC-01 re-verified by mutation; 24 groups stay partial; counts unchanged 74/90/18"
     }
   ]
 }
