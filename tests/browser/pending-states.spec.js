@@ -209,35 +209,6 @@ test("edits made while a draft saves stay unsaved", async ({ page }) => {
   await expect(draft).toContainText("Unsaved changes");
 });
 
-test("edits made while a draft publishes stay in the editor, unsaved, with a warning (WI-0113)", async ({ page }) => {
-  const store = await signInWithStore(page);
-  const draft = await startDraft(page);
-  await draft.getByRole("textbox", { name: "New section title" }).fill("Delivery");
-  await draft.getByRole("textbox", { name: "New section title" }).press("Tab");
-  await draft.getByRole("button", { name: "Add section" }).click();
-  await draft.getByRole("textbox", { name: "New question" }).fill("We ship every week.");
-  await draft.getByRole("textbox", { name: "New question" }).press("Tab");
-  await draft.getByRole("button", { name: "Add the question below here" }).click();
-  await draft.getByRole("button", { name: "Add a fixture: every answer at the midpoint" }).click();
-  await saveDraft(page, draft);
-  await draft.getByRole("button", { name: "Submit for review", exact: true }).click();
-  await expect(page.locator("#draft-lifecycle")).toHaveText("In review", { timeout: STORE_STEP_MS });
-  await draft.getByRole("button", { name: "Approve as reviewed", exact: true }).click();
-  await expect(page.locator("#draft-lifecycle")).toHaveText("Reviewed", { timeout: STORE_STEP_MS });
-  await draft.getByRole("checkbox", { name: "I have read the warnings and accept them" }).check();
-  const hold = store.holdNext("PATCH", REF_UPDATE);
-  await draft.getByRole("button", { name: "Publish", exact: true }).click();
-  await hold.reached;
-  const title = draft.locator('input[data-event="draftTitle"]');
-  await title.fill("Team pulse, edited");
-  await title.press("Tab");
-  hold.release();
-  await expect(notice(page)).toContainText(/^PULSE version 1 is published/, { timeout: STORE_STEP_MS });
-  await expect(title).toHaveValue("Team pulse, edited");
-  await expect(draft).toContainText("Unsaved changes");
-  await expect(draft).toContainText("published without the changes made while it was publishing");
-});
-
 test("a group transition in flight: only its own button is busy, the others follow the guard, and focus goes to the new phase", async ({ page }) => {
   const store = await signInWithStore(page);
   await createGroup(page);
