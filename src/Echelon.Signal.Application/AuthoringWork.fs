@@ -44,7 +44,7 @@ let publish (env: Env) (actor: Store.Actor) (opened: Store.Opened) (draft: Draft
         match! TemplateStore.publishReviewed actor Validation.defaultPolicy acknowledged now opened draft with
         | Ok published ->
             return!
-                reloaded env now opened [ AdminApp.DraftPublished(published.SurveyId, published.Version); AdminApp.Noted(notice "SIGNAL.AUTHORING.PUBLISHED" $"{published.SurveyId} version {published.Version} is published ({published.Hash})." false) ]
+                reloaded env now opened [ AdminApp.DraftPublished(published.SurveyId, published.Version, draft); AdminApp.Noted(notice "SIGNAL.AUTHORING.PUBLISHED" $"{published.SurveyId} version {published.Version} is published ({published.Hash})." false) ]
         | Error(TemplateStore.Refused r) -> return [ ToEngine(AdminApp.Failed(notice "SIGNAL.AUTHORING.REFUSED" (refusal r) false)) ]
         | Error(TemplateStore.NotStored failure) -> return [ ToEngine(storeFailure failure) ]
     }

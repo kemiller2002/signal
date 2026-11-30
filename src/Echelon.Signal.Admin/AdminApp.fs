@@ -160,7 +160,8 @@ type Msg =
     | DefinitionSaved of ReportLibrary.Entry
     /// An export file is ready to hand over.
     | ExportReady of fileName: string * mimeType: string * data: string
-    | DraftPublished of survey: string * version: string
+    /// A draft was published as a version; `sent` is the draft as it was sent.
+    | DraftPublished of survey: string * version: string * sent: Echelon.Signal.Engine.Drafts.Draft
     | GroupUpdated of GroupSummary
     /// A group's new respondent links, absolute.
     | InvitationsIssued of group: string * links: string list
@@ -168,6 +169,11 @@ type Msg =
     /// Something worth telling the person that is not a failure.
     | Noted of Notice
     | WentOffline of reason: string
+    /// A group was created but could not be read back: one notice keeps both
+    /// facts, and `offline` carries the reason when the read failed because
+    /// the store could not be reached, so the console shows it offline too
+    /// (WI-0116). The creation is confirmed either way.
+    | GroupCreatedUnread of Notice * offline: string option
     | ConflictFound of Conflicts.Conflict
     | LocationMoved of page: Limen.Routing.PageLocation
     | ReturnRecalled of target: string option
@@ -202,6 +208,7 @@ let answer (running: Operations.Operation) (msg: Msg) : Operations.Outcome optio
     | InvitationsIssued _
     | DraftSaved _
     | DraftPublished _
+    | GroupCreatedUnread _
     | DraftDeleted _
     | DefinitionSaved _
     | ExportReady _
