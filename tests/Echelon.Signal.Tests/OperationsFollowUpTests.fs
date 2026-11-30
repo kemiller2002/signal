@@ -260,6 +260,37 @@ let ``a created group that cannot be read back is confirmed, and one notice keep
     Assert.Equal("SIGNAL.GROUP.CREATED_NOT_READ", page.Text "noticeCode")
     Assert.Contains("was created, but it could not be read back", page.Text "notice")
     Assert.Contains("Refresh to open it.", page.Text "notice")
+    // The read failed because the store could not be reached: the console
+    // is marked offline as well, with the one notice kept (WI-0116).
+    Assert.True(page.Flag "offline", page.ViewText)
+
+[<Fact>]
+let ``a created group whose read-back fails for a reason other than being offline does not mark the store offline`` () =
+    let _, _, page = withNewGroup ()
+    let model = page.Model.Value
+    let notice: AdminApp.Notice = { Code = "SIGNAL.GROUP.CREATED_NOT_READ"; Message = "created, not read"; Infrastructure = false }
+    let next, _ = AdminUpdate.update (AdminApp.GroupCreatedUnread(notice, None)) model
+    Assert.Equal(Credential.Online, next.Connectivity)
+    Assert.Equal(Some notice, next.Notice)
+    let off, _ = AdminUpdate.update (AdminApp.GroupCreatedUnread(notice, Some "unreachable")) model
+    Assert.Equal(Some notice, off.Notice)
+    Assert.True(match off.Connectivity with Credential.Degraded("unreachable", _) -> true | _ -> false)
+    Assert.Equal(Some(Operations.Operation.CreateGroup, Operations.Confirmed), (AdminUpdate.update (AdminApp.GroupCreatedUnread(notice, Some "x")) { model with Activity = (Operations.start Operations.Operation.CreateGroup model.Activity).Value }) |> fst |> fun m -> m.Activity.LastWrite)
+
+[<Fact>]
+let ``edits made while a draft publishes are kept and stay unsaved, with a warning; an unchanged draft closes`` () =
+    let ok = function Ok value -> value | Error error -> failwith $"%A{error}"
+    let sent = Authoring.start "PULSE" "Team pulse" |> ok
+    let edited = Authoring.apply (Authoring.AddSection "Focus") sent |> ok
+    let screen = { Authoring.emptyScreen with Editor = Some edited }
+    let after = Authoring.published "PULSE" "2" sent.Draft screen
+    Assert.Equal(edited.Draft, after.Editor.Value.Draft)
+    Assert.True(after.Editor.Value.Unsaved)
+    Assert.Contains("Version 2 was published without the changes", after.Problem.Value)
+    // What was sent is what the editor holds: the editor closes.
+    let clean = Authoring.published "PULSE" "2" edited.Draft screen
+    Assert.True(clean.Editor.IsNone)
+    Assert.True(clean.Problem.IsNone)
 
 [<Fact>]
 let ``a dataset lifecycle change whose reread fails is still confirmed first, and focus moves to the lifecycle heading`` () =

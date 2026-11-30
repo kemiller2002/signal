@@ -57,16 +57,19 @@ let create (env: Env) (catalog: TemplateCatalog.Loaded) (actor: Store.Actor) (op
                 // Created, then not read back: one notice keeps both facts, and
                 // it confirms the creation (SIG-VIS-PENDING-001, -002).
                 | Error failure ->
-                    let why =
+                    // Offline stays offline: the notice says the group exists, and
+                    // the console is still marked as not reaching the store (WI-0116).
+                    let why, offline =
                         match groupFailure failure with
-                        | AdminApp.Failed problem -> problem.Message
-                        | AdminApp.WentOffline reason -> reason
-                        | _ -> "it could not be read"
+                        | AdminApp.Failed problem -> problem.Message, None
+                        | AdminApp.WentOffline reason -> reason, Some reason
+                        | _ -> "it could not be read", None
 
                     return
                         [ engine (
-                              AdminApp.Noted(
-                                  notice "SIGNAL.GROUP.CREATED_NOT_READ" $"The group {GroupRecord.groupKey group} was created, but it could not be read back: {why} Refresh to open it." false
+                              AdminApp.GroupCreatedUnread(
+                                  notice "SIGNAL.GROUP.CREATED_NOT_READ" $"The group {GroupRecord.groupKey group} was created, but it could not be read back: {why} Refresh to open it." false,
+                                  offline
                               )
                           ) ]
         | _ -> return [ engine (AdminApp.Failed(notice "SIGNAL.ADMIN.TEMPLATE_UNAVAILABLE" "Choose a template from the catalog." false)) ]

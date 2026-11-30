@@ -402,7 +402,7 @@ let private apply (msg: Msg) (model: Model) : Model * Effect list =
     | DefinitionSaved entry -> { model with Builder = ReportBuilder.saved entry model.Builder }, []
     | ExportReady(name, mime, data) -> model, [ Download(name, mime, data) ]
     | DraftSaved stored -> { model with Authoring = Authoring.saved stored model.Authoring }, []
-    | DraftPublished(survey, _) -> { model with Authoring = Authoring.published survey model.Authoring }, []
+    | DraftPublished(survey, version, sent) -> { model with Authoring = Authoring.published survey version sent model.Authoring }, []
     | GroupUpdated group ->
         match model.Dataset with
         | Some dataset ->
@@ -424,6 +424,9 @@ let private apply (msg: Msg) (model: Model) : Model * Effect list =
             Connectivity = Credential.Degraded(reason, model.LastVerified)
             Notice = Some { Code = "SIGNAL.STORAGE.OFFLINE"; Message = "The data store cannot be reached. What is shown may be out of date; changes are unavailable."; Infrastructure = true } },
         []
+    | GroupCreatedUnread(notice, None) -> { model with Notice = Some notice }, []
+    | GroupCreatedUnread(notice, Some reason) ->
+        { model with Connectivity = Credential.Degraded(reason, model.LastVerified); Notice = Some notice }, []
     | ConflictFound conflict -> { model with Conflict = Some conflict }, []
     | LocationMoved page -> go (arrive (access model) model.Place page) model
     | ReturnRecalled target ->

@@ -416,10 +416,18 @@ let saved (stored: Draft) (screen: Screen) =
     | Some e when e.Draft.SurveyId = stored.SurveyId -> { screen with Editor = Some { e with Unsaved = e.Draft <> stored } }
     | _ -> screen
 
-/// After publication: the editor closes; the next edit starts from the stored draft.
-let published (survey: string) (screen: Screen) =
+/// After publication of `sent` (the draft as it was sent): the editor closes
+/// when it still holds exactly that; the next edit starts from the stored
+/// draft. An edit made while it was publishing is kept, as it is while
+/// saving: it stays in the editor, unsaved, and a problem says it is not
+/// part of the published version (WI-0113, SIG-VIS-PENDING-002).
+let published (survey: string) (version: string) (sent: Draft) (screen: Screen) =
     match screen.Editor with
-    | Some e when e.Draft.SurveyId = survey -> { screen with Editor = None }
+    | Some e when e.Draft.SurveyId = survey && e.Draft = sent -> { screen with Editor = None }
+    | Some e when e.Draft.SurveyId = survey ->
+        { screen with
+            Editor = Some { e with Unsaved = true }
+            Problem = Some $"Version {version} was published without the changes made while it was publishing. They are kept here, unsaved." }
     | _ -> screen
 
 /// After a draft was deleted: its editor closes.
