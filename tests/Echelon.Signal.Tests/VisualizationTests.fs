@@ -79,6 +79,22 @@ let ``every chart has a description, a table and non-colour encodings with enoug
     // A light colour on white would be flagged.
     Assert.True(contrast "#E69F00" "#FFFFFF" < 3.0)
 
+[<Fact>]
+let ``the accessibility check fires for each defect it names, so an always-empty check would fail`` () =
+    let good = compile (defaultSpec Bar "Section means") sections |> ok
+    let first = good.Marks.Head
+
+    // A chart whose table has lost a row.
+    Assert.Contains("TABLE_DIFFERS_FROM_CHART", accessibility { good with Table = good.Table.Tail } "#FFFFFF")
+    // A chart with no plain-language description.
+    Assert.Contains("NO_DESCRIPTION", accessibility { good with Description = " " } "#FFFFFF")
+    // A mark too light for its background.
+    let pale = { good with Marks = { first with Colour = "#E69F00" } :: good.Marks.Tail }
+    Assert.Contains($"LOW_CONTRAST:{first.Category}", accessibility pale "#FFFFFF")
+    // Marks told apart by colour alone: one pattern and symbol for every mark.
+    let same = { good with Marks = good.Marks |> List.map (fun m -> { m with Pattern = first.Pattern; Symbol = first.Symbol }) }
+    Assert.Contains("COLOUR_ONLY_DISTINCTION", accessibility same "#FFFFFF")
+
 // ---- ADM-018 / ADM-046: dashboards ------------------------------------------------------------------
 
 [<Fact>]
