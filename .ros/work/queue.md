@@ -168,3 +168,4 @@
 | WI-0150 | Upgrade Aegis 2.0.1 -> 2.0.2 (detached capture no longer blocks) | complete |  | medium |
 | WI-0151 | Upgrade to echelon-current 1.42.0 (registry authority 1.39.0 -> 1.42.0) | complete |  | medium |
 | WI-0152 | Upgrade to echelon-current 1.43.0 (Praxis 3.26.0, Arca 0.7.1) | complete |  | medium |
+| WI-0153 | Remaining gaps after WI-0101 re-verification: implement what the partial groups still lack (GroupAlreadyComplete and a production caller of Dependencies.preview for ARP-005/ADM-041/ADM-054; touch-target, zoom and forced-colors evidence for ADM-017; a state machine for ARX-008; manifest child-hash references and cross-object version checks for ADM-025/ADM-046). Groups: ACR-008 ADM-017 ADM-025 ADM-041 ADM-046 ADM-054 ANS-003 ARP-005 ARX-002 ARX-008 ARX-009 ARX-012 ARX-013 AST-002 AUT-003 AUT-004 LURL-005 SCS-002 SCS-005 SCS-006 SCS-007 SCS-013 SCS-014 SCS-015 | captured |  | medium |
