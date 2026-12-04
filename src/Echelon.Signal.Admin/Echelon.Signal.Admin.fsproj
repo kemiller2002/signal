@@ -69,6 +69,7 @@
     <Compile Include="AdminApp.fs" />
     <Compile Include="ActivityView.fs" />
     <Compile Include="RetentionScreen.fs" />
+    <Compile Include="AdminSettle.fs" />
     <Compile Include="AdminUpdate.fs" />
     <Compile Include="AdminRouteView.fs" />
     <Compile Include="AreaAuthoringView.fs" />
@@ -79,6 +80,7 @@
     <Compile Include="AdminReportView.fs" />
     <Compile Include="ReportBuilderView.fs" />
     <Compile Include="RetentionView.fs" />
+    <Compile Include="ObligationView.fs" />
     <Compile Include="AdminView.fs" />
   </ItemGroup>
 

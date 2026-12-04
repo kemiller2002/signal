@@ -76,7 +76,7 @@ let groupFailure (failure: GroupStore.GroupFailure) =
 /// saved is not checked and resent, as the provider's general sentence says:
 /// it is resumed by importing the same links again (signal#136 re-review).
 let importOutcomeUnknown =
-    "The provider did not say whether the import was saved. " + AdminView.resumeImport
+    "The provider did not say whether the import was saved. " + ObligationView.resumeImport
 
 /// The release record written after an import, whose own outcome is
 /// unknown: it says that, and nothing about the import, whose own outcome

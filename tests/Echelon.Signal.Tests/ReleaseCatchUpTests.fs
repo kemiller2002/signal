@@ -46,9 +46,9 @@ let ``accepted responses with no recorded release are held back, and the summary
     // The notice is true of it: they are not waiting for more responses.
     Assert.Equal(
         "Results show 0 responses. 2 newer response(s) can be shown, but the record of which results may be shown has not been saved. It is saved when someone who can import refreshes this dataset.",
-        AdminView.withheldNotice summary
+        ObligationView.withheldNotice summary
     )
-    Assert.DoesNotContain("until at least", AdminView.withheldNotice summary)
+    Assert.DoesNotContain("until at least", ObligationView.withheldNotice summary)
 
 [<Fact>]
 let ``a release still waiting for more responses keeps the waiting notice`` () =
@@ -62,7 +62,7 @@ let ``a release still waiting for more responses keeps the waiting notice`` () =
     Assert.False(Releases.due live)
     let summary = GroupAdmin.summary 0 None live
     Assert.Equal((1, false), (summary.Withheld, summary.ReleaseDue))
-    Assert.StartsWith("Results show 2 responses. 1 newer response(s) are held back until at least 2 have arrived", AdminView.withheldNotice summary)
+    Assert.StartsWith("Results show 2 responses. 1 newer response(s) are held back until at least 2 have arrived", ObligationView.withheldNotice summary)
 
 [<Fact>]
 let ``reading a group again records the release a failed write left owed, once`` () =
@@ -131,7 +131,7 @@ let ``a release whose write failed after an import is recorded when the dataset 
 
     // A fresh page load finds the responses accepted and held back, and
     // records what they were owed as it opens the dataset.
-    let fresh = signedInAgain browser github
+    let fresh = PageReload.signedInAgain browser github
     fresh.Event("navigate", key = $"/groups/{key}")
     Assert.Equal("2 of 10 accepted", fresh.Text "groupProgress")
     Assert.False(fresh.Flag "hasWithheld", fresh.ViewText)
