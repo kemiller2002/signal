@@ -31,6 +31,9 @@ type GroupSummary =
       /// Accepted responses not yet in what the page shows (ARX-009: released
       /// only when they cannot be singled out by difference).
       Withheld: int
+      /// Whether what is withheld is owed a release that was not recorded
+      /// (the write failed): it is not waiting for more responses (WI-0146).
+      ReleaseDue: bool
       /// The privacy minimum below which scores are suppressed.
       MinimumReportable: int
       Status: GroupLifecycle.Status

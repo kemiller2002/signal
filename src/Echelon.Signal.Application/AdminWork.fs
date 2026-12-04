@@ -12,7 +12,7 @@ open Echelon.Signal.Admin
 [<NoComparison; NoEquality>]
 type Outcome =
     | ToEngine of AdminApp.Msg
-    | DatasetReady of Store.Opened * GroupStore.OpenedGroup list * TemplateCatalog.Loaded
+    | DatasetReady of Store.Opened * (GroupStore.OpenedGroup * int) list * TemplateCatalog.Loaded
     | GroupReady of GroupStore.OpenedGroup * GroupStore.Imported option * unreconciled: int
     | RosterChanged of Store.Opened
     /// The template catalog was reread after an authoring change (WI-0073).
@@ -76,13 +76,13 @@ let groupFailure (failure: GroupStore.GroupFailure) =
 /// saved is not checked and resent, as the provider's general sentence says:
 /// it is resumed by importing the same links again (signal#136 re-review).
 let importOutcomeUnknown =
-    "The provider did not say whether the import was saved. " + AdminView.resumeImport
+    "The provider did not say whether the import was saved. " + ObligationView.resumeImport
 
 /// The release record written after an import, whose own outcome is
 /// unknown: it says that, and nothing about the import, whose own outcome
 /// is said by `importStopped` (signal#136 re-review).
 let releaseOutcomeUnknown =
-    "The provider did not say whether the record of which results may be shown was saved. Refresh to see what the store holds. If newer results are still withheld, import the same links again."
+    "The provider did not say whether the record of which results may be shown was saved. Refresh to see what the store holds: if the record is missing, a refresh by someone who can import saves it again."
 
 /// What the release record's failure says: an unknown outcome as above; any
 /// other failure as `groupFailure` says it.
@@ -130,7 +130,14 @@ let loadGroups (env: Env) (resolve: GroupRecord.TemplateResolver) (opened: Store
                     | [] -> return List.rev acc
                     | id :: rest ->
                         let! group = GroupStore.openGroup resolve id (env.Now()) opened'
-                        return! openEach opened' (group :: acc) rest
+                        // Unfinished imports are derived from the stored batch
+                        // records (WI-0126), so ones from before the page opened show.
+                        let! counted =
+                            match group with
+                            | Ok opened'' -> async { let! n = GroupAdmin.unreconciledCount (env.Now()) opened'' in return Ok(opened'', n) }
+                            | Error failure -> async.Return(Error failure)
+
+                        return! openEach opened' (counted :: acc) rest
                 }
 
             let! groups = openEach opened [] ids

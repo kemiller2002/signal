@@ -72,6 +72,19 @@ let unfinishedBatches (now: DateTimeOffset) (group: OpenedGroup) : AsyncResult<I
         return! lift found
     }
 
+/// How many of a group's stored batches did not finish, read from the batch
+/// records (WI-0126): what a dataset's open or refresh, a group's reopen and
+/// a transition show as unresolved work, the same count finalization refuses
+/// on. A batch record that cannot be read, or a store that cannot be reached,
+/// leaves the count at what could be read (none): the read's own failure is
+/// reported where the dataset or group is opened, not here.
+let unreconciledCount (now: DateTimeOffset) (group: OpenedGroup) : Async<int> =
+    async {
+        match! unfinishedBatches now group with
+        | Ok batches -> return batches.Length
+        | Error _ -> return 0
+    }
+
 /// Applies a lifecycle transition (`close`, `reopen`, `finalize`, `seal`):
 /// one commit of the lifecycle record. Returns the group as it stands after.
 let transition (actor: Store.Actor) (name: string) (now: DateTimeOffset) (group: OpenedGroup) : AsyncResult<OpenedGroup, GroupFailure> =
@@ -226,6 +239,7 @@ let summary (unreconciled: int) (imported: Imported option) (live: OpenedGroup) 
       Expected = group.Config.ExpectedCount
       Accepted = live.Accumulator.Accepted.Count
       Withheld = Releases.withheld live
+      ReleaseDue = Releases.due live
       MinimumReportable = group.Config.MinimumReportableCount
       Status = group.Lifecycle.Status
       Phase =

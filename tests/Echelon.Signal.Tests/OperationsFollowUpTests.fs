@@ -360,8 +360,11 @@ let ``after a retire, a draft opened next shows no other view's outcome beside i
     Assert.True(page.Flag "hasPersistence", page.ViewText)
     Assert.False(page.Flag "draftOutcome")
 
-    // A draft opened next: its outcome copy shows none of it.
+    // A draft opened next: its outcome copy shows none of it, and neither
+    // does the shell's persistence line (WI-0132).
     Echelon.Signal.Tests.AdminLinkTests.changed page "#/assessments"
+    Assert.False(page.Flag "hasPersistence", page.ViewText)
+    Assert.Equal("", page.Text "persistenceState")
     page.Event("newDraftSurvey", value = "PULSE")
     page.Event("newDraftTitle", value = "Team pulse")
     page.Event("startDraft")
@@ -383,15 +386,24 @@ let ``the draft's warnings are named beside their acknowledgement, from its own 
     page.Event("newQuestionPrompt", value = "We ship every week.")
     page.Event("addQuestion", key = "S1")
     Assert.True(page.Flag "draftHasWarnings", page.ViewText)
+    // Its own findings, named: a fixed expectation (WI-0136), not one derived
+    // from the same findings it is checked against.
     let warnings =
         page.Items "draftFindings"
         |> List.filter (fun f -> f["severity"].GetValue<string>() = "Warning")
         |> List.map (fun f -> f["code"].GetValue<string>())
-    let expected =
-        match warnings with
-        | [ code ] -> $"1 warning: {code}"
-        | codes ->
-            let listed = String.concat ", " codes
-            $"{codes.Length} warnings: {listed}"
-    Assert.NotEmpty(warnings)
-    Assert.Equal(expected, page.Text "draftWarningSummary")
+    Assert.Equal<string list>([ "SCORING-LOW-ITEM-COUNT" ], warnings)
+    Assert.Equal("1 warning: SCORING-LOW-ITEM-COUNT", page.Text "draftWarningSummary")
+
+[<Fact>]
+let ``the warning summary names each known code once, with how often a repeated one occurs (WI-0135, WI-0136)`` () =
+    // A fixed fixture of known codes, not findings read back from a draft.
+    Assert.Equal("", AuthoringView.warningSummary [])
+    Assert.Equal("1 warning: SIGNAL.DRAFT.ALPHA", AuthoringView.warningSummary [ "SIGNAL.DRAFT.ALPHA" ])
+    Assert.Equal("2 warnings: SIGNAL.DRAFT.ALPHA, SIGNAL.DRAFT.BETA", AuthoringView.warningSummary [ "SIGNAL.DRAFT.ALPHA"; "SIGNAL.DRAFT.BETA" ])
+    // Repeated: once each, in the order first seen, with the count of the repeats.
+    Assert.Equal("3 warnings: SIGNAL.DRAFT.ALPHA (×3)", AuthoringView.warningSummary [ "SIGNAL.DRAFT.ALPHA"; "SIGNAL.DRAFT.ALPHA"; "SIGNAL.DRAFT.ALPHA" ])
+    Assert.Equal(
+        "4 warnings: SIGNAL.DRAFT.BETA (×2), SIGNAL.DRAFT.ALPHA, SIGNAL.DRAFT.GAMMA",
+        AuthoringView.warningSummary [ "SIGNAL.DRAFT.BETA"; "SIGNAL.DRAFT.ALPHA"; "SIGNAL.DRAFT.BETA"; "SIGNAL.DRAFT.GAMMA" ]
+    )

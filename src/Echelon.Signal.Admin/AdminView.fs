@@ -14,6 +14,7 @@ open Echelon.Signal.Engine.Import
 open Echelon.Signal.Admin.Access
 open Echelon.Signal.Admin.AdminApp
 open Echelon.Signal.Admin.Routes
+open Echelon.Signal.Admin.ObligationView
 
 let private text (value: string) = Value(Text value)
 let private flag (value: bool) = Value(Flag value)
@@ -70,53 +71,6 @@ let private matches (filter: GroupFilter) (group: GroupSummary) =
     (filter.Status.IsEmpty || List.contains (statusValue group.Status) filter.Status)
     && (filter.Mode.IsEmpty || List.contains (if group.Mode = IdentifiedGroup then "identified" else "anonymous") filter.Mode)
     && (filter.Survey |> Option.forall ((=) group.SurveyIdentifier))
-
-/// The dataset's unresolved work, one item per obligation per group: two
-/// groups with the same obligation are two items, each naming its group
-/// (never merged, which would undercount).
-let obligationsOf (groups: (string * int * int) list) =
-    groups
-    |> List.collect (fun (key, unreconciled, problems) ->
-        [ if unreconciled > 0 then key, AdminState.ReconcileUnknownWrite unreconciled
-          if problems > 0 then key, AdminState.RepairCorruptRecords problems ])
-
-let private obligations (dataset: DatasetSummary) =
-    dataset.Groups |> List.map (fun g -> g.Key, g.UnreconciledBatches, g.Problems.Length) |> obligationsOf
-
-/// How an interrupted import is resumed. Batches are identified by the exact
-/// set of links they carry, so only the same links, imported again, resume
-/// one; the engine skips what it already decided and counts nothing twice.
-/// Finalizing does not reliably wait for it: a chunk whose outcome is unknown
-/// is never stored, so an import of 25 links or fewer leaves either its whole
-/// batch or nothing in the store, and `unfinishedBatches` finds nothing
-/// (signal#136 re-review).
-let resumeImport =
-    "Import exactly the same completed-survey links again to resume: Signal finishes what was interrupted, skips what it already decided and never counts a link twice. Resume before finalizing the group: finalizing does not wait for it."
-
-/// Says truthfully how far the overview's unresolved work reaches: record
-/// problems are read with the dataset, but of the page's own imports only
-/// one whose outcome is unknown is counted (AdminGroupWork.import);
-/// part-way, offline and blocked ones show only on the persistence line, and
-/// a refresh or a reopen summarises groups without any (WI-0126 would read
-/// stored batches instead).
-let noUnresolvedWork =
-    "No unresolved work found. An import that did not finish, or whose outcome Signal could not confirm, is not always listed here; when it is, only until the page is refreshed or reopened."
-
-/// Where the person goes to resolve an obligation, and what resolves it: a
-/// path through the console, never an action the console does not have.
-let obligationPath (group: string) (obligation: AdminState.Obligation) =
-    match obligation with
-    | AdminState.ReconcileUnknownWrite _ ->
-        href (Imports(group, [])),
-        "Open the group's imported surveys",
-        resumeImport
-    | AdminState.RebuildDerivedProjection ->
-        href Storage, "Open Storage", "Resolved by rebuilding the contribution index in Storage."
-    | AdminState.RepairCorruptRecords _ ->
-        href Storage,
-        "Open Storage",
-        "Resolved when the records are repaired in the store; until then they are never counted and the group cannot be finalized. Storage shows the store's verification."
-    | _ -> href Overview, "Open the overview", "Resolved outside the group's pages."
 
 let private glyph =
     function
@@ -314,10 +268,11 @@ let project (model: Model) : View =
           |> Option.map (
               obligations
               >> List.map (fun (group, o) ->
-                  let link, label, resolution = obligationPath group o
+                  let status = dataset |> Option.bind (fun d -> d.Groups |> List.tryFind (fun g -> g.Key = group)) |> Option.map _.Status |> Option.defaultValue GroupLifecycle.Collecting
+                  let text, link, label, resolution = obligationIn status group o
                   [ "key", Text $"{AdminState.obligationCode o}:{group}"
                     "code", Text(AdminState.obligationCode o)
-                    "text", Text(AdminState.describeObligation o)
+                    "text", Text text
                     "group", Text group
                     "href", Text link
                     "linkLabel", Text label
@@ -325,7 +280,7 @@ let project (model: Model) : View =
           )
           |> Option.defaultValue []
       )
-      "resumeImport", text resumeImport
+      "resumeImport", text (resumeImportFor (selected |> Option.map _.Status))
       "noUnresolvedWork", text noUnresolvedWork
       // Whether the dataset, once read, has unresolved work: the overview's
       // attention cue, and its plain "nothing unresolved" line, come from the
@@ -355,13 +310,7 @@ let project (model: Model) : View =
       "groupProgress", text (selected |> Option.map (fun g -> $"{g.Accepted} of {g.Expected} accepted") |> Option.defaultValue "")
       // ARX-009: newer responses are shown only once they cannot be singled out by difference.
       "hasWithheld", flag (selected |> Option.exists (fun g -> g.Withheld > 0))
-      "withheldNotice",
-      text (
-          selected
-          |> Option.map (fun g ->
-              $"Results show {g.Accepted - g.Withheld} responses. {g.Withheld} newer response(s) are held back until at least {g.MinimumReportable} have arrived since the last update, so no single response can be worked out by comparison.")
-          |> Option.defaultValue ""
-      )
+      "withheldNotice", text (selected |> Option.map withheldNotice |> Option.defaultValue "")
       "sections", Items(selected |> Option.map (fun g -> g.Sections |> List.map (fun (id, s) -> [ "id", Text id; "score", Text(score s) ])) |> Option.defaultValue [])
       "reportFragment", text (selected |> Option.map _.ReportFragment |> Option.defaultValue "")
       // Analysis (ADM-012, ADM-013) and lineage (ADM-020): calculated, never canonical.
@@ -431,10 +380,29 @@ let project (model: Model) : View =
                   [ "id", Text id
                     "capabilities", Text(allCapabilities |> List.filter m.Capabilities.Contains |> List.map capabilityName |> String.concat ", ") ]
                   // A row's button binds within the row (GH-113).
-                  @ ActivityView.fields activity "remove" (Operations.Operation.RemoveAdministrator id) "Remove"))
+                  @ ActivityView.fields activity "remove" (Operations.Operation.RemoveAdministrator id) "Remove…"))
           |> Option.defaultValue []
       )
       "canManageAdministrators", enabled AdminState.CanManageAdministrators
+      // Removal waits for the person to confirm (WI-0124): the account, and
+      // what it costs them, named in the confirmation.
+      "confirmingRemoveAdministrator",
+      flag (
+          can.Contains AdminState.CanManageAdministrators
+          && model.RemoveConfirm.IsSome
+          && dataset |> Option.exists (fun d -> d.Roster.Members.ContainsKey model.RemoveConfirm.Value)
+      )
+      "removeAdministratorWarning",
+      text (
+          model.RemoveConfirm
+          |> Option.map (fun id -> $"Remove {id}? The account loses every capability it holds here at once. It can be admitted again.")
+          |> Option.defaultValue ""
+      )
+      yield!
+          control
+              "confirmRemoveAdministrator"
+              (Operations.Operation.RemoveAdministrator(defaultArg model.RemoveConfirm ""))
+              "Remove administrator"
       "admitAccount", text model.Admit.Account
       yield! control "admit" Operations.Operation.Admit "Admit"
       "canRepairIndex", enabled AdminState.CanRepairIndex

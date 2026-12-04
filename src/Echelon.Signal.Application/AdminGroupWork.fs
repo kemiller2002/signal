@@ -11,6 +11,22 @@ open Echelon.Signal.Application.AdminWork
 
 let private engine msg = ToEngine msg
 
+/// Records the releases the groups are owed (WI-0146), one after another on
+/// this thread (see `loadGroups`); a failure leaves its group as read and says
+/// why, once the dataset is shown.
+let private catchUpReleases (actor: Store.Actor) (now: DateTimeOffset) (groups: (GroupStore.OpenedGroup * int) list) =
+    let rec each acc failures remaining =
+        async {
+            match remaining with
+            | [] -> return List.rev acc, List.rev failures
+            | (group, unreconciled) :: rest ->
+                match! Releases.catchUp actor now group with
+                | Ok caught -> return! each ((caught, unreconciled) :: acc) failures rest
+                | Error failure -> return! each ((group, unreconciled) :: acc) (engine (releaseStopped failure) :: failures) rest
+        }
+
+    each [] [] groups
+
 /// Opens a dataset, its template catalog and its groups.
 let openDataset (env: Env) (previous: TemplateCatalog.Loaded) (backend: Store.Backend) (config: Deployment.DeploymentConfig) (actor: Store.Actor) (pinned: string option) (datasetId: string) (now: DateTimeOffset) =
     async {
@@ -29,7 +45,10 @@ let openDataset (env: Env) (previous: TemplateCatalog.Loaded) (backend: Store.Ba
             let! snapshots = ReportWork.load now opened
 
             match! loadGroups env (TemplateCatalog.resolver catalog) opened with
-            | Ok groups -> return DatasetReady(opened, groups, catalog) :: catalogFailure @ snapshots
+            | Ok groups ->
+                // A refresh also records a release an earlier import could not (WI-0146).
+                let! groups, releaseFailures = catchUpReleases actor now groups
+                return DatasetReady(opened, groups, catalog) :: catalogFailure @ snapshots @ releaseFailures
             | Error failure -> return [ DatasetReady(opened, [], catalog); engine (groupFailure failure) ] @ catalogFailure @ snapshots
     }
 
@@ -76,10 +95,19 @@ let create (env: Env) (catalog: TemplateCatalog.Loaded) (actor: Store.Actor) (op
     }
 
 /// Rereads a group.
-let reopen (catalog: TemplateCatalog.Loaded) (group: GroupStore.OpenedGroup) (now: DateTimeOffset) =
+let reopen (catalog: TemplateCatalog.Loaded) (actor: Store.Actor) (group: GroupStore.OpenedGroup) (now: DateTimeOffset) =
     async {
         match! GroupStore.openGroup (TemplateCatalog.resolver catalog) group.Config.Group now group.Dataset with
-        | Ok fresh -> return [ GroupReady(fresh, None, 0) ]
+        | Ok fresh ->
+            // Rereading also records a release an earlier import could not (WI-0146).
+            let! caught = Releases.catchUp actor now fresh
+            let current, failures =
+                match caught with
+                | Ok recorded -> recorded, []
+                | Error failure -> fresh, [ engine (releaseStopped failure) ]
+
+            let! unreconciled = GroupAdmin.unreconciledCount now current
+            return GroupReady(current, None, unreconciled) :: failures
         | Error failure -> return [ engine (groupFailure failure) ]
     }
 
@@ -113,7 +141,8 @@ let transition (env: Env) (actor: Store.Actor) (group: GroupStore.OpenedGroup) (
         match! GroupAdmin.transition actor name now group with
         | Ok next ->
             let! _ = env.Bridge.Call(Bridge.Announce(Credential.announcement group.Dataset.DatasetId Credential.StorageChangedElsewhere))
-            return [ GroupReady(next, None, 0) ]
+            let! unreconciled = GroupAdmin.unreconciledCount now next
+            return [ GroupReady(next, None, unreconciled) ]
         | Error failure -> return [ engine (groupFailure failure) ]
     }
 

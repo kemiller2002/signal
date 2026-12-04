@@ -96,15 +96,17 @@ for (const width of [1280, 390]) test(`at ${width} px, on the long draft page, P
 });
 
 // Another view's outcome never shows beside the draft's actions (signal#137
-// review: a retire's line sat in every draft capture's Outcome group). The
-// shell's persistence line still says it; the draft's copy shows only the
-// draft's own changes. (The retire itself: OperationsFollowUpTests.)
+// review: a retire's line sat in every draft capture's Outcome group). Nor
+// does the shell's persistence line follow the person to another view
+// (WI-0132, WI-0134): a change's outcome goes when the person moves on, and
+// the draft's copy shows only the draft's own changes. (The retire itself:
+// OperationsFollowUpTests.)
 test("a change made in another view is not shown in the draft's Outcome group; the draft's own change is", async ({ page }) => {
   await signInWithStore(page);
   await createGroup(page);
   await expect(page.locator("#activity #persistence")).toContainText("The new group is saved", { timeout: STORE_STEP_MS });
   const draft = await startDraft(page);
-  await expect(page.locator("#activity #persistence")).toContainText("The new group is saved");
+  await expect(page.locator("#activity #persistence")).toHaveCount(0);
   const outcome = draft.locator(".admin-outcome");
   await expect(outcome).toBeHidden();
   await expect(outcome).not.toContainText("The new group is saved");

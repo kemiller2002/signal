@@ -436,7 +436,9 @@ let ``administrators are admitted by account number only, and capabilities follo
 
     // The last administrator cannot be removed.
     page.Event("removeAdministrator", key = "github:9919")
+    page.Event("cancelRemoveAdministrator")
     page.Event("removeAdministrator", key = "github:583231")
+    page.Event("confirmRemoveAdministrator")
     Assert.Equal("SIGNAL.ACCESS.LAST_ADMINISTRATOR", page.Text "noticeCode")
 
 [<Fact>]
