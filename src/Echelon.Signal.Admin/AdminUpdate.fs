@@ -94,7 +94,8 @@ let private onNamedEvent (model: Model) (name: string) (key: string option) (val
     // A confirmation whose change is running cannot be cancelled: it closes
     // when the change is answered (SIG-VIS-PENDING-002).
     | "cancelDeleteDraft"
-    | "cancelRetire" when Operations.isRunning model.Activity -> model, []
+    | "cancelRetire"
+    | "cancelRemoveAdministrator" when Operations.isRunning model.Activity -> model, []
     | "retention" -> { model with Retention = (if value = "tab" then Credential.ThisTab else Credential.ThisPage) }, []
     | "signIn" when model.SignIn <> Credential.SigningIn ->
         match model.Deployment |> Option.bind _.Identity with
@@ -232,12 +233,21 @@ let private onNamedEvent (model: Model) (name: string) (key: string option) (val
             | None -> model, []
         else
             { model with Notice = refuse "SIGNAL.ACCESS.NOT_AN_ACCOUNT_NUMBER" "Enter the person's GitHub account number (digits only), never a login or e-mail." }, []
+    // Removing takes an account's access away at once, so the person confirms
+    // first (WI-0124); only the confirmed account is removed.
     | "removeAdministrator" when can model AdminState.CanManageAdministrators ->
         match key with
+        | Some principalId when model.Dataset |> Option.exists (fun d -> d.Roster.Members.ContainsKey principalId) ->
+            { model with RemoveConfirm = Some principalId; Notice = None }, [ Focus "remove-admin-confirm" ]
+        | _ -> model, []
+    | "confirmRemoveAdministrator" when can model AdminState.CanManageAdministrators ->
+        match model.RemoveConfirm with
         | Some principalId -> busy (Operations.Operation.RemoveAdministrator principalId) [ ChangeRoster(Remove principalId) ]
         | None -> model, []
+    | "cancelRemoveAdministrator" -> { model with RemoveConfirm = None }, [ Focus "administrators-title" ]
     | "admit"
-    | "removeAdministrator" -> { model with Notice = refuse "SIGNAL.ACCESS.CAPABILITY_NOT_HELD" "This needs ManageAdministrators and a writable store." }, []
+    | "removeAdministrator"
+    | "confirmRemoveAdministrator" -> { model with Notice = refuse "SIGNAL.ACCESS.CAPABILITY_NOT_HELD" "This needs ManageAdministrators and a writable store." }, []
     | "rebuildIndex" when can model AdminState.CanRepairIndex -> busy Operations.Operation.RebuildIndex [ RebuildIndex ]
     | "rebuildIndex" -> { model with Notice = refuse "SIGNAL.ACCESS.CAPABILITY_NOT_HELD" "Rebuilding the index needs ManageStorage." }, []
     | "refresh" ->
@@ -446,6 +456,7 @@ let private closeConfirmation (operation: Operations.Operation) (model: Model) =
     match operation with
     | Operations.Operation.DeleteDraft -> { model with Authoring = { model.Authoring with ConfirmDelete = None } }
     | Operations.Operation.RetireSources -> { model with RetireConfirm = None }
+    | Operations.Operation.RemoveAdministrator _ -> { model with RemoveConfirm = None }
     | _ -> model
 
 /// Where focus goes once a change that moves or removes the control it was
@@ -469,14 +480,30 @@ let private focusAfter (operation: Operations.Operation) (outcome: Operations.Ou
     | Operations.Operation.RetireSources, _ -> [ Focus "retire-sources" ]
     | Operations.Operation.TransitionGroup _, _ -> [ Focus "group-phase" ]
     | Operations.Operation.TransitionDataset _, _ -> [ Focus "dataset-lifecycle" ]
+    | Operations.Operation.RemoveAdministrator _, _ -> [ Focus "administrators-title" ]
     | Operations.Operation.DeleteDraft, _
     | Operations.Operation.HideVersion _, _ -> [ Focus "outcome" ]
     | _ -> []
 
-/// The next model and the effects to perform.
-let update (msg: Msg) (model: Model) : Model * Effect list =
+/// The next model and the effects to perform, before a settled outcome is
+/// scoped to its view.
+let private step (msg: Msg) (model: Model) : Model * Effect list =
     match model.Activity.Running |> Option.bind (fun running -> AdminApp.answer running msg |> Option.map (fun outcome -> running, outcome)) with
     | Some(running, outcome) ->
         let model, effects = apply msg (closeConfirmation running { model with Activity = Operations.settle outcome model.Activity })
         model, effects @ focusAfter running outcome model
     | None -> apply msg model
+
+/// The next model and the effects to perform. What the latest change settled
+/// is about the view it was made in (WI-0132, WI-0134): when the person moves
+/// to another view, by an event or by a link, Back or Forward, it goes, so a
+/// retire's line is not still there on a draft and one draft's "saved" is not
+/// shown on another. A move the page makes itself (a new group opens after it
+/// is created) keeps it, and so does refining the view it was made in.
+let update (msg: Msg) (model: Model) : Model * Effect list =
+    let next, effects = step msg model
+
+    match msg with
+    | Ui _
+    | LocationMoved _ when scopeOf next.Place <> scopeOf model.Place -> { next with Activity = { next.Activity with LastWrite = None } }, effects
+    | _ -> next, effects

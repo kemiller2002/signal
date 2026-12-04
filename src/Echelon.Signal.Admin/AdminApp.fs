@@ -64,6 +64,9 @@ type Model =
       /// The group whose results are about to be retired, waiting for the
       /// person to confirm (WI-0077).
       RetireConfirm: string option
+      /// The administrator whose removal waits for the person to confirm
+      /// (WI-0124): removal takes the account's access away at once.
+      RemoveConfirm: string option
       /// The provider's callback parameters the page was opened with, if any.
       CallbackQuery: (string * string) list }
 
@@ -95,6 +98,7 @@ let initial (catalog: CatalogEntry list) =
       Activity = Operations.idle
       Conflict = None
       RetireConfirm = None
+      RemoveConfirm = None
       CallbackQuery = [] }
 
 /// What the page asks the application to do.

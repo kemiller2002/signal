@@ -92,3 +92,30 @@ let shareLink (place: Place) =
 /// must not carry them.
 let withoutCallback (place: Place) =
     { place with Page = { place.Page with Query = "" } }
+
+/// The view a place is in, without its refinements: a filter, a sort or a
+/// section picked does not change it, a different area, group tab, draft or
+/// report does (WI-0132, WI-0134). What a change settled belongs to this.
+let scopeOf (place: Place) : string =
+    match place.View with
+    | Ok route ->
+        match route with
+        | Overview -> "overview"
+        | SignIn _ -> "signin"
+        | NotFoundPage -> "notfound"
+        | Assessments -> "assessments"
+        | Assessment(a, v) -> $"assessment:{a}:{v}"
+        | Section(a, v, s) -> $"section:{a}:{v}:{s}"
+        | Question(a, v, s, q) -> $"question:{a}:{v}:{s}:{q}"
+        | Groups _ -> "groups"
+        | Group g -> $"group:{g}"
+        | Results(g, _) -> $"results:{g}"
+        | Scoring(g, _) -> $"scoring:{g}"
+        | Imports(g, _) -> $"imports:{g}"
+        | Report(g, family, locale) -> $"report:{g}:{family}:{locale}"
+        | Compare _ -> "compare"
+        | Draft s -> $"draft:{s}"
+        | Reports -> "reports"
+        | Administrators -> "administrators"
+        | Storage -> "storage"
+    | Error _ -> "unrouted"

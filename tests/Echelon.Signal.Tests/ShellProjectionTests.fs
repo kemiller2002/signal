@@ -7,6 +7,7 @@ module Echelon.Signal.Tests.ShellProjectionTests
 
 open System
 open Xunit
+open Echelon.Signal.Engine
 open Echelon.Signal.Admin
 open Echelon.Signal.Tests.AdminPageTests
 
@@ -58,6 +59,32 @@ let ``each obligation links where it is resolved, and says what resolves it`` ()
     Assert.Contains("g-two", two)
 
 [<Fact>]
+let ``a group that no longer accepts imports does not say an unfinished import resumes by importing again (WI-0137)`` () =
+    let unfinished = AdminState.ReconcileUnknownWrite 2
+    let successor = (UrlState.OpaqueId.ofBytes (Array.create UrlState.IdLength 7uy)).Value
+    let collecting, _, _, collectingResolution = AdminView.obligationIn GroupLifecycle.Collecting "g" unfinished
+    Assert.Equal(AdminState.describeObligation unfinished, collecting)
+    Assert.Equal(AdminView.resumeImport, collectingResolution)
+
+    // Closed: imports are refused until the group is reopened.
+    let closed, _, _, closedResolution = AdminView.obligationIn GroupLifecycle.ClosedIncomplete "g" unfinished
+    Assert.Equal("2 import(s) did not finish or could not be confirmed: reopen the group, then import the same links again.", closed)
+    Assert.StartsWith("Reopen the group, then import exactly the same completed-survey links again", closedResolution)
+
+    // Finalized, sealed or superseded: imports are refused for good, so nothing resumes.
+    for status in [ GroupLifecycle.Finalized; GroupLifecycle.FinalizedIncomplete; GroupLifecycle.Sealed; GroupLifecycle.Superseded successor ] do
+        let text, _, _, resolution = AdminView.obligationIn status "g" unfinished
+        Assert.Equal("2 import(s) did not finish or could not be confirmed, and this group no longer accepts imports, so they cannot be resumed.", text)
+        Assert.Equal("This group no longer accepts imports, so what was interrupted cannot be resumed here. Links that were not counted stay uncounted; the results stand on what was stored.", resolution)
+        Assert.DoesNotContain("import the same links again", text)
+        Assert.DoesNotContain("Import exactly", resolution)
+        Assert.Equal(AdminView.resumeImportRefused, AdminView.resumeImportFor (Some status))
+
+    // Other obligations are not reworded.
+    let _, _, _, repair = AdminView.obligationIn GroupLifecycle.Sealed "g" (AdminState.RepairCorruptRecords 1)
+    Assert.Contains("cannot be finalized", repair)
+
+[<Fact>]
 let ``the group filters read as the phase chips do`` () =
     Assert.Equal<string list>(
         [ "Collecting"; "Closed (incomplete)"; "Finalized"; "Finalized (incomplete)"; "Sealed"; "Superseded" ],
@@ -92,7 +119,7 @@ let ``an import whose outcome stays unknown is unresolved work naming its group,
     Assert.True(page.Flag "noObligations", page.ViewText)
     Assert.Equal(AdminView.noUnresolvedWork, page.Text "noUnresolvedWork")
     Assert.Equal(
-        "No unresolved work found. An import that did not finish, or whose outcome Signal could not confirm, is not always listed here; when it is, only until the page is refreshed or reopened.",
+        "No unresolved work found. Imports that stopped part-way are read from what was stored. An import whose outcome Signal could not confirm, and that was never stored, is listed only until the page is refreshed or reopened.",
         page.Text "noUnresolvedWork"
     )
 
@@ -124,6 +151,31 @@ let ``an import whose outcome stays unknown is unresolved work naming its group,
     Assert.DoesNotContain("checked before anything is sent again", page.Text "notice")
 
 [<Fact>]
+let ``an import that stopped part-way before the page opened is unresolved work once the dataset is opened or refreshed (WI-0126)`` () =
+    let browser, github, page = signedIn ()
+    page.Event("navigate", key = "groups")
+    page.Event("newGroupExpected", value = "50")
+    page.Event("newGroupMinimum", value = "1")
+    page.Event("createGroup")
+    let key = page.Text "groupKey"
+    let id = (Echelon.Signal.Engine.UrlState.OpaqueId.ofBytes (Convert.FromHexString key)).Value
+    // One chunk lands, then the connection drops: the stored batch is unfinished.
+    page.AfterCommits(1, (fun () -> page.GoOffline()))
+    page.Event("importText", value = String.concat "\n" [ for seed in 1uy .. 40uy -> link seed id ])
+    page.Event("import")
+
+    // A fresh page load knows only what the store holds.
+    let fresh = signedInAgain browser github
+    let listed (p: Page) =
+        p.Items "obligations" |> List.map (fun item -> item["group"].GetValue<string>(), item["code"].GetValue<string>())
+
+    Assert.Equal<(string * string) list>([ key, "ReconcileUnknownWrite" ], listed fresh)
+    Assert.True(fresh.Flag "hasObligations", fresh.ViewText)
+    // A refresh reads them again; it does not lose them.
+    fresh.Event("refresh")
+    Assert.Equal<(string * string) list>([ key, "ReconcileUnknownWrite" ], listed fresh)
+
+[<Fact>]
 let ``an unfinished import is described by what resolves it, on the overview and in finalize's refusal`` () =
     let said = AdminState.describeObligation (AdminState.ReconcileUnknownWrite 2)
     Assert.Equal("2 import(s) did not finish or could not be confirmed: import the same links again (items blocked by a missing template or an unsupported encoding only once it can be read).", said)
@@ -141,10 +193,10 @@ let ``an unfinished import is described by what resolves it, on the overview and
 [<Fact>]
 let ``the release record's unknown outcome says nothing about the import's`` () =
     Assert.Equal(
-        "The provider did not say whether the record of which results may be shown was saved. Refresh to see what the store holds. If newer results are still withheld, import the same links again.",
+        "The provider did not say whether the record of which results may be shown was saved. Refresh to see what the store holds: if the record is missing, a refresh by someone who can import saves it again.",
         Echelon.Signal.Application.AdminWork.releaseOutcomeUnknown
     )
     // Nothing about the import's own outcome; only how to show newer results
-    // if the record did not land (signal#136 follow-up).
+    // if the record did not land: a refresh saves it again (WI-0146).
     Assert.DoesNotContain("whether the import was saved", Echelon.Signal.Application.AdminWork.releaseOutcomeUnknown)
-    Assert.EndsWith("If newer results are still withheld, import the same links again.", Echelon.Signal.Application.AdminWork.releaseOutcomeUnknown)
+    Assert.DoesNotContain("import the same links again", Echelon.Signal.Application.AdminWork.releaseOutcomeUnknown)

@@ -93,14 +93,42 @@ let private obligations (dataset: DatasetSummary) =
 let resumeImport =
     "Import exactly the same completed-survey links again to resume: Signal finishes what was interrupted, skips what it already decided and never counts a link twice. Resume before finalizing the group: finalizing does not wait for it."
 
+/// The same, for a closed group: it refuses imports until it is reopened.
+let resumeImportClosed =
+    "Reopen the group, then import exactly the same completed-survey links again to resume: a closed group refuses imports. Signal finishes what was interrupted, skips what it already decided and never counts a link twice."
+
+/// The same, for a finalized, sealed or superseded group: it refuses imports,
+/// so nothing can resume what was interrupted.
+let resumeImportRefused =
+    "This group no longer accepts imports, so what was interrupted cannot be resumed here. Links that were not counted stay uncounted; the results stand on what was stored."
+
+/// Which of the three applies to a group in this state (none open: the first).
+let resumeImportFor (status: GroupLifecycle.Status option) =
+    match status with
+    | None
+    | Some GroupLifecycle.Collecting -> resumeImport
+    | Some GroupLifecycle.ClosedIncomplete -> resumeImportClosed
+    | Some _ -> resumeImportRefused
+
 /// Says truthfully how far the overview's unresolved work reaches: record
-/// problems are read with the dataset, but of the page's own imports only
-/// one whose outcome is unknown is counted (AdminGroupWork.import);
-/// part-way, offline and blocked ones show only on the persistence line, and
-/// a refresh or a reopen summarises groups without any (WI-0126 would read
-/// stored batches instead).
+/// problems and the batches the store holds that did not finish are read
+/// whenever a dataset is opened or refreshed (WI-0126); an import whose
+/// outcome stayed unknown was never stored, so it is counted only by the page
+/// that made it, until that page is refreshed or reopened.
 let noUnresolvedWork =
-    "No unresolved work found. An import that did not finish, or whose outcome Signal could not confirm, is not always listed here; when it is, only until the page is refreshed or reopened."
+    "No unresolved work found. Imports that stopped part-way are read from what was stored. An import whose outcome Signal could not confirm, and that was never stored, is listed only until the page is refreshed or reopened."
+
+/// Why newer responses are not in what the page shows (ARX-009). Waiting for
+/// more responses is not the only reason: when the record that releases them
+/// was not saved, they are due and waiting only for it (WI-0146), and saying
+/// "until at least N have arrived" would be false.
+let withheldNotice (group: GroupSummary) =
+    let shown = group.Accepted - group.Withheld
+
+    if group.ReleaseDue then
+        $"Results show {shown} responses. {group.Withheld} newer response(s) can be shown, but the record of which results may be shown has not been saved. It is saved when someone who can import refreshes this dataset."
+    else
+        $"Results show {shown} responses. {group.Withheld} newer response(s) are held back until at least {group.MinimumReportable} have arrived since the last update, so no single response can be worked out by comparison."
 
 /// Where the person goes to resolve an obligation, and what resolves it: a
 /// path through the console, never an action the console does not have.
@@ -117,6 +145,22 @@ let obligationPath (group: string) (obligation: AdminState.Obligation) =
         "Open Storage",
         "Resolved when the records are repaired in the store; until then they are never counted and the group cannot be finalized. Storage shows the store's verification."
     | _ -> href Overview, "Open the overview", "Resolved outside the group's pages."
+
+/// An obligation as the overview shows it for a group in a given state
+/// (WI-0137): its sentence, where it is resolved, and what resolves it. Only
+/// a collecting group accepts imports, so for any other the unfinished import
+/// is not said to resume by importing again: a closed group says to reopen it
+/// first, and a finalized, sealed or superseded one says it cannot be resumed.
+let obligationIn (status: GroupLifecycle.Status) (group: string) (obligation: AdminState.Obligation) =
+    let link, label, resolution = obligationPath group obligation
+    let text = AdminState.describeObligation obligation
+
+    match obligation, status with
+    | AdminState.ReconcileUnknownWrite batches, GroupLifecycle.ClosedIncomplete ->
+        $"{batches} import(s) did not finish or could not be confirmed: reopen the group, then import the same links again.", link, label, resumeImportClosed
+    | AdminState.ReconcileUnknownWrite batches, status when not (GroupLifecycle.acceptsContributions status) ->
+        $"{batches} import(s) did not finish or could not be confirmed, and this group no longer accepts imports, so they cannot be resumed.", link, label, resumeImportRefused
+    | _ -> text, link, label, resolution
 
 let private glyph =
     function
@@ -314,10 +358,11 @@ let project (model: Model) : View =
           |> Option.map (
               obligations
               >> List.map (fun (group, o) ->
-                  let link, label, resolution = obligationPath group o
+                  let status = dataset |> Option.bind (fun d -> d.Groups |> List.tryFind (fun g -> g.Key = group)) |> Option.map _.Status |> Option.defaultValue GroupLifecycle.Collecting
+                  let text, link, label, resolution = obligationIn status group o
                   [ "key", Text $"{AdminState.obligationCode o}:{group}"
                     "code", Text(AdminState.obligationCode o)
-                    "text", Text(AdminState.describeObligation o)
+                    "text", Text text
                     "group", Text group
                     "href", Text link
                     "linkLabel", Text label
@@ -325,7 +370,7 @@ let project (model: Model) : View =
           )
           |> Option.defaultValue []
       )
-      "resumeImport", text resumeImport
+      "resumeImport", text (resumeImportFor (selected |> Option.map _.Status))
       "noUnresolvedWork", text noUnresolvedWork
       // Whether the dataset, once read, has unresolved work: the overview's
       // attention cue, and its plain "nothing unresolved" line, come from the
@@ -355,13 +400,7 @@ let project (model: Model) : View =
       "groupProgress", text (selected |> Option.map (fun g -> $"{g.Accepted} of {g.Expected} accepted") |> Option.defaultValue "")
       // ARX-009: newer responses are shown only once they cannot be singled out by difference.
       "hasWithheld", flag (selected |> Option.exists (fun g -> g.Withheld > 0))
-      "withheldNotice",
-      text (
-          selected
-          |> Option.map (fun g ->
-              $"Results show {g.Accepted - g.Withheld} responses. {g.Withheld} newer response(s) are held back until at least {g.MinimumReportable} have arrived since the last update, so no single response can be worked out by comparison.")
-          |> Option.defaultValue ""
-      )
+      "withheldNotice", text (selected |> Option.map withheldNotice |> Option.defaultValue "")
       "sections", Items(selected |> Option.map (fun g -> g.Sections |> List.map (fun (id, s) -> [ "id", Text id; "score", Text(score s) ])) |> Option.defaultValue [])
       "reportFragment", text (selected |> Option.map _.ReportFragment |> Option.defaultValue "")
       // Analysis (ADM-012, ADM-013) and lineage (ADM-020): calculated, never canonical.
@@ -431,10 +470,29 @@ let project (model: Model) : View =
                   [ "id", Text id
                     "capabilities", Text(allCapabilities |> List.filter m.Capabilities.Contains |> List.map capabilityName |> String.concat ", ") ]
                   // A row's button binds within the row (GH-113).
-                  @ ActivityView.fields activity "remove" (Operations.Operation.RemoveAdministrator id) "Remove"))
+                  @ ActivityView.fields activity "remove" (Operations.Operation.RemoveAdministrator id) "Remove…"))
           |> Option.defaultValue []
       )
       "canManageAdministrators", enabled AdminState.CanManageAdministrators
+      // Removal waits for the person to confirm (WI-0124): the account, and
+      // what it costs them, named in the confirmation.
+      "confirmingRemoveAdministrator",
+      flag (
+          can.Contains AdminState.CanManageAdministrators
+          && model.RemoveConfirm.IsSome
+          && dataset |> Option.exists (fun d -> d.Roster.Members.ContainsKey model.RemoveConfirm.Value)
+      )
+      "removeAdministratorWarning",
+      text (
+          model.RemoveConfirm
+          |> Option.map (fun id -> $"Remove {id}? The account loses every capability it holds here at once. It can be admitted again.")
+          |> Option.defaultValue ""
+      )
+      yield!
+          control
+              "confirmRemoveAdministrator"
+              (Operations.Operation.RemoveAdministrator(defaultArg model.RemoveConfirm ""))
+              "Remove administrator"
       "admitAccount", text model.Admit.Account
       yield! control "admit" Operations.Operation.Admit "Admit"
       "canRepairIndex", enabled AdminState.CanRepairIndex

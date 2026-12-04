@@ -1081,7 +1081,7 @@
 
       <template data-if="viewAdministrators">
         <section id="administrators" class="echelon-panel" aria-labelledby="administrators-title">
-          <div class="echelon-panel__header"><h2 id="administrators-title" class="echelon-heading">Administrators</h2></div>
+          <div class="echelon-panel__header"><h2 id="administrators-title" class="echelon-heading" tabindex="-1" data-focus-target="administrators-title">Administrators</h2></div>
           <div class="echelon-panel__body">
           <div class="admin-table-scroll" role="region" tabindex="0" aria-labelledby="administrators-title">
           <table class="admin-table">
@@ -1090,12 +1090,19 @@
               <template data-each="administrators" data-key="id">
                 <tr>
                   <td data-text="id"></td><td data-text="capabilities"></td>
-                  <td><button type="button" class="forma-button" data-event="removeAdministrator" data-bind-disabled="removeDisabled" data-bind-aria-busy="removeBusy" data-bind-aria-disabled="removeBusy" data-text="removeLabel">Remove</button></td>
+                  <td><button type="button" class="forma-button" data-event="removeAdministrator" data-bind-disabled="removeDisabled" data-bind-aria-busy="removeBusy" data-bind-aria-disabled="removeBusy" data-text="removeLabel">Remove…</button></td>
                 </tr>
               </template>
             </tbody>
           </table>
           </div>
+          <template data-if="confirmingRemoveAdministrator">
+            <div id="remove-admin-confirm" class="forma-stack admin-confirm" role="alertdialog" aria-labelledby="remove-admin-confirm-text" tabindex="-1" data-focus-target="remove-admin-confirm">
+              <p id="remove-admin-confirm-text" data-text="removeAdministratorWarning"></p>
+              <button type="button" class="forma-button" data-echelon-emphasis="danger" data-event="confirmRemoveAdministrator" data-bind-disabled="confirmRemoveAdministratorDisabled" data-bind-aria-busy="confirmRemoveAdministratorBusy" data-bind-aria-disabled="confirmRemoveAdministratorBusy" data-text="confirmRemoveAdministratorLabel">Remove administrator</button>
+              <button type="button" class="forma-button" data-event="cancelRemoveAdministrator" data-bind-disabled="busy">Keep them</button>
+            </div>
+          </template>
           <template data-if="canManageAdministrators">
             <form id="admit" class="forma-stack" data-event="admit">
               <label>GitHub account number <input type="text" inputmode="numeric" data-event="admitAccount" data-bind-value="admitAccount" /></label>

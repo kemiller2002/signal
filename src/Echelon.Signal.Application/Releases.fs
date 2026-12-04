@@ -53,18 +53,28 @@ let shown (group: OpenedGroup) : OpenedGroup =
 let withheld (group: OpenedGroup) =
     group.Accumulator.Accepted.Count - (shown group).Accumulator.Accepted.Count
 
+/// Whether the live state may be released and no release covers it yet: what
+/// `record` writes, and what keeps accepted responses held back when it has
+/// not been written (WI-0146).
+let due (group: OpenedGroup) =
+    let live = group.Accumulator.Accepted.Count
+    let last = group.Released |> Option.map (fun (r, _) -> r.Keys.Length)
+
+    guarded group
+    && last <> Some live
+    && (match Disclosure.releasable (policy group) group.Config.Mode last live with
+        | Disclosure.Release _ -> true
+        | Disclosure.Withhold _ -> false)
+
 /// Records a new release when the live state may be released; returns the
 /// group as it stands (unchanged when nothing new may be released).
 let record (actor: Store.Actor) (now: DateTimeOffset) (group: OpenedGroup) : AsyncResult<OpenedGroup, GroupFailure> =
     let opened = group.Dataset
     let live = group.Accumulator.Accepted |> Map.keys |> List.ofSeq |> List.sort
-    let last = group.Released |> Option.map (fun (r, _) -> r.Keys.Length)
 
-    match guarded group, Disclosure.releasable (policy group) group.Config.Mode last live.Length with
-    | false, _
-    | _, Disclosure.Withhold _ -> lift (Ok group)
-    | true, Disclosure.Release _ when last = Some live.Length -> lift (Ok group)
-    | true, Disclosure.Release _ ->
+    match due group with
+    | false -> lift (Ok group)
+    | true ->
         asyncResult {
             let release: GovernanceRecord.StoredRelease = { DatasetId = opened.DatasetId; Group = string group.Config.Group; Keys = live }
 
@@ -100,3 +110,27 @@ let record (actor: Store.Actor) (now: DateTimeOffset) (group: OpenedGroup) : Asy
                 | Some r -> { group with Released = Some(release, r) }
                 | None -> group
         }
+
+/// The release a group is owed, recorded when the group is read again
+/// (WI-0146). `record` runs only after an import, so a release write that
+/// failed then left accepted responses held back until someone imported
+/// again; the next read of the group or dataset by someone who may import
+/// records it. Only what the read just found is used (never a blind retry:
+/// a release that did land is seen as one, and `due` is then false), and a
+/// group that takes no more writes, or a credential that cannot write, is
+/// left alone.
+let catchUp (actor: Store.Actor) (now: DateTimeOffset) (group: OpenedGroup) : AsyncResult<OpenedGroup, GroupFailure> =
+    let opened = group.Dataset
+
+    let open' =
+        match group.Lifecycle.Status with
+        | GroupLifecycle.Sealed
+        | GroupLifecycle.Superseded _ -> false
+        | _ -> true
+
+    let permitted =
+        match Access.authorize opened.Roster.Roster opened.DatasetId actor.Principal.PrincipalId Access.ImportSubmissions with
+        | Ok() -> true
+        | Error _ -> false
+
+    if due group && open' && permitted && opened.Grant.IsSome then record actor now group else lift (Ok group)

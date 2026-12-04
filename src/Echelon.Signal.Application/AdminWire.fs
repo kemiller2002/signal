@@ -101,7 +101,7 @@ let private perform (env: Env) (state: State) (effect: AdminApp.Effect) : State 
         withDataset (fun actor opened -> AdminGroupWork.create env state.Catalog actor opened templateHash mode expected minimum now)
         state, []
     | AdminApp.OpenGroup key ->
-        withGroup key (fun _ group -> AdminGroupWork.reopen state.Catalog group now)
+        withGroup key (fun actor group -> AdminGroupWork.reopen state.Catalog actor group now)
         state, []
     | AdminApp.ImportArtifacts(key, texts, origin) ->
         withGroup key (fun actor group -> AdminGroupWork.import state.Catalog actor group origin texts now)
@@ -246,7 +246,8 @@ let private absorb (env: Env) (state: State) (outcome: Outcome) : State * AdminA
     | ToEngine msg, _ -> state, [ msg ]
     | DatasetReady(opened, groups, catalog), Some model ->
         let config = model.Deployment |> Option.defaultValue localConfig
-        let summaries = groups |> List.map (GroupAdmin.summary 0 None)
+        let summaries = groups |> List.map (fun (group, unreconciled) -> GroupAdmin.summary unreconciled None group)
+        let groups = groups |> List.map fst
 
         { state with
             Opened = Some opened
@@ -257,7 +258,11 @@ let private absorb (env: Env) (state: State) (outcome: Outcome) : State * AdminA
         { state with Groups = state.Groups.Add(GroupRecord.groupKey group.Config.Group, group) }, [ AdminApp.GroupUpdated(GroupAdmin.summary unreconciled imported group) ]
     | RosterChanged opened, Some model ->
         let config = model.Deployment |> Option.defaultValue localConfig
-        let summaries = state.Groups |> Map.toList |> List.map (snd >> GroupAdmin.summary 0 None)
+        // The roster does not change a group's batches: what each showed stays.
+        let unreconciled key =
+            model.Dataset |> Option.bind (fun d -> d.Groups |> List.tryFind (fun g -> g.Key = key)) |> Option.map _.UnreconciledBatches |> Option.defaultValue 0
+
+        let summaries = state.Groups |> Map.toList |> List.map (fun (key, group) -> GroupAdmin.summary (unreconciled key) None group)
         { state with Opened = Some opened }, [ AdminApp.DatasetOpened(GroupAdmin.datasetSummary config opened summaries, env.Now()) ]
     | SnapshotsReady snapshots, _ -> { state with Snapshots = snapshots }, []
     | CatalogReady catalog, _ -> { state with Catalog = catalog }, [ AdminApp.CatalogLoaded(catalog.Offered, catalog.Listing) ]

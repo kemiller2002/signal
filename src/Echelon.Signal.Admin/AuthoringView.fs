@@ -30,6 +30,23 @@ let private kindLabel (q: Template.Question) =
     | Primitives.BestWorst os -> $"best and least of {os.Length}"
     | other -> (sprintf "%A" other).Split(' ')[0]
 
+/// The warnings named beside their acknowledgement, from the report's own
+/// findings (signal#137 review): "1 warning: CODE", "2 warnings: A, B". A
+/// code that repeats is named once with how often it occurs, in the order it
+/// first appears: "3 warnings: A (×2), B" (WI-0135).
+let warningSummary (codes: string list) =
+    let named =
+        codes
+        |> List.countBy id
+        |> List.map (fun (code, n) -> if n > 1 then $"{code} (×{n})" else code)
+
+    let listed = String.concat ", " named
+
+    match codes with
+    | [] -> ""
+    | [ code ] -> $"1 warning: {code}"
+    | _ -> $"{codes.Length} warnings: {listed}"
+
 let project (model: Model) : (string * ViewValue) list =
     let can = capabilities model
     let survey = match model.Place.View with Ok(Draft s) -> Some s | _ -> None
@@ -197,18 +214,7 @@ let project (model: Model) : (string * ViewValue) list =
       "draftHasWarnings", flag (report |> Option.exists (fun r -> not r.Warnings.IsEmpty))
       // The warnings named beside their acknowledgement, from the report's own
       // findings (signal#137 review): "1 warning: CODE", "2 warnings: A, B".
-      "draftWarningSummary",
-      text (
-          report
-          |> Option.map (fun r ->
-              match r.Warnings |> List.map _.Code with
-              | [] -> ""
-              | [ code ] -> $"1 warning: {code}"
-              | codes ->
-                  let listed = String.concat ", " codes
-                  $"{codes.Length} warnings: {listed}")
-          |> Option.defaultValue ""
-      )
+      "draftWarningSummary", text (report |> Option.map (fun r -> warningSummary (r.Warnings |> List.map _.Code)) |> Option.defaultValue "")
       "acknowledgeWarnings", flag (editor |> Option.exists _.AcknowledgeWarnings)
       // Review before publication (AUT-006 §§64-65).
       "draftReview", text (survey |> Option.bind (fun s -> model.Templates.Reviews |> Map.tryFind s) |> Option.defaultValue "Not saved yet")

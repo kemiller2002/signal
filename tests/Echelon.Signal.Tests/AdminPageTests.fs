@@ -265,6 +265,16 @@ let signedIn () =
     reloaded.Send(initialize $"?code=good-code&state={state}" "")
     browser, github, reloaded
 
+/// The same browser and store, signed in again in a fresh page load (a reload or a new tab).
+let signedInAgain (browser: Browser) (github: Arca.InMemoryStore) =
+    let page = Page(browser, github, fun () -> true)
+    page.Send(initialize "" "")
+    page.Event("signIn")
+    let state = Uri(browser.Left[browser.Left.Count - 1]).Query.TrimStart('?').Split('&') |> Array.find (fun p -> p.StartsWith "state=") |> fun p -> p.Substring 6
+    let reloaded = Page(browser, github, fun () -> true)
+    reloaded.Send(initialize $"?code=good-code&state={state}" "")
+    reloaded
+
 // ---- Configuration, sign-in and the dataset --------------------------------------------------
 
 [<Fact>]
@@ -436,7 +446,9 @@ let ``administrators are admitted by account number only, and capabilities follo
 
     // The last administrator cannot be removed.
     page.Event("removeAdministrator", key = "github:9919")
+    page.Event("cancelRemoveAdministrator")
     page.Event("removeAdministrator", key = "github:583231")
+    page.Event("confirmRemoveAdministrator")
     Assert.Equal("SIGNAL.ACCESS.LAST_ADMINISTRATOR", page.Text "noticeCode")
 
 [<Fact>]

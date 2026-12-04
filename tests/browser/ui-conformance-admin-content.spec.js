@@ -194,7 +194,16 @@ test("ULI-A02/A07: administrators are admitted by account number and removed; a 
   await expect(rows.filter({ hasText: "github:1234567" })).toContainText("ViewResults, BuildReports, ExportData");
   expect(recordsOf(store, "signal.administrator")).toHaveLength(2);
 
+  // Remove asks first (WI-0124): the account stays until the confirmation, which
+  // is a dialog reached and answered by keyboard.
   await rows.filter({ hasText: "github:1234567" }).getByRole("button", { name: "Remove" }).click();
+  const confirm = page.getByRole("alertdialog");
+  await expect(confirm).toContainText("github:1234567");
+  await expect(confirm).toBeFocused();
+  await expect(rows).toHaveCount(2);
+  await page.keyboard.press("Tab");
+  await expect(confirm.getByRole("button", { name: "Remove administrator" })).toBeFocused();
+  await page.keyboard.press("Enter");
   await expect(rows).toHaveCount(1, { timeout: STORE_STEP_MS });
   await expect(rows).toContainText("github:583231");
 });
