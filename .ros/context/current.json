@@ -4,7 +4,7 @@
   "repository": "echelon-signal",
   "actor": "claude",
   "startedAt": "2026-08-31T18:55:58.931Z",
-  "updatedAt": "2026-12-04T21:15:43Z",
+  "updatedAt": "2026-12-04T21:17:03Z",
   "baselineDirtyPaths": [],
   "workItems": [
     {
@@ -5563,101 +5563,384 @@
     {
       "id": "WI-0124",
       "type": "task",
-      "state": "active",
-      "semanticState": "active",
-      "evidence": [],
-      "updatedAt": "2026-12-04T20:24:01Z",
+      "state": "complete",
+      "semanticState": "complete",
+      "evidence": [
+        {
+          "type": "implementation",
+          "path": "src/Echelon.Signal.Admin/AdminUpdate.fs"
+        },
+        {
+          "type": "tests",
+          "path": "tests/Echelon.Signal.Tests/OperationsFollowUpTests.fs"
+        },
+        {
+          "type": "tests",
+          "path": "tests/browser/ui-conformance-admin-content.spec.js"
+        }
+      ],
+      "updatedAt": "2026-12-04T21:16:15Z",
       "telemetryExecutionIds": [
         "EXE-20261204T202405431Z-4ac2671f"
-      ]
+      ],
+      "latestCheckpoint": {
+        "id": "6f3f23ddab2bb734f35b8536",
+        "recordedAt": "2026-12-04T21:16:13Z",
+        "executionId": "EXE-20261204T202405431Z-4ac2671f",
+        "repository": "echelon-signal",
+        "branch": "claude/signal-review-followups",
+        "commit": "dac576a2b46e8ba963387a4d0ca646cbc0d20201",
+        "remote": {
+          "name": "origin",
+          "url": "https://github.com/kemiller2002/signal"
+        },
+        "remoteBranch": "claude/signal-review-followups",
+        "remoteCommit": "dac576a2b46e8ba963387a4d0ca646cbc0d20201",
+        "summary": "Fix implemented, tests added, pushed",
+        "nextAction": "Review and merge the PR",
+        "verification": {
+          "status": "verified",
+          "mechanism": "git-remote-observation"
+        }
+      },
+      "completedAt": "2026-12-04T21:16:15Z",
+      "conclusion": "Remove now asks first: an accessible alertdialog naming the account, focused on open, keyboard operable; only the confirmation removes. Test: removing an administrator asks first, names the account, and only the confirmation removes it."
     },
     {
       "id": "WI-0126",
       "type": "task",
-      "state": "active",
-      "semanticState": "active",
-      "evidence": [],
-      "updatedAt": "2026-12-04T20:24:01Z",
+      "state": "complete",
+      "semanticState": "complete",
+      "evidence": [
+        {
+          "type": "implementation",
+          "path": "src/Echelon.Signal.Application/GroupAdmin.fs"
+        },
+        {
+          "type": "tests",
+          "path": "tests/Echelon.Signal.Tests/ShellProjectionTests.fs"
+        }
+      ],
+      "updatedAt": "2026-12-04T21:16:19Z",
       "telemetryExecutionIds": [
         "EXE-20261204T202406162Z-14200565"
-      ]
+      ],
+      "latestCheckpoint": {
+        "id": "2887cb93723d5afeeabb1ceb",
+        "recordedAt": "2026-12-04T21:16:17Z",
+        "executionId": "EXE-20261204T202406162Z-14200565",
+        "repository": "echelon-signal",
+        "branch": "claude/signal-review-followups",
+        "commit": "dac576a2b46e8ba963387a4d0ca646cbc0d20201",
+        "remote": {
+          "name": "origin",
+          "url": "https://github.com/kemiller2002/signal"
+        },
+        "remoteBranch": "claude/signal-review-followups",
+        "remoteCommit": "dac576a2b46e8ba963387a4d0ca646cbc0d20201",
+        "summary": "Fix implemented, tests added, pushed",
+        "nextAction": "Review and merge the PR",
+        "verification": {
+          "status": "verified",
+          "mechanism": "git-remote-observation"
+        }
+      },
+      "completedAt": "2026-12-04T21:16:19Z",
+      "conclusion": "Unfinished imports are derived from stored batch records on dataset open, refresh, group reread and transition (same count finalization refuses on). Test: an import that stopped part-way before the page opened is unresolved work once the dataset is opened or refreshed (WI-0126)."
     },
     {
       "id": "WI-0132",
       "type": "task",
-      "state": "active",
-      "semanticState": "active",
-      "evidence": [],
-      "updatedAt": "2026-12-04T20:24:01Z",
+      "state": "complete",
+      "semanticState": "complete",
+      "evidence": [
+        {
+          "type": "implementation",
+          "path": "src/Echelon.Signal.Admin/AdminUpdate.fs"
+        },
+        {
+          "type": "tests",
+          "path": "tests/Echelon.Signal.Tests/OperationsFollowUpTests.fs"
+        }
+      ],
+      "updatedAt": "2026-12-04T21:16:25Z",
       "telemetryExecutionIds": [
         "EXE-20261204T202406620Z-784e9136"
-      ]
+      ],
+      "latestCheckpoint": {
+        "id": "f17565719d1991bfe45bd36d",
+        "recordedAt": "2026-12-04T21:16:23Z",
+        "executionId": "EXE-20261204T202406620Z-784e9136",
+        "repository": "echelon-signal",
+        "branch": "claude/signal-review-followups",
+        "commit": "dac576a2b46e8ba963387a4d0ca646cbc0d20201",
+        "remote": {
+          "name": "origin",
+          "url": "https://github.com/kemiller2002/signal"
+        },
+        "remoteBranch": "claude/signal-review-followups",
+        "remoteCommit": "dac576a2b46e8ba963387a4d0ca646cbc0d20201",
+        "summary": "Fix implemented, tests added, pushed",
+        "nextAction": "Review and merge the PR",
+        "verification": {
+          "status": "verified",
+          "mechanism": "git-remote-observation"
+        }
+      },
+      "completedAt": "2026-12-04T21:16:25Z",
+      "conclusion": "A settled outcome goes when the person moves to another view; refining the view or the page's own move keeps it. Tests: a settled outcome stays on its view while it is refined...(WI-0132); refining the view a change was made in is not leaving it."
     },
     {
       "id": "WI-0134",
       "type": "task",
-      "state": "active",
-      "semanticState": "active",
-      "evidence": [],
-      "updatedAt": "2026-12-04T20:24:01Z",
+      "state": "complete",
+      "semanticState": "complete",
+      "evidence": [
+        {
+          "type": "implementation",
+          "path": "src/Echelon.Signal.Admin/AdminNavigation.fs"
+        },
+        {
+          "type": "tests",
+          "path": "tests/Echelon.Signal.Tests/OperationsFollowUpTests.fs"
+        }
+      ],
+      "updatedAt": "2026-12-04T21:16:30Z",
       "telemetryExecutionIds": [
         "EXE-20261204T202407014Z-6d768491"
-      ]
+      ],
+      "latestCheckpoint": {
+        "id": "2717913b34577d329fbbf998",
+        "recordedAt": "2026-12-04T21:16:28Z",
+        "executionId": "EXE-20261204T202407014Z-6d768491",
+        "repository": "echelon-signal",
+        "branch": "claude/signal-review-followups",
+        "commit": "dac576a2b46e8ba963387a4d0ca646cbc0d20201",
+        "remote": {
+          "name": "origin",
+          "url": "https://github.com/kemiller2002/signal"
+        },
+        "remoteBranch": "claude/signal-review-followups",
+        "remoteCommit": "dac576a2b46e8ba963387a4d0ca646cbc0d20201",
+        "summary": "Fix implemented, tests added, pushed",
+        "nextAction": "Review and merge the PR",
+        "verification": {
+          "status": "verified",
+          "mechanism": "git-remote-observation"
+        }
+      },
+      "completedAt": "2026-12-04T21:16:30Z",
+      "conclusion": "Opening another draft shows none of the first draft's outcome. Test: a draft's outcome is that draft's: opening another draft shows none of the first's (WI-0134); pending-state browser specs pass."
     },
     {
       "id": "WI-0135",
       "type": "task",
-      "state": "active",
-      "semanticState": "active",
-      "evidence": [],
-      "updatedAt": "2026-12-04T20:24:01Z",
+      "state": "complete",
+      "semanticState": "complete",
+      "evidence": [
+        {
+          "type": "implementation",
+          "path": "src/Echelon.Signal.Admin/AuthoringView.fs"
+        },
+        {
+          "type": "tests",
+          "path": "tests/Echelon.Signal.Tests/OperationsFollowUpTests.fs"
+        }
+      ],
+      "updatedAt": "2026-12-04T21:16:34Z",
       "telemetryExecutionIds": [
         "EXE-20261204T202407476Z-c7990ca2"
-      ]
+      ],
+      "latestCheckpoint": {
+        "id": "a84c02dabe2bb41882b5b72b",
+        "recordedAt": "2026-12-04T21:16:32Z",
+        "executionId": "EXE-20261204T202407476Z-c7990ca2",
+        "repository": "echelon-signal",
+        "branch": "claude/signal-review-followups",
+        "commit": "dac576a2b46e8ba963387a4d0ca646cbc0d20201",
+        "remote": {
+          "name": "origin",
+          "url": "https://github.com/kemiller2002/signal"
+        },
+        "remoteBranch": "claude/signal-review-followups",
+        "remoteCommit": "dac576a2b46e8ba963387a4d0ca646cbc0d20201",
+        "summary": "Fix implemented, tests added, pushed",
+        "nextAction": "Review and merge the PR",
+        "verification": {
+          "status": "verified",
+          "mechanism": "git-remote-observation"
+        }
+      },
+      "completedAt": "2026-12-04T21:16:34Z",
+      "conclusion": "Repeated warning codes are named once with their count (AuthoringView.warningSummary)."
     },
     {
       "id": "WI-0136",
       "type": "task",
-      "state": "active",
-      "semanticState": "active",
-      "evidence": [],
-      "updatedAt": "2026-12-04T20:24:01Z",
+      "state": "complete",
+      "semanticState": "complete",
+      "evidence": [
+        {
+          "type": "implementation",
+          "path": "tests/Echelon.Signal.Tests/OperationsFollowUpTests.fs"
+        },
+        {
+          "type": "tests",
+          "path": "tests/Echelon.Signal.Tests/OperationsFollowUpTests.fs"
+        }
+      ],
+      "updatedAt": "2026-12-04T21:17:00Z",
       "telemetryExecutionIds": [
         "EXE-20261204T202407832Z-33ceacfe"
-      ]
+      ],
+      "latestCheckpoint": {
+        "id": "6070a87d9be3e6f75c780e59",
+        "recordedAt": "2026-12-04T21:16:37Z",
+        "executionId": "EXE-20261204T202407832Z-33ceacfe",
+        "repository": "echelon-signal",
+        "branch": "claude/signal-review-followups",
+        "commit": "dac576a2b46e8ba963387a4d0ca646cbc0d20201",
+        "remote": {
+          "name": "origin",
+          "url": "https://github.com/kemiller2002/signal"
+        },
+        "remoteBranch": "claude/signal-review-followups",
+        "remoteCommit": "dac576a2b46e8ba963387a4d0ca646cbc0d20201",
+        "summary": "Fix implemented, tests added, pushed",
+        "nextAction": "Review and merge the PR",
+        "verification": {
+          "status": "verified",
+          "mechanism": "git-remote-observation"
+        }
+      },
+      "completedAt": "2026-12-04T21:17:00Z",
+      "conclusion": "The multi-warning summary test now asserts fixed codes, plus a fixed-fixture unit test, instead of deriving the expectation from the same findings."
     },
     {
       "id": "WI-0146",
       "type": "task",
-      "state": "active",
-      "semanticState": "active",
-      "evidence": [],
-      "updatedAt": "2026-12-04T20:24:01Z",
+      "state": "complete",
+      "semanticState": "complete",
+      "evidence": [
+        {
+          "type": "implementation",
+          "path": "src/Echelon.Signal.Application/Releases.fs"
+        },
+        {
+          "type": "tests",
+          "path": "tests/Echelon.Signal.Tests/ReleaseCatchUpTests.fs"
+        }
+      ],
+      "updatedAt": "2026-12-04T21:16:48Z",
       "telemetryExecutionIds": [
         "EXE-20261204T202408373Z-f23f6ca7"
-      ]
+      ],
+      "latestCheckpoint": {
+        "id": "c6851ddf7725e0775e79c3ad",
+        "recordedAt": "2026-12-04T21:16:47Z",
+        "executionId": "EXE-20261204T202408373Z-f23f6ca7",
+        "repository": "echelon-signal",
+        "branch": "claude/signal-review-followups",
+        "commit": "dac576a2b46e8ba963387a4d0ca646cbc0d20201",
+        "remote": {
+          "name": "origin",
+          "url": "https://github.com/kemiller2002/signal"
+        },
+        "remoteBranch": "claude/signal-review-followups",
+        "remoteCommit": "dac576a2b46e8ba963387a4d0ca646cbc0d20201",
+        "summary": "Fix implemented, tests added, pushed",
+        "nextAction": "Review and merge the PR",
+        "verification": {
+          "status": "verified",
+          "mechanism": "git-remote-observation"
+        }
+      },
+      "completedAt": "2026-12-04T21:16:48Z",
+      "conclusion": "Chose record-on-refresh (Releases.catchUp); decision and rationale in the scope-change evidence event; withheld notice corrected for the failed-write case."
     },
     {
       "id": "WI-0147",
       "type": "task",
-      "state": "active",
-      "semanticState": "active",
-      "evidence": [],
-      "updatedAt": "2026-12-04T20:24:01Z",
+      "state": "complete",
+      "semanticState": "complete",
+      "evidence": [
+        {
+          "type": "implementation",
+          "path": "tests/Echelon.Signal.Tests/ReleaseCatchUpTests.fs"
+        },
+        {
+          "type": "tests",
+          "path": "tests/Echelon.Signal.Tests/ReleaseCatchUpTests.fs"
+        }
+      ],
+      "updatedAt": "2026-12-04T21:17:03Z",
       "telemetryExecutionIds": [
         "EXE-20261204T202409168Z-d19d2f20"
-      ]
+      ],
+      "latestCheckpoint": {
+        "id": "75cb1bd2f6c8099d8f8dded7",
+        "recordedAt": "2026-12-04T21:16:52Z",
+        "executionId": "EXE-20261204T202409168Z-d19d2f20",
+        "repository": "echelon-signal",
+        "branch": "claude/signal-review-followups",
+        "commit": "dac576a2b46e8ba963387a4d0ca646cbc0d20201",
+        "remote": {
+          "name": "origin",
+          "url": "https://github.com/kemiller2002/signal"
+        },
+        "remoteBranch": "claude/signal-review-followups",
+        "remoteCommit": "dac576a2b46e8ba963387a4d0ca646cbc0d20201",
+        "summary": "Fix implemented, tests added, pushed",
+        "nextAction": "Review and merge the PR",
+        "verification": {
+          "status": "verified",
+          "mechanism": "git-remote-observation"
+        }
+      },
+      "completedAt": "2026-12-04T21:17:03Z",
+      "conclusion": "Test only: accepted responses with no recorded release are held back, and the summary says why (WI-0147)."
     },
     {
       "id": "WI-0137",
       "type": "task",
-      "state": "active",
-      "semanticState": "active",
-      "evidence": [],
-      "updatedAt": "2026-12-04T21:15:43Z",
+      "state": "complete",
+      "semanticState": "complete",
+      "evidence": [
+        {
+          "type": "implementation",
+          "path": "src/Echelon.Signal.Admin/AdminView.fs"
+        },
+        {
+          "type": "tests",
+          "path": "tests/Echelon.Signal.Tests/ShellProjectionTests.fs"
+        }
+      ],
+      "updatedAt": "2026-12-04T21:16:43Z",
       "telemetryExecutionIds": [
         "EXE-20261204T211544567Z-0fa59799"
-      ]
+      ],
+      "latestCheckpoint": {
+        "id": "21d286478fd1c092e2d176e1",
+        "recordedAt": "2026-12-04T21:16:41Z",
+        "executionId": "EXE-20261204T211544567Z-0fa59799",
+        "repository": "echelon-signal",
+        "branch": "claude/signal-review-followups",
+        "commit": "dac576a2b46e8ba963387a4d0ca646cbc0d20201",
+        "remote": {
+          "name": "origin",
+          "url": "https://github.com/kemiller2002/signal"
+        },
+        "remoteBranch": "claude/signal-review-followups",
+        "remoteCommit": "dac576a2b46e8ba963387a4d0ca646cbc0d20201",
+        "summary": "Fix implemented, tests added, pushed",
+        "nextAction": "Review and merge the PR",
+        "verification": {
+          "status": "verified",
+          "mechanism": "git-remote-observation"
+        }
+      },
+      "completedAt": "2026-12-04T21:16:43Z",
+      "conclusion": "Obligation text and resolution say a closed group must be reopened and a finalized, sealed or superseded group cannot resume an interrupted import (AdminView.obligationIn, resumeImportFor)."
     }
   ]
 }
