@@ -3285,10 +3285,10 @@
       "description": null,
       "tags": [],
       "priority": "medium",
-      "status": "captured",
+      "status": "ready",
       "attachments": [],
       "createdAt": "2026-11-10T13:07:20.511Z",
-      "updatedAt": "2026-11-10T13:07:20.511Z",
+      "updatedAt": "2026-12-04T21:15:43Z",
       "createdBy": "unknown",
       "createdByActor": {
         "kind": "agent",
