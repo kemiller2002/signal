@@ -4,7 +4,7 @@
   "repository": "echelon-signal",
   "actor": "claude",
   "startedAt": "2026-08-31T18:55:58.931Z",
-  "updatedAt": "2026-12-19T15:10:55.000Z",
+  "updatedAt": "2026-12-19T15:15:25.000Z",
   "baselineDirtyPaths": [],
   "workItems": [
     {
@@ -5987,13 +5987,44 @@
     {
       "id": "GH-125-PVD-REV2",
       "type": "research",
-      "state": "active",
-      "semanticState": "active",
-      "evidence": [],
-      "updatedAt": "2026-12-19T15:10:55.000Z",
+      "state": "complete",
+      "semanticState": "complete",
+      "evidence": [
+        {
+          "type": "research-record",
+          "path": "docs/verification/visual-decision-2026-12-19/README.md"
+        },
+        {
+          "type": "test-result",
+          "path": "docs/verification/visual-decision-2026-12-19/visual-review.json"
+        }
+      ],
+      "updatedAt": "2026-12-19T15:15:25.000Z",
       "telemetryExecutionIds": [
         "EXE-20261219T151056299Z-c11b2115"
-      ]
+      ],
+      "latestCheckpoint": {
+        "id": "92b235c43c8fee3cc5558d91",
+        "recordedAt": "2026-12-19T15:15:24.000Z",
+        "executionId": "EXE-20261219T151056299Z-c11b2115",
+        "repository": "echelon-signal",
+        "branch": "claude/signal-visual-decision-pilot",
+        "commit": "9c1d4cf175ab719dda7444efc74eb3ebdce9e28b",
+        "remote": {
+          "name": "origin",
+          "url": "https://github.com/kemiller2002/signal"
+        },
+        "remoteBranch": "claude/signal-visual-decision-pilot",
+        "remoteCommit": "9c1d4cf175ab719dda7444efc74eb3ebdce9e28b",
+        "summary": "Pilot records re-run and validated against standard 0.2.0",
+        "nextAction": "Owner decision on SIGNAL-VIS-001.1 and an independent hierarchy review",
+        "verification": {
+          "status": "verified",
+          "mechanism": "git-remote-observation"
+        }
+      },
+      "completedAt": "2026-12-19T15:15:25.000Z",
+      "conclusion": "Records valid under 0.2.0: tokens PASS, accessibility PASS for the measured scope, hierarchy UNKNOWN, disposition provisional"
     }
   ]
 }
