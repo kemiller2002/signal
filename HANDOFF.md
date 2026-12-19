@@ -258,6 +258,30 @@ The behaviour and data under the owner-approved "foundry ledger" refinement. It 
 - Follow-up WI-0124: Remove administrator has no confirmation.
 - Evidence: CI on `8d48eae` green (699 .NET, 191 Playwright); `visual-evidence/baseline-8d48eae`.
 
+## Product Visual Decision pilot (GH-125-PVD-PILOT, signal#125, 2026-12-19)
+
+Pilot of the **proposed** `visual-engineering/PRODUCT-VISUAL-DECISION@0.1.0`
+for SIGNAL-VIS-001 (visual-engineering WI-0027). No product code changed.
+
+- Decision: `docs/visual-decision/signal.visual-decision.json`
+  (`PVD-SIGNAL-2026-0001`), **provisional**, drafted by an agent from what
+  ships at `20afb0f`. It is not the owner decision SIGNAL-VIS-001.1 asks for.
+- Evidence and report: `docs/verification/visual-decision-2026-12-19/`
+  (README, `visual-review.json`, 62 screenshots, two negative fixtures).
+- Tooling: `tests/visual/pvd/` (`plan.mjs`, `review.mjs`, `token-audit.mjs`
+  pure; `capture.spec.js`, `build-review.mjs`, `verify.mjs` IO). Runs only
+  through `tests/visual/pvd/pvd.config.js`; no CI workflow runs it.
+- Verdicts: token validity UNKNOWN, accessibility semantics PASS,
+  hierarchy coherence UNKNOWN. Disposition provisional.
+- Checks run: capture 62 of 62 cells; `npm run visual:decision:test` 9 of 9;
+  `node tests/visual/pvd/verify.mjs PATH/TO/visual-engineering` 6 of 6. Not
+  run: `npm test`, `npm run test:browser`, `npm run ui:conformance`.
+- Owner decisions needed: SIGNAL-VIS-001.1 (palette, brand, mode policy);
+  who reviews hierarchy; whether the console's unreachable-store status lines
+  (report finding 1) are a defect to fix.
+- Next: after those, capture the surfaces left out (console Groups detail,
+  authoring, Compare, Reports; landing; start-up) and re-review.
+
 ## Modernization audit (WI-0100, 2026-11-08)
 
 - Reports and machine-readable coverage: `docs/modernization/` (start at

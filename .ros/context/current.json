@@ -4,7 +4,7 @@
   "repository": "echelon-signal",
   "actor": "claude",
   "startedAt": "2026-08-31T18:55:58.931Z",
-  "updatedAt": "2026-12-04T21:17:03Z",
+  "updatedAt": "2026-12-19T14:21:55.000Z",
   "baselineDirtyPaths": [],
   "workItems": [
     {
@@ -5941,6 +5941,17 @@
       },
       "completedAt": "2026-12-04T21:16:43Z",
       "conclusion": "Obligation text and resolution say a closed group must be reopened and a finalized, sealed or superseded group cannot resume an interrupted import (AdminView.obligationIn, resumeImportFor)."
+    },
+    {
+      "id": "GH-125-PVD-PILOT",
+      "type": "research",
+      "state": "active",
+      "semanticState": "active",
+      "evidence": [],
+      "updatedAt": "2026-12-19T14:21:55.000Z",
+      "telemetryExecutionIds": [
+        "EXE-20261219T142156419Z-4b02ebd5"
+      ]
     }
   ]
 }

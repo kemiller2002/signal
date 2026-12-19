@@ -1,0 +1,4335 @@
+{
+  "format": "ve.visual-review/0.1",
+  "standardVersion": "0.1.0",
+  "repository": "kemiller2002/signal",
+  "revision": "20afb0f699539168b24405bf3ea0c8a2ffc30ada",
+  "reviewKind": "initial",
+  "decision": {
+    "id": "PVD-SIGNAL-2026-0001",
+    "status": "provisional",
+    "sha256": "9f379d0cdb2544ac252260ebaeaff76130e387753299db6c9d007ac78a72509e"
+  },
+  "designSystem": {
+    "name": "@echelon-foundry/design-system",
+    "version": "1.0.1",
+    "colorContract": "forma.color-contract/1.0.0",
+    "brand": "echelon (data-forma-brand=\"echelon\", from @echelon-foundry/echelon-theme 1.1.0)",
+    "modes": [
+      "light",
+      "dark"
+    ]
+  },
+  "requirements": [
+    "SIGNAL-VIS-001.5",
+    "SIGNAL-VIS-001.6",
+    "VE-COLOR-001.2"
+  ],
+  "environment": {
+    "browser": "chromium 158.0.8127.88 (headless, Playwright)",
+    "capturedAt": "2026-12-19T14:42:13.072Z",
+    "tool": "tests/visual/pvd/capture.spec.js through the real WASM engine and Limen kernel. 200% zoom is a 640 CSS px layout viewport at device pixel ratio 2 (1280 device px), which is what browser zoom produces; screening uses Chromium's emulated vision deficiencies; the signed-in console uses the browser suite's test-only GitHub and Fides fakes."
+  },
+  "surfaces": [
+    {
+      "id": "assessment",
+      "route": "web/index.html",
+      "critical": true,
+      "states": [
+        "default",
+        "selected",
+        "error",
+        "success"
+      ],
+      "colorCarriesCategory": true
+    },
+    {
+      "id": "survey",
+      "route": "web/survey/#r=… (the published paged demo survey)",
+      "critical": true,
+      "states": [
+        "default",
+        "loading",
+        "error",
+        "success"
+      ],
+      "colorCarriesCategory": false
+    },
+    {
+      "id": "administration",
+      "route": "web/admin/index.html",
+      "critical": true,
+      "states": [
+        "default",
+        "empty",
+        "error"
+      ],
+      "colorCarriesCategory": true
+    }
+  ],
+  "captures": [
+    {
+      "id": "assessment-default-light-390",
+      "surface": "assessment",
+      "state": "default",
+      "mode": "light",
+      "viewport": 390,
+      "zoom": 100,
+      "focus": false,
+      "condition": "none",
+      "screenshot": {
+        "path": "captures/assessment-default-light-390.png",
+        "sha256": "6eca83d05d5bff5075617ad092c0e1ba76a2feb5c0d694d1db7b96fe6f12f5e9"
+      }
+    },
+    {
+      "id": "assessment-default-light-1280",
+      "surface": "assessment",
+      "state": "default",
+      "mode": "light",
+      "viewport": 1280,
+      "zoom": 100,
+      "focus": false,
+      "condition": "none",
+      "screenshot": {
+        "path": "captures/assessment-default-light-1280.png",
+        "sha256": "5ce93c691434fe379863fb3468572015f50d7c22f963a8ccdf21612da58eb07b"
+      }
+    },
+    {
+      "id": "assessment-default-dark-390",
+      "surface": "assessment",
+      "state": "default",
+      "mode": "dark",
+      "viewport": 390,
+      "zoom": 100,
+      "focus": false,
+      "condition": "none",
+      "screenshot": {
+        "path": "captures/assessment-default-dark-390.png",
+        "sha256": "9b3c3743431eb6978e2f0747b2d727f6e0277c1beb5b0d41170befc88f3ed65f"
+      }
+    },
+    {
+      "id": "assessment-default-dark-1280",
+      "surface": "assessment",
+      "state": "default",
+      "mode": "dark",
+      "viewport": 1280,
+      "zoom": 100,
+      "focus": false,
+      "condition": "none",
+      "screenshot": {
+        "path": "captures/assessment-default-dark-1280.png",
+        "sha256": "23a7c58b5fa070009e3654bf5abad5187f9841938e39845d3c845df2ca305242"
+      }
+    },
+    {
+      "id": "assessment-default-light-320",
+      "surface": "assessment",
+      "state": "default",
+      "mode": "light",
+      "viewport": 320,
+      "zoom": 100,
+      "focus": false,
+      "condition": "none",
+      "screenshot": {
+        "path": "captures/assessment-default-light-320.png",
+        "sha256": "32619b84a0fd6cd76970fbafcca7d7d01d0f2c6dcdcdeff4013d0d5660d2f988"
+      }
+    },
+    {
+      "id": "assessment-default-light-768",
+      "surface": "assessment",
+      "state": "default",
+      "mode": "light",
+      "viewport": 768,
+      "zoom": 100,
+      "focus": false,
+      "condition": "none",
+      "screenshot": {
+        "path": "captures/assessment-default-light-768.png",
+        "sha256": "76e201cc3b5ab46a36ed8d9ba43b2cb37716d2079edc05fc426f769204c8c83f"
+      }
+    },
+    {
+      "id": "assessment-selected-light-1280",
+      "surface": "assessment",
+      "state": "selected",
+      "mode": "light",
+      "viewport": 1280,
+      "zoom": 100,
+      "focus": false,
+      "condition": "none",
+      "screenshot": {
+        "path": "captures/assessment-selected-light-1280.png",
+        "sha256": "4b40a5ebafc5a7f258cfaaf11795d1da27b3b3607d075ad7d24aed044e36538e"
+      }
+    },
+    {
+      "id": "assessment-error-light-1280",
+      "surface": "assessment",
+      "state": "error",
+      "mode": "light",
+      "viewport": 1280,
+      "zoom": 100,
+      "focus": false,
+      "condition": "none",
+      "screenshot": {
+        "path": "captures/assessment-error-light-1280.png",
+        "sha256": "2a6459dc9d60bde7be93d98ede08e5fa3a206d66e4d98bd5c983885fc382597a"
+      }
+    },
+    {
+      "id": "assessment-success-light-1280",
+      "surface": "assessment",
+      "state": "success",
+      "mode": "light",
+      "viewport": 1280,
+      "zoom": 100,
+      "focus": false,
+      "condition": "none",
+      "screenshot": {
+        "path": "captures/assessment-success-light-1280.png",
+        "sha256": "f6e07740a47c0d2ff671cfebfdb4cbac36a4babd6994c0486ff2f9f408939a77"
+      }
+    },
+    {
+      "id": "assessment-selected-dark-1280",
+      "surface": "assessment",
+      "state": "selected",
+      "mode": "dark",
+      "viewport": 1280,
+      "zoom": 100,
+      "focus": false,
+      "condition": "none",
+      "screenshot": {
+        "path": "captures/assessment-selected-dark-1280.png",
+        "sha256": "a0ddbff3b02f7310faff6dc2476ddae63c8522660b25793fe74efc8857b8d379"
+      }
+    },
+    {
+      "id": "assessment-error-dark-1280",
+      "surface": "assessment",
+      "state": "error",
+      "mode": "dark",
+      "viewport": 1280,
+      "zoom": 100,
+      "focus": false,
+      "condition": "none",
+      "screenshot": {
+        "path": "captures/assessment-error-dark-1280.png",
+        "sha256": "77bd93f6b7156b6248870a5c610b4820af756dad6c8e7cca8a8e74f3b8ec865e"
+      }
+    },
+    {
+      "id": "assessment-success-dark-1280",
+      "surface": "assessment",
+      "state": "success",
+      "mode": "dark",
+      "viewport": 1280,
+      "zoom": 100,
+      "focus": false,
+      "condition": "none",
+      "screenshot": {
+        "path": "captures/assessment-success-dark-1280.png",
+        "sha256": "b11c4064f2ee90deee1748eb0de6886e2c9ee11a023d138647563d45b2c374a6"
+      }
+    },
+    {
+      "id": "assessment-default-light-1280-focus",
+      "surface": "assessment",
+      "state": "default",
+      "mode": "light",
+      "viewport": 1280,
+      "zoom": 100,
+      "focus": true,
+      "condition": "none",
+      "screenshot": {
+        "path": "captures/assessment-default-light-1280-focus.png",
+        "sha256": "bf10e8a3b2e49c1cd1348f03e282aa8f06121c4e281ecadb6abd1d8b36517385"
+      }
+    },
+    {
+      "id": "assessment-default-dark-1280-focus",
+      "surface": "assessment",
+      "state": "default",
+      "mode": "dark",
+      "viewport": 1280,
+      "zoom": 100,
+      "focus": true,
+      "condition": "none",
+      "screenshot": {
+        "path": "captures/assessment-default-dark-1280-focus.png",
+        "sha256": "c0c9ded012e6abc8c2c403abfbb929c565fef6b0d64a1e8b0105a57c50889e27"
+      }
+    },
+    {
+      "id": "assessment-default-light-1280-zoom200",
+      "surface": "assessment",
+      "state": "default",
+      "mode": "light",
+      "viewport": 1280,
+      "zoom": 200,
+      "focus": false,
+      "condition": "none",
+      "screenshot": {
+        "path": "captures/assessment-default-light-1280-zoom200.png",
+        "sha256": "b44b5fc0966e7a94ac9de1acda4fff923ed4fb841f01e48be0807f779f2a1efd"
+      }
+    },
+    {
+      "id": "assessment-default-light-1280-forced-colors",
+      "surface": "assessment",
+      "state": "default",
+      "mode": "light",
+      "viewport": 1280,
+      "zoom": 100,
+      "focus": false,
+      "condition": "forced-colors",
+      "screenshot": {
+        "path": "captures/assessment-default-light-1280-forced-colors.png",
+        "sha256": "72340921d813decc49ceb995fd277b963eeafde0fff667f5388850d10712b283"
+      }
+    },
+    {
+      "id": "assessment-default-light-1280-grayscale",
+      "surface": "assessment",
+      "state": "default",
+      "mode": "light",
+      "viewport": 1280,
+      "zoom": 100,
+      "focus": false,
+      "condition": "grayscale",
+      "screenshot": {
+        "path": "captures/assessment-default-light-1280-grayscale.png",
+        "sha256": "203f7e596c58821775e7e5db143dcada4955e9058cc9f6047409ed016ab00925"
+      }
+    },
+    {
+      "id": "assessment-success-light-1280-grayscale",
+      "surface": "assessment",
+      "state": "success",
+      "mode": "light",
+      "viewport": 1280,
+      "zoom": 100,
+      "focus": false,
+      "condition": "grayscale",
+      "screenshot": {
+        "path": "captures/assessment-success-light-1280-grayscale.png",
+        "sha256": "0ad2160b6aa1c14a13cbf64f7f76e6b5f62b628157eefa787d520bdf2e4c6029"
+      }
+    },
+    {
+      "id": "assessment-default-light-1280-protan",
+      "surface": "assessment",
+      "state": "default",
+      "mode": "light",
+      "viewport": 1280,
+      "zoom": 100,
+      "focus": false,
+      "condition": "protan",
+      "screenshot": {
+        "path": "captures/assessment-default-light-1280-protan.png",
+        "sha256": "76d1ca07ab86fa1c441233c810df9047cb07f60d8b48f8eae418899e785993db"
+      }
+    },
+    {
+      "id": "assessment-success-light-1280-protan",
+      "surface": "assessment",
+      "state": "success",
+      "mode": "light",
+      "viewport": 1280,
+      "zoom": 100,
+      "focus": false,
+      "condition": "protan",
+      "screenshot": {
+        "path": "captures/assessment-success-light-1280-protan.png",
+        "sha256": "3f87c59e94702a706e417db8569fd35fcea8ce9e00085fef551286ee99c1fea0"
+      }
+    },
+    {
+      "id": "assessment-default-light-1280-deutan",
+      "surface": "assessment",
+      "state": "default",
+      "mode": "light",
+      "viewport": 1280,
+      "zoom": 100,
+      "focus": false,
+      "condition": "deutan",
+      "screenshot": {
+        "path": "captures/assessment-default-light-1280-deutan.png",
+        "sha256": "709d08529d852e3843980755164102fb7932b2204152d9eb7f144057234d59fc"
+      }
+    },
+    {
+      "id": "assessment-success-light-1280-deutan",
+      "surface": "assessment",
+      "state": "success",
+      "mode": "light",
+      "viewport": 1280,
+      "zoom": 100,
+      "focus": false,
+      "condition": "deutan",
+      "screenshot": {
+        "path": "captures/assessment-success-light-1280-deutan.png",
+        "sha256": "13f169abb50c2ba654b6c5d7ffebf31cc0de847d63d570bddfa8e349e5170cdb"
+      }
+    },
+    {
+      "id": "assessment-default-light-1280-tritan",
+      "surface": "assessment",
+      "state": "default",
+      "mode": "light",
+      "viewport": 1280,
+      "zoom": 100,
+      "focus": false,
+      "condition": "tritan",
+      "screenshot": {
+        "path": "captures/assessment-default-light-1280-tritan.png",
+        "sha256": "84f2400c866cde37243d4304a3ef685279d403247d75d42bd1f00d35b4229f58"
+      }
+    },
+    {
+      "id": "assessment-success-light-1280-tritan",
+      "surface": "assessment",
+      "state": "success",
+      "mode": "light",
+      "viewport": 1280,
+      "zoom": 100,
+      "focus": false,
+      "condition": "tritan",
+      "screenshot": {
+        "path": "captures/assessment-success-light-1280-tritan.png",
+        "sha256": "a6cae6d31fb60f550e64239e8550ebad23d2676fb2c9ec6a3c17a53eb5548ba0"
+      }
+    },
+    {
+      "id": "survey-default-light-390",
+      "surface": "survey",
+      "state": "default",
+      "mode": "light",
+      "viewport": 390,
+      "zoom": 100,
+      "focus": false,
+      "condition": "none",
+      "screenshot": {
+        "path": "captures/survey-default-light-390.png",
+        "sha256": "74edf76dcf8af9bf2eac15174ea23857204757359b5e3d05c57ac414cbd4df6d"
+      }
+    },
+    {
+      "id": "survey-default-light-1280",
+      "surface": "survey",
+      "state": "default",
+      "mode": "light",
+      "viewport": 1280,
+      "zoom": 100,
+      "focus": false,
+      "condition": "none",
+      "screenshot": {
+        "path": "captures/survey-default-light-1280.png",
+        "sha256": "821ee8fc79c8b6f9e751f216b6f427d106a810a99ad410092ca502be2a9f010d"
+      }
+    },
+    {
+      "id": "survey-default-dark-390",
+      "surface": "survey",
+      "state": "default",
+      "mode": "dark",
+      "viewport": 390,
+      "zoom": 100,
+      "focus": false,
+      "condition": "none",
+      "screenshot": {
+        "path": "captures/survey-default-dark-390.png",
+        "sha256": "bcc42a2ce4559ddc853ef6b04d5f425964e3b2132b1a6a534e96eedc496bc3bf"
+      }
+    },
+    {
+      "id": "survey-default-dark-1280",
+      "surface": "survey",
+      "state": "default",
+      "mode": "dark",
+      "viewport": 1280,
+      "zoom": 100,
+      "focus": false,
+      "condition": "none",
+      "screenshot": {
+        "path": "captures/survey-default-dark-1280.png",
+        "sha256": "2d7099eb0fbedd5f6648614b307a31ed49c57fd9c594fe5f150b05f6702537a0"
+      }
+    },
+    {
+      "id": "survey-default-light-320",
+      "surface": "survey",
+      "state": "default",
+      "mode": "light",
+      "viewport": 320,
+      "zoom": 100,
+      "focus": false,
+      "condition": "none",
+      "screenshot": {
+        "path": "captures/survey-default-light-320.png",
+        "sha256": "c9d3dc1ff96eff85490b6782187bce336c401f2dd054b32fa641e5254e408c0f"
+      }
+    },
+    {
+      "id": "survey-default-light-768",
+      "surface": "survey",
+      "state": "default",
+      "mode": "light",
+      "viewport": 768,
+      "zoom": 100,
+      "focus": false,
+      "condition": "none",
+      "screenshot": {
+        "path": "captures/survey-default-light-768.png",
+        "sha256": "b3cc2022686c969dd16c97a570d39d6ee275f06f2bd77b78b13d4ee54bf32fd5"
+      }
+    },
+    {
+      "id": "survey-loading-light-1280",
+      "surface": "survey",
+      "state": "loading",
+      "mode": "light",
+      "viewport": 1280,
+      "zoom": 100,
+      "focus": false,
+      "condition": "none",
+      "screenshot": {
+        "path": "captures/survey-loading-light-1280.png",
+        "sha256": "127a3e8083e175efecce9a810eb7d5c60329dd399b19d182bff17bc0d32283c2"
+      }
+    },
+    {
+      "id": "survey-error-light-1280",
+      "surface": "survey",
+      "state": "error",
+      "mode": "light",
+      "viewport": 1280,
+      "zoom": 100,
+      "focus": false,
+      "condition": "none",
+      "screenshot": {
+        "path": "captures/survey-error-light-1280.png",
+        "sha256": "3443aa62d396fa92618d06b227f5a9d69236a7acc5fb0d0e429132c5a05c8991"
+      }
+    },
+    {
+      "id": "survey-success-light-1280",
+      "surface": "survey",
+      "state": "success",
+      "mode": "light",
+      "viewport": 1280,
+      "zoom": 100,
+      "focus": false,
+      "condition": "none",
+      "screenshot": {
+        "path": "captures/survey-success-light-1280.png",
+        "sha256": "c524253fc17682c3f56488e6df03d389a0b44d941dab67541442bb7b98a5e82d"
+      }
+    },
+    {
+      "id": "survey-loading-dark-1280",
+      "surface": "survey",
+      "state": "loading",
+      "mode": "dark",
+      "viewport": 1280,
+      "zoom": 100,
+      "focus": false,
+      "condition": "none",
+      "screenshot": {
+        "path": "captures/survey-loading-dark-1280.png",
+        "sha256": "63eaf0a1e055af04a190e2e61ef818480f4d04287d9a9b5b77e5bd04bff6aee7"
+      }
+    },
+    {
+      "id": "survey-error-dark-1280",
+      "surface": "survey",
+      "state": "error",
+      "mode": "dark",
+      "viewport": 1280,
+      "zoom": 100,
+      "focus": false,
+      "condition": "none",
+      "screenshot": {
+        "path": "captures/survey-error-dark-1280.png",
+        "sha256": "0b6f2eeadfc590e650145bac200a10282d482fa6df352ed27094cc6a4af2b98a"
+      }
+    },
+    {
+      "id": "survey-success-dark-1280",
+      "surface": "survey",
+      "state": "success",
+      "mode": "dark",
+      "viewport": 1280,
+      "zoom": 100,
+      "focus": false,
+      "condition": "none",
+      "screenshot": {
+        "path": "captures/survey-success-dark-1280.png",
+        "sha256": "bbc7f8f90b026f4a35837140a0cc39f65dbdc136c4c89114ccd3c37784371221"
+      }
+    },
+    {
+      "id": "survey-default-light-1280-focus",
+      "surface": "survey",
+      "state": "default",
+      "mode": "light",
+      "viewport": 1280,
+      "zoom": 100,
+      "focus": true,
+      "condition": "none",
+      "screenshot": {
+        "path": "captures/survey-default-light-1280-focus.png",
+        "sha256": "3516506e643195e6041e02a7a525851ff1c440870306b6646b8d9095d551fe9f"
+      }
+    },
+    {
+      "id": "survey-default-dark-1280-focus",
+      "surface": "survey",
+      "state": "default",
+      "mode": "dark",
+      "viewport": 1280,
+      "zoom": 100,
+      "focus": true,
+      "condition": "none",
+      "screenshot": {
+        "path": "captures/survey-default-dark-1280-focus.png",
+        "sha256": "17d1063b77d6aa998586c7c5ce271a4ef8cea53a1b412b89de96bb30132bce1b"
+      }
+    },
+    {
+      "id": "survey-default-light-1280-zoom200",
+      "surface": "survey",
+      "state": "default",
+      "mode": "light",
+      "viewport": 1280,
+      "zoom": 200,
+      "focus": false,
+      "condition": "none",
+      "screenshot": {
+        "path": "captures/survey-default-light-1280-zoom200.png",
+        "sha256": "81e849bc250d9b317db1bae45fe5467e8dc0f114336bcb4c7ac4278bb919f726"
+      }
+    },
+    {
+      "id": "survey-default-light-1280-forced-colors",
+      "surface": "survey",
+      "state": "default",
+      "mode": "light",
+      "viewport": 1280,
+      "zoom": 100,
+      "focus": false,
+      "condition": "forced-colors",
+      "screenshot": {
+        "path": "captures/survey-default-light-1280-forced-colors.png",
+        "sha256": "1397c89d01ce2e786807024f8e9b2630b8240e40ca1a728af2a074f1e00bfc3a"
+      }
+    },
+    {
+      "id": "administration-default-light-390",
+      "surface": "administration",
+      "state": "default",
+      "mode": "light",
+      "viewport": 390,
+      "zoom": 100,
+      "focus": false,
+      "condition": "none",
+      "screenshot": {
+        "path": "captures/administration-default-light-390.png",
+        "sha256": "8a6f3e9b3474ab90c88068bc4fb3627b6e907cdeafdb88a41c24a7209820c0db"
+      }
+    },
+    {
+      "id": "administration-default-light-1280",
+      "surface": "administration",
+      "state": "default",
+      "mode": "light",
+      "viewport": 1280,
+      "zoom": 100,
+      "focus": false,
+      "condition": "none",
+      "screenshot": {
+        "path": "captures/administration-default-light-1280.png",
+        "sha256": "029b30a6a804abf7e8961231768d5684d8b0c25602269872987e1392b7330ac0"
+      }
+    },
+    {
+      "id": "administration-default-dark-390",
+      "surface": "administration",
+      "state": "default",
+      "mode": "dark",
+      "viewport": 390,
+      "zoom": 100,
+      "focus": false,
+      "condition": "none",
+      "screenshot": {
+        "path": "captures/administration-default-dark-390.png",
+        "sha256": "cd8cf1f6c8c922dfee9903fd9dc4673b4de0d22fe04e79f2a8d18152c3f04149"
+      }
+    },
+    {
+      "id": "administration-default-dark-1280",
+      "surface": "administration",
+      "state": "default",
+      "mode": "dark",
+      "viewport": 1280,
+      "zoom": 100,
+      "focus": false,
+      "condition": "none",
+      "screenshot": {
+        "path": "captures/administration-default-dark-1280.png",
+        "sha256": "fa916fccd22a16c5b4a89d94f438e700e53e3aab433c4d6703b4ea5c7daf9a04"
+      }
+    },
+    {
+      "id": "administration-default-light-320",
+      "surface": "administration",
+      "state": "default",
+      "mode": "light",
+      "viewport": 320,
+      "zoom": 100,
+      "focus": false,
+      "condition": "none",
+      "screenshot": {
+        "path": "captures/administration-default-light-320.png",
+        "sha256": "6c558b502c8a5f5fc30a601dc0965965dd3aea577b7cbf1c7a3ea0e80cc77b89"
+      }
+    },
+    {
+      "id": "administration-default-light-768",
+      "surface": "administration",
+      "state": "default",
+      "mode": "light",
+      "viewport": 768,
+      "zoom": 100,
+      "focus": false,
+      "condition": "none",
+      "screenshot": {
+        "path": "captures/administration-default-light-768.png",
+        "sha256": "36dc6aefce160b127242ca5a047027faf9d8aec70d671bcc98a083e0fac0147c"
+      }
+    },
+    {
+      "id": "administration-empty-light-1280",
+      "surface": "administration",
+      "state": "empty",
+      "mode": "light",
+      "viewport": 1280,
+      "zoom": 100,
+      "focus": false,
+      "condition": "none",
+      "screenshot": {
+        "path": "captures/administration-empty-light-1280.png",
+        "sha256": "e9122c77731bd7992aee698d8ad7549937593d7afd716391ed38261517225cf1"
+      }
+    },
+    {
+      "id": "administration-error-light-1280",
+      "surface": "administration",
+      "state": "error",
+      "mode": "light",
+      "viewport": 1280,
+      "zoom": 100,
+      "focus": false,
+      "condition": "none",
+      "screenshot": {
+        "path": "captures/administration-error-light-1280.png",
+        "sha256": "34e527c5b00ac63e95bf290ffedd9cb4b26709e0a09b862a08347762278a3d8b"
+      }
+    },
+    {
+      "id": "administration-empty-dark-1280",
+      "surface": "administration",
+      "state": "empty",
+      "mode": "dark",
+      "viewport": 1280,
+      "zoom": 100,
+      "focus": false,
+      "condition": "none",
+      "screenshot": {
+        "path": "captures/administration-empty-dark-1280.png",
+        "sha256": "996ab5158e73161e99424528bd5d71bb3fc37ad146f819456d36b4a790df0882"
+      }
+    },
+    {
+      "id": "administration-error-dark-1280",
+      "surface": "administration",
+      "state": "error",
+      "mode": "dark",
+      "viewport": 1280,
+      "zoom": 100,
+      "focus": false,
+      "condition": "none",
+      "screenshot": {
+        "path": "captures/administration-error-dark-1280.png",
+        "sha256": "f1f22619d35ee3612622593c6240d8b516086ce80a62f70c1fde82032b33f85d"
+      }
+    },
+    {
+      "id": "administration-default-light-1280-focus",
+      "surface": "administration",
+      "state": "default",
+      "mode": "light",
+      "viewport": 1280,
+      "zoom": 100,
+      "focus": true,
+      "condition": "none",
+      "screenshot": {
+        "path": "captures/administration-default-light-1280-focus.png",
+        "sha256": "1c017300d62515641a5c5fcfa6aa10ca5347c0695f98be0b0693e26307369cd7"
+      }
+    },
+    {
+      "id": "administration-default-dark-1280-focus",
+      "surface": "administration",
+      "state": "default",
+      "mode": "dark",
+      "viewport": 1280,
+      "zoom": 100,
+      "focus": true,
+      "condition": "none",
+      "screenshot": {
+        "path": "captures/administration-default-dark-1280-focus.png",
+        "sha256": "d5b16082a8064cec8576ef6dcb92c2ed776aab3471e62397ee9a647435152cbf"
+      }
+    },
+    {
+      "id": "administration-default-light-1280-zoom200",
+      "surface": "administration",
+      "state": "default",
+      "mode": "light",
+      "viewport": 1280,
+      "zoom": 200,
+      "focus": false,
+      "condition": "none",
+      "screenshot": {
+        "path": "captures/administration-default-light-1280-zoom200.png",
+        "sha256": "c1f516a1be1beac821d038cc54c16568a04eaa07a1621761313849dd73bfb0cc"
+      }
+    },
+    {
+      "id": "administration-default-light-1280-forced-colors",
+      "surface": "administration",
+      "state": "default",
+      "mode": "light",
+      "viewport": 1280,
+      "zoom": 100,
+      "focus": false,
+      "condition": "forced-colors",
+      "screenshot": {
+        "path": "captures/administration-default-light-1280-forced-colors.png",
+        "sha256": "8f8f34deae8247f10193d2ad3bb907083732df2c5b4021156bf3aecd2584c885"
+      }
+    },
+    {
+      "id": "administration-default-light-1280-grayscale",
+      "surface": "administration",
+      "state": "default",
+      "mode": "light",
+      "viewport": 1280,
+      "zoom": 100,
+      "focus": false,
+      "condition": "grayscale",
+      "screenshot": {
+        "path": "captures/administration-default-light-1280-grayscale.png",
+        "sha256": "1a520542a25c83171efd7e2d3a91f7f61812154a5bbf9a7b6fd8b048a406cf5d"
+      }
+    },
+    {
+      "id": "administration-error-light-1280-grayscale",
+      "surface": "administration",
+      "state": "error",
+      "mode": "light",
+      "viewport": 1280,
+      "zoom": 100,
+      "focus": false,
+      "condition": "grayscale",
+      "screenshot": {
+        "path": "captures/administration-error-light-1280-grayscale.png",
+        "sha256": "edf48234581c1dd761551929e0e78863fc8a2bc2010cb377009fe4c9a6dd4aa5"
+      }
+    },
+    {
+      "id": "administration-default-light-1280-protan",
+      "surface": "administration",
+      "state": "default",
+      "mode": "light",
+      "viewport": 1280,
+      "zoom": 100,
+      "focus": false,
+      "condition": "protan",
+      "screenshot": {
+        "path": "captures/administration-default-light-1280-protan.png",
+        "sha256": "b840feb801dfb695c507bf009bce6dc06e62a5af3a884bd15dc73d95a4bb2722"
+      }
+    },
+    {
+      "id": "administration-error-light-1280-protan",
+      "surface": "administration",
+      "state": "error",
+      "mode": "light",
+      "viewport": 1280,
+      "zoom": 100,
+      "focus": false,
+      "condition": "protan",
+      "screenshot": {
+        "path": "captures/administration-error-light-1280-protan.png",
+        "sha256": "2bc983e809dbbb139b65dba7c7afb27833832db16e5d12c135db61171878183b"
+      }
+    },
+    {
+      "id": "administration-default-light-1280-deutan",
+      "surface": "administration",
+      "state": "default",
+      "mode": "light",
+      "viewport": 1280,
+      "zoom": 100,
+      "focus": false,
+      "condition": "deutan",
+      "screenshot": {
+        "path": "captures/administration-default-light-1280-deutan.png",
+        "sha256": "b3d1503b312398aa8477177f0c1803fda3b33bbe8ee3e55b565eaca1399310d8"
+      }
+    },
+    {
+      "id": "administration-error-light-1280-deutan",
+      "surface": "administration",
+      "state": "error",
+      "mode": "light",
+      "viewport": 1280,
+      "zoom": 100,
+      "focus": false,
+      "condition": "deutan",
+      "screenshot": {
+        "path": "captures/administration-error-light-1280-deutan.png",
+        "sha256": "bb28cdc0731e5c188b098d512b2f53d59865209a63308d49743d25c628327a52"
+      }
+    },
+    {
+      "id": "administration-default-light-1280-tritan",
+      "surface": "administration",
+      "state": "default",
+      "mode": "light",
+      "viewport": 1280,
+      "zoom": 100,
+      "focus": false,
+      "condition": "tritan",
+      "screenshot": {
+        "path": "captures/administration-default-light-1280-tritan.png",
+        "sha256": "f9b1ad30f9efdcbc7063bd87717439f991ce097b3f5bf34a03e424961c969b50"
+      }
+    },
+    {
+      "id": "administration-error-light-1280-tritan",
+      "surface": "administration",
+      "state": "error",
+      "mode": "light",
+      "viewport": 1280,
+      "zoom": 100,
+      "focus": false,
+      "condition": "tritan",
+      "screenshot": {
+        "path": "captures/administration-error-light-1280-tritan.png",
+        "sha256": "3d8219f5b3e5600913a6ca94893054eb3567373b9e12e0c634aa70c1f6932709"
+      }
+    }
+  ],
+  "contrast": [
+    {
+      "capture": "assessment-default-light-390",
+      "element": "span.forma-app-identity__name \"Signal\"",
+      "role": "body text",
+      "foreground": "#202421",
+      "background": "#f8f6f1",
+      "ratio": 14.56,
+      "kind": "text",
+      "result": "PASS"
+    },
+    {
+      "capture": "assessment-default-light-390",
+      "element": "h1.echelon-heading \"Software Delivery Reality Assessment\" (+1 more with the same colours)",
+      "role": "heading",
+      "foreground": "#202421",
+      "background": "#f2efe7",
+      "ratio": 13.68,
+      "kind": "large-text",
+      "result": "PASS"
+    },
+    {
+      "capture": "assessment-default-light-390",
+      "element": "p#assessment-version \"SDRA 0.1.0-draft\" (+18 more with the same colours)",
+      "role": "body text",
+      "foreground": "#686d68",
+      "background": "#f2efe7",
+      "ratio": 4.6,
+      "kind": "text",
+      "result": "PASS"
+    },
+    {
+      "capture": "assessment-default-light-390",
+      "element": "span#progress-label \"Progress\"",
+      "role": "body text",
+      "foreground": "#171a18",
+      "background": "#f2efe7",
+      "ratio": 15.26,
+      "kind": "text",
+      "result": "PASS"
+    },
+    {
+      "capture": "assessment-default-light-390",
+      "element": "legend.forma-ordinal-scale__legend \"Major requirements are expected to be substantia\" (+134 more with the same colours)",
+      "role": "form label",
+      "foreground": "#171a18",
+      "background": "#f2efe7",
+      "ratio": 15.26,
+      "kind": "text",
+      "result": "PASS"
+    },
+    {
+      "capture": "assessment-default-light-390",
+      "element": "button#see-results \"See results\"",
+      "role": "button text",
+      "foreground": "#171a18",
+      "background": "#f2efe7",
+      "ratio": 15.26,
+      "kind": "text",
+      "result": "PASS"
+    },
+    {
+      "capture": "assessment-default-light-1280",
+      "element": "span.forma-app-identity__name \"Signal\"",
+      "role": "body text",
+      "foreground": "#202421",
+      "background": "#f8f6f1",
+      "ratio": 14.56,
+      "kind": "text",
+      "result": "PASS"
+    },
+    {
+      "capture": "assessment-default-light-1280",
+      "element": "h1.echelon-heading \"Software Delivery Reality Assessment\" (+1 more with the same colours)",
+      "role": "heading",
+      "foreground": "#202421",
+      "background": "#f2efe7",
+      "ratio": 13.68,
+      "kind": "large-text",
+      "result": "PASS"
+    },
+    {
+      "capture": "assessment-default-light-1280",
+      "element": "p#assessment-version \"SDRA 0.1.0-draft\" (+18 more with the same colours)",
+      "role": "body text",
+      "foreground": "#686d68",
+      "background": "#f2efe7",
+      "ratio": 4.6,
+      "kind": "text",
+      "result": "PASS"
+    },
+    {
+      "capture": "assessment-default-light-1280",
+      "element": "span#progress-label \"Progress\"",
+      "role": "body text",
+      "foreground": "#171a18",
+      "background": "#f2efe7",
+      "ratio": 15.26,
+      "kind": "text",
+      "result": "PASS"
+    },
+    {
+      "capture": "assessment-default-light-1280",
+      "element": "legend.forma-ordinal-scale__legend \"Major requirements are expected to be substantia\" (+134 more with the same colours)",
+      "role": "form label",
+      "foreground": "#171a18",
+      "background": "#f2efe7",
+      "ratio": 15.26,
+      "kind": "text",
+      "result": "PASS"
+    },
+    {
+      "capture": "assessment-default-light-1280",
+      "element": "button#see-results \"See results\"",
+      "role": "button text",
+      "foreground": "#171a18",
+      "background": "#f2efe7",
+      "ratio": 15.26,
+      "kind": "text",
+      "result": "PASS"
+    },
+    {
+      "capture": "assessment-default-dark-390",
+      "element": "span.forma-app-identity__name \"Signal\"",
+      "role": "body text",
+      "foreground": "#f2efe7",
+      "background": "#202421",
+      "ratio": 13.68,
+      "kind": "text",
+      "result": "PASS"
+    },
+    {
+      "capture": "assessment-default-dark-390",
+      "element": "h1.echelon-heading \"Software Delivery Reality Assessment\" (+1 more with the same colours)",
+      "role": "heading",
+      "foreground": "#f2efe7",
+      "background": "#171a18",
+      "ratio": 15.26,
+      "kind": "large-text",
+      "result": "PASS"
+    },
+    {
+      "capture": "assessment-default-dark-390",
+      "element": "p#assessment-version \"SDRA 0.1.0-draft\" (+18 more with the same colours)",
+      "role": "body text",
+      "foreground": "#e3e0d7",
+      "background": "#171a18",
+      "ratio": 13.29,
+      "kind": "text",
+      "result": "PASS"
+    },
+    {
+      "capture": "assessment-default-dark-390",
+      "element": "span#progress-label \"Progress\"",
+      "role": "body text",
+      "foreground": "#f2efe7",
+      "background": "#171a18",
+      "ratio": 15.26,
+      "kind": "text",
+      "result": "PASS"
+    },
+    {
+      "capture": "assessment-default-dark-390",
+      "element": "legend.forma-ordinal-scale__legend \"Major requirements are expected to be substantia\" (+134 more with the same colours)",
+      "role": "form label",
+      "foreground": "#f2efe7",
+      "background": "#171a18",
+      "ratio": 15.26,
+      "kind": "text",
+      "result": "PASS"
+    },
+    {
+      "capture": "assessment-default-dark-390",
+      "element": "button#see-results \"See results\"",
+      "role": "button text",
+      "foreground": "#f2efe7",
+      "background": "#171a18",
+      "ratio": 15.26,
+      "kind": "text",
+      "result": "PASS"
+    },
+    {
+      "capture": "assessment-default-dark-1280",
+      "element": "span.forma-app-identity__name \"Signal\"",
+      "role": "body text",
+      "foreground": "#f2efe7",
+      "background": "#202421",
+      "ratio": 13.68,
+      "kind": "text",
+      "result": "PASS"
+    },
+    {
+      "capture": "assessment-default-dark-1280",
+      "element": "h1.echelon-heading \"Software Delivery Reality Assessment\" (+1 more with the same colours)",
+      "role": "heading",
+      "foreground": "#f2efe7",
+      "background": "#171a18",
+      "ratio": 15.26,
+      "kind": "large-text",
+      "result": "PASS"
+    },
+    {
+      "capture": "assessment-default-dark-1280",
+      "element": "p#assessment-version \"SDRA 0.1.0-draft\" (+18 more with the same colours)",
+      "role": "body text",
+      "foreground": "#e3e0d7",
+      "background": "#171a18",
+      "ratio": 13.29,
+      "kind": "text",
+      "result": "PASS"
+    },
+    {
+      "capture": "assessment-default-dark-1280",
+      "element": "span#progress-label \"Progress\"",
+      "role": "body text",
+      "foreground": "#f2efe7",
+      "background": "#171a18",
+      "ratio": 15.26,
+      "kind": "text",
+      "result": "PASS"
+    },
+    {
+      "capture": "assessment-default-dark-1280",
+      "element": "legend.forma-ordinal-scale__legend \"Major requirements are expected to be substantia\" (+134 more with the same colours)",
+      "role": "form label",
+      "foreground": "#f2efe7",
+      "background": "#171a18",
+      "ratio": 15.26,
+      "kind": "text",
+      "result": "PASS"
+    },
+    {
+      "capture": "assessment-default-dark-1280",
+      "element": "button#see-results \"See results\"",
+      "role": "button text",
+      "foreground": "#f2efe7",
+      "background": "#171a18",
+      "ratio": 15.26,
+      "kind": "text",
+      "result": "PASS"
+    },
+    {
+      "capture": "assessment-default-light-320",
+      "element": "span.forma-app-identity__name \"Signal\"",
+      "role": "body text",
+      "foreground": "#202421",
+      "background": "#f8f6f1",
+      "ratio": 14.56,
+      "kind": "text",
+      "result": "PASS"
+    },
+    {
+      "capture": "assessment-default-light-320",
+      "element": "h1.echelon-heading \"Software Delivery Reality Assessment\" (+1 more with the same colours)",
+      "role": "heading",
+      "foreground": "#202421",
+      "background": "#f2efe7",
+      "ratio": 13.68,
+      "kind": "large-text",
+      "result": "PASS"
+    },
+    {
+      "capture": "assessment-default-light-320",
+      "element": "p#assessment-version \"SDRA 0.1.0-draft\" (+18 more with the same colours)",
+      "role": "body text",
+      "foreground": "#686d68",
+      "background": "#f2efe7",
+      "ratio": 4.6,
+      "kind": "text",
+      "result": "PASS"
+    },
+    {
+      "capture": "assessment-default-light-320",
+      "element": "span#progress-label \"Progress\"",
+      "role": "body text",
+      "foreground": "#171a18",
+      "background": "#f2efe7",
+      "ratio": 15.26,
+      "kind": "text",
+      "result": "PASS"
+    },
+    {
+      "capture": "assessment-default-light-320",
+      "element": "legend.forma-ordinal-scale__legend \"Major requirements are expected to be substantia\" (+134 more with the same colours)",
+      "role": "form label",
+      "foreground": "#171a18",
+      "background": "#f2efe7",
+      "ratio": 15.26,
+      "kind": "text",
+      "result": "PASS"
+    },
+    {
+      "capture": "assessment-default-light-320",
+      "element": "button#see-results \"See results\"",
+      "role": "button text",
+      "foreground": "#171a18",
+      "background": "#f2efe7",
+      "ratio": 15.26,
+      "kind": "text",
+      "result": "PASS"
+    },
+    {
+      "capture": "assessment-default-light-768",
+      "element": "span.forma-app-identity__name \"Signal\"",
+      "role": "body text",
+      "foreground": "#202421",
+      "background": "#f8f6f1",
+      "ratio": 14.56,
+      "kind": "text",
+      "result": "PASS"
+    },
+    {
+      "capture": "assessment-default-light-768",
+      "element": "h1.echelon-heading \"Software Delivery Reality Assessment\" (+1 more with the same colours)",
+      "role": "heading",
+      "foreground": "#202421",
+      "background": "#f2efe7",
+      "ratio": 13.68,
+      "kind": "large-text",
+      "result": "PASS"
+    },
+    {
+      "capture": "assessment-default-light-768",
+      "element": "p#assessment-version \"SDRA 0.1.0-draft\" (+18 more with the same colours)",
+      "role": "body text",
+      "foreground": "#686d68",
+      "background": "#f2efe7",
+      "ratio": 4.6,
+      "kind": "text",
+      "result": "PASS"
+    },
+    {
+      "capture": "assessment-default-light-768",
+      "element": "span#progress-label \"Progress\"",
+      "role": "body text",
+      "foreground": "#171a18",
+      "background": "#f2efe7",
+      "ratio": 15.26,
+      "kind": "text",
+      "result": "PASS"
+    },
+    {
+      "capture": "assessment-default-light-768",
+      "element": "legend.forma-ordinal-scale__legend \"Major requirements are expected to be substantia\" (+134 more with the same colours)",
+      "role": "form label",
+      "foreground": "#171a18",
+      "background": "#f2efe7",
+      "ratio": 15.26,
+      "kind": "text",
+      "result": "PASS"
+    },
+    {
+      "capture": "assessment-default-light-768",
+      "element": "button#see-results \"See results\"",
+      "role": "button text",
+      "foreground": "#171a18",
+      "background": "#f2efe7",
+      "ratio": 15.26,
+      "kind": "text",
+      "result": "PASS"
+    },
+    {
+      "capture": "assessment-selected-light-1280",
+      "element": "span.forma-app-identity__name \"Signal\"",
+      "role": "body text",
+      "foreground": "#202421",
+      "background": "#f8f6f1",
+      "ratio": 14.56,
+      "kind": "text",
+      "result": "PASS"
+    },
+    {
+      "capture": "assessment-selected-light-1280",
+      "element": "h1.echelon-heading \"Software Delivery Reality Assessment\" (+1 more with the same colours)",
+      "role": "heading",
+      "foreground": "#202421",
+      "background": "#f2efe7",
+      "ratio": 13.68,
+      "kind": "large-text",
+      "result": "PASS"
+    },
+    {
+      "capture": "assessment-selected-light-1280",
+      "element": "p#assessment-version \"SDRA 0.1.0-draft\" (+18 more with the same colours)",
+      "role": "body text",
+      "foreground": "#686d68",
+      "background": "#f2efe7",
+      "ratio": 4.6,
+      "kind": "text",
+      "result": "PASS"
+    },
+    {
+      "capture": "assessment-selected-light-1280",
+      "element": "span#progress-label \"Progress\"",
+      "role": "body text",
+      "foreground": "#171a18",
+      "background": "#f2efe7",
+      "ratio": 15.26,
+      "kind": "text",
+      "result": "PASS"
+    },
+    {
+      "capture": "assessment-selected-light-1280",
+      "element": "legend.forma-ordinal-scale__legend \"Major requirements are expected to be substantia\" (+132 more with the same colours)",
+      "role": "form label",
+      "foreground": "#171a18",
+      "background": "#f2efe7",
+      "ratio": 15.26,
+      "kind": "text",
+      "result": "PASS"
+    },
+    {
+      "capture": "assessment-selected-light-1280",
+      "element": "span.forma-ordinal-option__label \"Often\" (+1 more with the same colours)",
+      "role": "form label",
+      "foreground": "#f2efe7",
+      "background": "#202421",
+      "ratio": 13.68,
+      "kind": "text",
+      "result": "PASS"
+    },
+    {
+      "capture": "assessment-selected-light-1280",
+      "element": "button#see-results \"See results\"",
+      "role": "button text",
+      "foreground": "#171a18",
+      "background": "#f2efe7",
+      "ratio": 15.26,
+      "kind": "text",
+      "result": "PASS"
+    },
+    {
+      "capture": "assessment-error-light-1280",
+      "element": "span.forma-app-identity__name \"Signal\"",
+      "role": "body text",
+      "foreground": "#202421",
+      "background": "#f8f6f1",
+      "ratio": 14.56,
+      "kind": "text",
+      "result": "PASS"
+    },
+    {
+      "capture": "assessment-error-light-1280",
+      "element": "h1.echelon-heading \"Software Delivery Reality Assessment\" (+1 more with the same colours)",
+      "role": "heading",
+      "foreground": "#202421",
+      "background": "#f2efe7",
+      "ratio": 13.68,
+      "kind": "large-text",
+      "result": "PASS"
+    },
+    {
+      "capture": "assessment-error-light-1280",
+      "element": "p#assessment-version \"SDRA 0.1.0-draft\" (+18 more with the same colours)",
+      "role": "body text",
+      "foreground": "#686d68",
+      "background": "#f2efe7",
+      "ratio": 4.6,
+      "kind": "text",
+      "result": "PASS"
+    },
+    {
+      "capture": "assessment-error-light-1280",
+      "element": "span#progress-label \"Progress\"",
+      "role": "body text",
+      "foreground": "#171a18",
+      "background": "#f2efe7",
+      "ratio": 15.26,
+      "kind": "text",
+      "result": "PASS"
+    },
+    {
+      "capture": "assessment-error-light-1280",
+      "element": "p#refusal-message \"14 questions still need an answer. \"Don't know\",\"",
+      "role": "alert text",
+      "foreground": "#171a18",
+      "background": "#f2efe7",
+      "ratio": 15.26,
+      "kind": "text",
+      "result": "PASS"
+    },
+    {
+      "capture": "assessment-error-light-1280",
+      "element": "legend.forma-ordinal-scale__legend \"Major requirements are expected to be substantia\" (+133 more with the same colours)",
+      "role": "form label",
+      "foreground": "#171a18",
+      "background": "#f2efe7",
+      "ratio": 15.26,
+      "kind": "text",
+      "result": "PASS"
+    },
+    {
+      "capture": "assessment-error-light-1280",
+      "element": "span.forma-ordinal-option__label \"Often\"",
+      "role": "form label",
+      "foreground": "#f2efe7",
+      "background": "#202421",
+      "ratio": 13.68,
+      "kind": "text",
+      "result": "PASS"
+    },
+    {
+      "capture": "assessment-error-light-1280",
+      "element": "button#see-results \"See results\"",
+      "role": "button text",
+      "foreground": "#171a18",
+      "background": "#f2efe7",
+      "ratio": 15.26,
+      "kind": "text",
+      "result": "PASS"
+    },
+    {
+      "capture": "assessment-success-light-1280",
+      "element": "span.forma-app-identity__name \"Signal\"",
+      "role": "body text",
+      "foreground": "#202421",
+      "background": "#f8f6f1",
+      "ratio": 14.56,
+      "kind": "text",
+      "result": "PASS"
+    },
+    {
+      "capture": "assessment-success-light-1280",
+      "element": "h1.echelon-heading \"Software Delivery Reality Assessment\" (+1 more with the same colours)",
+      "role": "heading",
+      "foreground": "#202421",
+      "background": "#f2efe7",
+      "ratio": 13.68,
+      "kind": "large-text",
+      "result": "PASS"
+    },
+    {
+      "capture": "assessment-success-light-1280",
+      "element": "p#assessment-version \"SDRA 0.1.0-draft\" (+1 more with the same colours)",
+      "role": "body text",
+      "foreground": "#686d68",
+      "background": "#f2efe7",
+      "ratio": 4.6,
+      "kind": "text",
+      "result": "PASS"
+    },
+    {
+      "capture": "assessment-success-light-1280",
+      "element": "span#scored-count \"2 of 3 dimensions scored\"",
+      "role": "body text",
+      "foreground": "#171a18",
+      "background": "#f2efe7",
+      "ratio": 15.26,
+      "kind": "text",
+      "result": "PASS"
+    },
+    {
+      "capture": "assessment-success-light-1280",
+      "element": "th \"Dimension\" (+3 more with the same colours)",
+      "role": "table text",
+      "foreground": "#171a18",
+      "background": "#e3e0d7",
+      "ratio": 13.29,
+      "kind": "text",
+      "result": "PASS"
+    },
+    {
+      "capture": "assessment-success-light-1280",
+      "element": "td \"Plan Commitment\" (+9 more with the same colours)",
+      "role": "table text",
+      "foreground": "#171a18",
+      "background": "#f2efe7",
+      "ratio": 15.26,
+      "kind": "text",
+      "result": "PASS"
+    },
+    {
+      "capture": "assessment-success-light-1280",
+      "element": "h3#methodology-title \"How this was calculated\"",
+      "role": "heading",
+      "foreground": "#3a403c",
+      "background": "#efe5da",
+      "ratio": 8.54,
+      "kind": "text",
+      "result": "PASS"
+    },
+    {
+      "capture": "assessment-success-light-1280",
+      "element": "p#methodology \"Each dimension score is the mean of its numeric \"",
+      "role": "body text",
+      "foreground": "#3a403c",
+      "background": "#efe5da",
+      "ratio": 8.54,
+      "kind": "text",
+      "result": "PASS"
+    },
+    {
+      "capture": "assessment-success-light-1280",
+      "element": "button#edit-answers \"Edit answers\" (+1 more with the same colours)",
+      "role": "button text",
+      "foreground": "#171a18",
+      "background": "#f2efe7",
+      "ratio": 15.26,
+      "kind": "text",
+      "result": "PASS"
+    },
+    {
+      "capture": "assessment-selected-dark-1280",
+      "element": "span.forma-app-identity__name \"Signal\"",
+      "role": "body text",
+      "foreground": "#f2efe7",
+      "background": "#202421",
+      "ratio": 13.68,
+      "kind": "text",
+      "result": "PASS"
+    },
+    {
+      "capture": "assessment-selected-dark-1280",
+      "element": "h1.echelon-heading \"Software Delivery Reality Assessment\" (+1 more with the same colours)",
+      "role": "heading",
+      "foreground": "#f2efe7",
+      "background": "#171a18",
+      "ratio": 15.26,
+      "kind": "large-text",
+      "result": "PASS"
+    },
+    {
+      "capture": "assessment-selected-dark-1280",
+      "element": "p#assessment-version \"SDRA 0.1.0-draft\" (+18 more with the same colours)",
+      "role": "body text",
+      "foreground": "#e3e0d7",
+      "background": "#171a18",
+      "ratio": 13.29,
+      "kind": "text",
+      "result": "PASS"
+    },
+    {
+      "capture": "assessment-selected-dark-1280",
+      "element": "span#progress-label \"Progress\"",
+      "role": "body text",
+      "foreground": "#f2efe7",
+      "background": "#171a18",
+      "ratio": 15.26,
+      "kind": "text",
+      "result": "PASS"
+    },
+    {
+      "capture": "assessment-selected-dark-1280",
+      "element": "legend.forma-ordinal-scale__legend \"Major requirements are expected to be substantia\" (+132 more with the same colours)",
+      "role": "form label",
+      "foreground": "#f2efe7",
+      "background": "#171a18",
+      "ratio": 15.26,
+      "kind": "text",
+      "result": "PASS"
+    },
+    {
+      "capture": "assessment-selected-dark-1280",
+      "element": "span.forma-ordinal-option__label \"Often\" (+1 more with the same colours)",
+      "role": "form label",
+      "foreground": "#171a18",
+      "background": "#f2efe7",
+      "ratio": 15.26,
+      "kind": "text",
+      "result": "PASS"
+    },
+    {
+      "capture": "assessment-selected-dark-1280",
+      "element": "button#see-results \"See results\"",
+      "role": "button text",
+      "foreground": "#f2efe7",
+      "background": "#171a18",
+      "ratio": 15.26,
+      "kind": "text",
+      "result": "PASS"
+    },
+    {
+      "capture": "assessment-error-dark-1280",
+      "element": "span.forma-app-identity__name \"Signal\"",
+      "role": "body text",
+      "foreground": "#f2efe7",
+      "background": "#202421",
+      "ratio": 13.68,
+      "kind": "text",
+      "result": "PASS"
+    },
+    {
+      "capture": "assessment-error-dark-1280",
+      "element": "h1.echelon-heading \"Software Delivery Reality Assessment\" (+1 more with the same colours)",
+      "role": "heading",
+      "foreground": "#f2efe7",
+      "background": "#171a18",
+      "ratio": 15.26,
+      "kind": "large-text",
+      "result": "PASS"
+    },
+    {
+      "capture": "assessment-error-dark-1280",
+      "element": "p#assessment-version \"SDRA 0.1.0-draft\" (+18 more with the same colours)",
+      "role": "body text",
+      "foreground": "#e3e0d7",
+      "background": "#171a18",
+      "ratio": 13.29,
+      "kind": "text",
+      "result": "PASS"
+    },
+    {
+      "capture": "assessment-error-dark-1280",
+      "element": "span#progress-label \"Progress\"",
+      "role": "body text",
+      "foreground": "#f2efe7",
+      "background": "#171a18",
+      "ratio": 15.26,
+      "kind": "text",
+      "result": "PASS"
+    },
+    {
+      "capture": "assessment-error-dark-1280",
+      "element": "p#refusal-message \"14 questions still need an answer. \"Don't know\",\"",
+      "role": "alert text",
+      "foreground": "#f2efe7",
+      "background": "#171a18",
+      "ratio": 15.26,
+      "kind": "text",
+      "result": "PASS"
+    },
+    {
+      "capture": "assessment-error-dark-1280",
+      "element": "legend.forma-ordinal-scale__legend \"Major requirements are expected to be substantia\" (+133 more with the same colours)",
+      "role": "form label",
+      "foreground": "#f2efe7",
+      "background": "#171a18",
+      "ratio": 15.26,
+      "kind": "text",
+      "result": "PASS"
+    },
+    {
+      "capture": "assessment-error-dark-1280",
+      "element": "span.forma-ordinal-option__label \"Often\"",
+      "role": "form label",
+      "foreground": "#171a18",
+      "background": "#f2efe7",
+      "ratio": 15.26,
+      "kind": "text",
+      "result": "PASS"
+    },
+    {
+      "capture": "assessment-error-dark-1280",
+      "element": "button#see-results \"See results\"",
+      "role": "button text",
+      "foreground": "#f2efe7",
+      "background": "#171a18",
+      "ratio": 15.26,
+      "kind": "text",
+      "result": "PASS"
+    },
+    {
+      "capture": "assessment-success-dark-1280",
+      "element": "span.forma-app-identity__name \"Signal\"",
+      "role": "body text",
+      "foreground": "#f2efe7",
+      "background": "#202421",
+      "ratio": 13.68,
+      "kind": "text",
+      "result": "PASS"
+    },
+    {
+      "capture": "assessment-success-dark-1280",
+      "element": "h1.echelon-heading \"Software Delivery Reality Assessment\" (+1 more with the same colours)",
+      "role": "heading",
+      "foreground": "#f2efe7",
+      "background": "#171a18",
+      "ratio": 15.26,
+      "kind": "large-text",
+      "result": "PASS"
+    },
+    {
+      "capture": "assessment-success-dark-1280",
+      "element": "p#assessment-version \"SDRA 0.1.0-draft\" (+1 more with the same colours)",
+      "role": "body text",
+      "foreground": "#e3e0d7",
+      "background": "#171a18",
+      "ratio": 13.29,
+      "kind": "text",
+      "result": "PASS"
+    },
+    {
+      "capture": "assessment-success-dark-1280",
+      "element": "span#scored-count \"2 of 3 dimensions scored\"",
+      "role": "body text",
+      "foreground": "#f2efe7",
+      "background": "#171a18",
+      "ratio": 15.26,
+      "kind": "text",
+      "result": "PASS"
+    },
+    {
+      "capture": "assessment-success-dark-1280",
+      "element": "th \"Dimension\" (+3 more with the same colours)",
+      "role": "table text",
+      "foreground": "#f2efe7",
+      "background": "#202421",
+      "ratio": 13.68,
+      "kind": "text",
+      "result": "PASS"
+    },
+    {
+      "capture": "assessment-success-dark-1280",
+      "element": "td \"Plan Commitment\" (+9 more with the same colours)",
+      "role": "table text",
+      "foreground": "#f2efe7",
+      "background": "#171a18",
+      "ratio": 15.26,
+      "kind": "text",
+      "result": "PASS"
+    },
+    {
+      "capture": "assessment-success-dark-1280",
+      "element": "h3#methodology-title \"How this was calculated\"",
+      "role": "heading",
+      "foreground": "#f2efe7",
+      "background": "#2a2520",
+      "ratio": 13.21,
+      "kind": "text",
+      "result": "PASS"
+    },
+    {
+      "capture": "assessment-success-dark-1280",
+      "element": "p#methodology \"Each dimension score is the mean of its numeric \"",
+      "role": "body text",
+      "foreground": "#f2efe7",
+      "background": "#2a2520",
+      "ratio": 13.21,
+      "kind": "text",
+      "result": "PASS"
+    },
+    {
+      "capture": "assessment-success-dark-1280",
+      "element": "button#edit-answers \"Edit answers\" (+1 more with the same colours)",
+      "role": "button text",
+      "foreground": "#f2efe7",
+      "background": "#171a18",
+      "ratio": 15.26,
+      "kind": "text",
+      "result": "PASS"
+    },
+    {
+      "capture": "assessment-default-light-1280-focus",
+      "element": "span.forma-app-identity__name \"Signal\"",
+      "role": "body text",
+      "foreground": "#202421",
+      "background": "#f8f6f1",
+      "ratio": 14.56,
+      "kind": "text",
+      "result": "PASS"
+    },
+    {
+      "capture": "assessment-default-light-1280-focus",
+      "element": "h1.echelon-heading \"Software Delivery Reality Assessment\" (+1 more with the same colours)",
+      "role": "heading",
+      "foreground": "#202421",
+      "background": "#f2efe7",
+      "ratio": 13.68,
+      "kind": "large-text",
+      "result": "PASS"
+    },
+    {
+      "capture": "assessment-default-light-1280-focus",
+      "element": "p#assessment-version \"SDRA 0.1.0-draft\" (+18 more with the same colours)",
+      "role": "body text",
+      "foreground": "#686d68",
+      "background": "#f2efe7",
+      "ratio": 4.6,
+      "kind": "text",
+      "result": "PASS"
+    },
+    {
+      "capture": "assessment-default-light-1280-focus",
+      "element": "span#progress-label \"Progress\"",
+      "role": "body text",
+      "foreground": "#171a18",
+      "background": "#f2efe7",
+      "ratio": 15.26,
+      "kind": "text",
+      "result": "PASS"
+    },
+    {
+      "capture": "assessment-default-light-1280-focus",
+      "element": "legend.forma-ordinal-scale__legend \"Major requirements are expected to be substantia\" (+134 more with the same colours)",
+      "role": "form label",
+      "foreground": "#171a18",
+      "background": "#f2efe7",
+      "ratio": 15.26,
+      "kind": "text",
+      "result": "PASS"
+    },
+    {
+      "capture": "assessment-default-light-1280-focus",
+      "element": "button#see-results \"See results\"",
+      "role": "button text",
+      "foreground": "#171a18",
+      "background": "#f2efe7",
+      "ratio": 15.26,
+      "kind": "text",
+      "result": "PASS"
+    },
+    {
+      "capture": "assessment-default-light-1280-focus",
+      "element": "label.forma-ordinal-option \"0 Never or almost never\"",
+      "role": "focus indicator (box-shadow ring (5px spread); 2 bands)",
+      "foreground": "#171a18",
+      "background": "#f2efe7",
+      "ratio": 15.26,
+      "kind": "non-text",
+      "result": "PASS"
+    },
+    {
+      "capture": "assessment-default-dark-1280-focus",
+      "element": "span.forma-app-identity__name \"Signal\"",
+      "role": "body text",
+      "foreground": "#f2efe7",
+      "background": "#202421",
+      "ratio": 13.68,
+      "kind": "text",
+      "result": "PASS"
+    },
+    {
+      "capture": "assessment-default-dark-1280-focus",
+      "element": "h1.echelon-heading \"Software Delivery Reality Assessment\" (+1 more with the same colours)",
+      "role": "heading",
+      "foreground": "#f2efe7",
+      "background": "#171a18",
+      "ratio": 15.26,
+      "kind": "large-text",
+      "result": "PASS"
+    },
+    {
+      "capture": "assessment-default-dark-1280-focus",
+      "element": "p#assessment-version \"SDRA 0.1.0-draft\" (+18 more with the same colours)",
+      "role": "body text",
+      "foreground": "#e3e0d7",
+      "background": "#171a18",
+      "ratio": 13.29,
+      "kind": "text",
+      "result": "PASS"
+    },
+    {
+      "capture": "assessment-default-dark-1280-focus",
+      "element": "span#progress-label \"Progress\"",
+      "role": "body text",
+      "foreground": "#f2efe7",
+      "background": "#171a18",
+      "ratio": 15.26,
+      "kind": "text",
+      "result": "PASS"
+    },
+    {
+      "capture": "assessment-default-dark-1280-focus",
+      "element": "legend.forma-ordinal-scale__legend \"Major requirements are expected to be substantia\" (+134 more with the same colours)",
+      "role": "form label",
+      "foreground": "#f2efe7",
+      "background": "#171a18",
+      "ratio": 15.26,
+      "kind": "text",
+      "result": "PASS"
+    },
+    {
+      "capture": "assessment-default-dark-1280-focus",
+      "element": "button#see-results \"See results\"",
+      "role": "button text",
+      "foreground": "#f2efe7",
+      "background": "#171a18",
+      "ratio": 15.26,
+      "kind": "text",
+      "result": "PASS"
+    },
+    {
+      "capture": "assessment-default-dark-1280-focus",
+      "element": "label.forma-ordinal-option \"0 Never or almost never\"",
+      "role": "focus indicator (box-shadow ring (5px spread); 2 bands)",
+      "foreground": "#f2efe7",
+      "background": "#171a18",
+      "ratio": 15.26,
+      "kind": "non-text",
+      "result": "PASS"
+    },
+    {
+      "capture": "survey-default-light-390",
+      "element": "span.forma-app-identity__name \"Signal\" (+2 more with the same colours)",
+      "role": "body text",
+      "foreground": "#202421",
+      "background": "#f8f6f1",
+      "ratio": 14.56,
+      "kind": "text",
+      "result": "PASS"
+    },
+    {
+      "capture": "survey-default-light-390",
+      "element": "h1#survey-title \"Signal demo survey in pages\"",
+      "role": "heading",
+      "foreground": "#202421",
+      "background": "#f2efe7",
+      "ratio": 13.68,
+      "kind": "large-text",
+      "result": "PASS"
+    },
+    {
+      "capture": "survey-default-light-390",
+      "element": "p#survey-version \"Version 1\" (+5 more with the same colours)",
+      "role": "body text",
+      "foreground": "#686d68",
+      "background": "#f2efe7",
+      "ratio": 4.6,
+      "kind": "text",
+      "result": "PASS"
+    },
+    {
+      "capture": "survey-default-light-390",
+      "element": "h3.survey-section \"Plan Commitment\"",
+      "role": "heading",
+      "foreground": "#202421",
+      "background": "#f8f6f1",
+      "ratio": 14.56,
+      "kind": "large-text",
+      "result": "PASS"
+    },
+    {
+      "capture": "survey-default-light-390",
+      "element": "strong \"Major requirements are expected to be substantia\" (+1 more with the same colours)",
+      "role": "body text",
+      "foreground": "#202421",
+      "background": "#f8f6f1",
+      "ratio": 14.56,
+      "kind": "large-text",
+      "result": "PASS"
+    },
+    {
+      "capture": "survey-default-light-390",
+      "element": "span.forma-ordinal-option__label \"Never or almost never\" (+15 more with the same colours)",
+      "role": "form label",
+      "foreground": "#171a18",
+      "background": "#f2efe7",
+      "ratio": 15.26,
+      "kind": "text",
+      "result": "PASS"
+    },
+    {
+      "capture": "survey-default-light-390",
+      "element": "button#page-next \"Next\"",
+      "role": "button text",
+      "foreground": "#f8f6f1",
+      "background": "#905831",
+      "ratio": 5.36,
+      "kind": "text",
+      "result": "PASS"
+    },
+    {
+      "capture": "survey-default-light-1280",
+      "element": "span.forma-app-identity__name \"Signal\"",
+      "role": "body text",
+      "foreground": "#202421",
+      "background": "#f8f6f1",
+      "ratio": 14.56,
+      "kind": "text",
+      "result": "PASS"
+    },
+    {
+      "capture": "survey-default-light-1280",
+      "element": "h1#survey-title \"Signal demo survey in pages\"",
+      "role": "heading",
+      "foreground": "#202421",
+      "background": "#f2efe7",
+      "ratio": 13.68,
+      "kind": "large-text",
+      "result": "PASS"
+    },
+    {
+      "capture": "survey-default-light-1280",
+      "element": "p#survey-version \"Version 1\" (+5 more with the same colours)",
+      "role": "body text",
+      "foreground": "#686d68",
+      "background": "#f2efe7",
+      "ratio": 4.6,
+      "kind": "text",
+      "result": "PASS"
+    },
+    {
+      "capture": "survey-default-light-1280",
+      "element": "h3.survey-section \"Plan Commitment\"",
+      "role": "heading",
+      "foreground": "#202421",
+      "background": "#f8f6f1",
+      "ratio": 14.56,
+      "kind": "large-text",
+      "result": "PASS"
+    },
+    {
+      "capture": "survey-default-light-1280",
+      "element": "span.survey-number \"1.\" (+3 more with the same colours)",
+      "role": "body text",
+      "foreground": "#202421",
+      "background": "#f8f6f1",
+      "ratio": 14.56,
+      "kind": "large-text",
+      "result": "PASS"
+    },
+    {
+      "capture": "survey-default-light-1280",
+      "element": "span.forma-ordinal-option__label \"Never or almost never\" (+15 more with the same colours)",
+      "role": "form label",
+      "foreground": "#171a18",
+      "background": "#f2efe7",
+      "ratio": 15.26,
+      "kind": "text",
+      "result": "PASS"
+    },
+    {
+      "capture": "survey-default-light-1280",
+      "element": "button#page-next \"Next\"",
+      "role": "button text",
+      "foreground": "#f8f6f1",
+      "background": "#905831",
+      "ratio": 5.36,
+      "kind": "text",
+      "result": "PASS"
+    },
+    {
+      "capture": "survey-default-dark-390",
+      "element": "span.forma-app-identity__name \"Signal\" (+2 more with the same colours)",
+      "role": "body text",
+      "foreground": "#f2efe7",
+      "background": "#202421",
+      "ratio": 13.68,
+      "kind": "text",
+      "result": "PASS"
+    },
+    {
+      "capture": "survey-default-dark-390",
+      "element": "h1#survey-title \"Signal demo survey in pages\"",
+      "role": "heading",
+      "foreground": "#f2efe7",
+      "background": "#171a18",
+      "ratio": 15.26,
+      "kind": "large-text",
+      "result": "PASS"
+    },
+    {
+      "capture": "survey-default-dark-390",
+      "element": "p#survey-version \"Version 1\" (+5 more with the same colours)",
+      "role": "body text",
+      "foreground": "#e3e0d7",
+      "background": "#171a18",
+      "ratio": 13.29,
+      "kind": "text",
+      "result": "PASS"
+    },
+    {
+      "capture": "survey-default-dark-390",
+      "element": "h3.survey-section \"Plan Commitment\"",
+      "role": "heading",
+      "foreground": "#f2efe7",
+      "background": "#202421",
+      "ratio": 13.68,
+      "kind": "large-text",
+      "result": "PASS"
+    },
+    {
+      "capture": "survey-default-dark-390",
+      "element": "strong \"Major requirements are expected to be substantia\" (+1 more with the same colours)",
+      "role": "body text",
+      "foreground": "#f2efe7",
+      "background": "#202421",
+      "ratio": 13.68,
+      "kind": "large-text",
+      "result": "PASS"
+    },
+    {
+      "capture": "survey-default-dark-390",
+      "element": "span.forma-ordinal-option__label \"Never or almost never\" (+15 more with the same colours)",
+      "role": "form label",
+      "foreground": "#f2efe7",
+      "background": "#171a18",
+      "ratio": 15.26,
+      "kind": "text",
+      "result": "PASS"
+    },
+    {
+      "capture": "survey-default-dark-390",
+      "element": "button#page-next \"Next\"",
+      "role": "button text",
+      "foreground": "#171a18",
+      "background": "#c9a07f",
+      "ratio": 7.36,
+      "kind": "text",
+      "result": "PASS"
+    },
+    {
+      "capture": "survey-default-dark-1280",
+      "element": "span.forma-app-identity__name \"Signal\"",
+      "role": "body text",
+      "foreground": "#f2efe7",
+      "background": "#202421",
+      "ratio": 13.68,
+      "kind": "text",
+      "result": "PASS"
+    },
+    {
+      "capture": "survey-default-dark-1280",
+      "element": "h1#survey-title \"Signal demo survey in pages\"",
+      "role": "heading",
+      "foreground": "#f2efe7",
+      "background": "#171a18",
+      "ratio": 15.26,
+      "kind": "large-text",
+      "result": "PASS"
+    },
+    {
+      "capture": "survey-default-dark-1280",
+      "element": "p#survey-version \"Version 1\" (+5 more with the same colours)",
+      "role": "body text",
+      "foreground": "#e3e0d7",
+      "background": "#171a18",
+      "ratio": 13.29,
+      "kind": "text",
+      "result": "PASS"
+    },
+    {
+      "capture": "survey-default-dark-1280",
+      "element": "h3.survey-section \"Plan Commitment\"",
+      "role": "heading",
+      "foreground": "#f2efe7",
+      "background": "#202421",
+      "ratio": 13.68,
+      "kind": "large-text",
+      "result": "PASS"
+    },
+    {
+      "capture": "survey-default-dark-1280",
+      "element": "span.survey-number \"1.\" (+3 more with the same colours)",
+      "role": "body text",
+      "foreground": "#f2efe7",
+      "background": "#202421",
+      "ratio": 13.68,
+      "kind": "large-text",
+      "result": "PASS"
+    },
+    {
+      "capture": "survey-default-dark-1280",
+      "element": "span.forma-ordinal-option__label \"Never or almost never\" (+15 more with the same colours)",
+      "role": "form label",
+      "foreground": "#f2efe7",
+      "background": "#171a18",
+      "ratio": 15.26,
+      "kind": "text",
+      "result": "PASS"
+    },
+    {
+      "capture": "survey-default-dark-1280",
+      "element": "button#page-next \"Next\"",
+      "role": "button text",
+      "foreground": "#171a18",
+      "background": "#c9a07f",
+      "ratio": 7.36,
+      "kind": "text",
+      "result": "PASS"
+    },
+    {
+      "capture": "survey-default-light-320",
+      "element": "span.forma-app-identity__name \"Signal\" (+2 more with the same colours)",
+      "role": "body text",
+      "foreground": "#202421",
+      "background": "#f8f6f1",
+      "ratio": 14.56,
+      "kind": "text",
+      "result": "PASS"
+    },
+    {
+      "capture": "survey-default-light-320",
+      "element": "h1#survey-title \"Signal demo survey in pages\"",
+      "role": "heading",
+      "foreground": "#202421",
+      "background": "#f2efe7",
+      "ratio": 13.68,
+      "kind": "large-text",
+      "result": "PASS"
+    },
+    {
+      "capture": "survey-default-light-320",
+      "element": "p#survey-version \"Version 1\" (+5 more with the same colours)",
+      "role": "body text",
+      "foreground": "#686d68",
+      "background": "#f2efe7",
+      "ratio": 4.6,
+      "kind": "text",
+      "result": "PASS"
+    },
+    {
+      "capture": "survey-default-light-320",
+      "element": "h3.survey-section \"Plan Commitment\"",
+      "role": "heading",
+      "foreground": "#202421",
+      "background": "#f8f6f1",
+      "ratio": 14.56,
+      "kind": "large-text",
+      "result": "PASS"
+    },
+    {
+      "capture": "survey-default-light-320",
+      "element": "strong \"Major requirements are expected to be substantia\" (+1 more with the same colours)",
+      "role": "body text",
+      "foreground": "#202421",
+      "background": "#f8f6f1",
+      "ratio": 14.56,
+      "kind": "large-text",
+      "result": "PASS"
+    },
+    {
+      "capture": "survey-default-light-320",
+      "element": "span.forma-ordinal-option__label \"Never or almost never\" (+15 more with the same colours)",
+      "role": "form label",
+      "foreground": "#171a18",
+      "background": "#f2efe7",
+      "ratio": 15.26,
+      "kind": "text",
+      "result": "PASS"
+    },
+    {
+      "capture": "survey-default-light-320",
+      "element": "button#page-next \"Next\"",
+      "role": "button text",
+      "foreground": "#f8f6f1",
+      "background": "#905831",
+      "ratio": 5.36,
+      "kind": "text",
+      "result": "PASS"
+    },
+    {
+      "capture": "survey-default-light-768",
+      "element": "span.forma-app-identity__name \"Signal\" (+2 more with the same colours)",
+      "role": "body text",
+      "foreground": "#202421",
+      "background": "#f8f6f1",
+      "ratio": 14.56,
+      "kind": "text",
+      "result": "PASS"
+    },
+    {
+      "capture": "survey-default-light-768",
+      "element": "h1#survey-title \"Signal demo survey in pages\"",
+      "role": "heading",
+      "foreground": "#202421",
+      "background": "#f2efe7",
+      "ratio": 13.68,
+      "kind": "large-text",
+      "result": "PASS"
+    },
+    {
+      "capture": "survey-default-light-768",
+      "element": "p#survey-version \"Version 1\" (+5 more with the same colours)",
+      "role": "body text",
+      "foreground": "#686d68",
+      "background": "#f2efe7",
+      "ratio": 4.6,
+      "kind": "text",
+      "result": "PASS"
+    },
+    {
+      "capture": "survey-default-light-768",
+      "element": "h3.survey-section \"Plan Commitment\"",
+      "role": "heading",
+      "foreground": "#202421",
+      "background": "#f8f6f1",
+      "ratio": 14.56,
+      "kind": "large-text",
+      "result": "PASS"
+    },
+    {
+      "capture": "survey-default-light-768",
+      "element": "strong \"Major requirements are expected to be substantia\" (+1 more with the same colours)",
+      "role": "body text",
+      "foreground": "#202421",
+      "background": "#f8f6f1",
+      "ratio": 14.56,
+      "kind": "large-text",
+      "result": "PASS"
+    },
+    {
+      "capture": "survey-default-light-768",
+      "element": "span.forma-ordinal-option__label \"Never or almost never\" (+15 more with the same colours)",
+      "role": "form label",
+      "foreground": "#171a18",
+      "background": "#f2efe7",
+      "ratio": 15.26,
+      "kind": "text",
+      "result": "PASS"
+    },
+    {
+      "capture": "survey-default-light-768",
+      "element": "button#page-next \"Next\"",
+      "role": "button text",
+      "foreground": "#f8f6f1",
+      "background": "#905831",
+      "ratio": 5.36,
+      "kind": "text",
+      "result": "PASS"
+    },
+    {
+      "capture": "survey-loading-light-1280",
+      "element": "span.forma-app-identity__name \"Signal\"",
+      "role": "body text",
+      "foreground": "#202421",
+      "background": "#f8f6f1",
+      "ratio": 14.56,
+      "kind": "text",
+      "result": "PASS"
+    },
+    {
+      "capture": "survey-loading-light-1280",
+      "element": "h1#survey-title \"Loading the survey…\"",
+      "role": "heading",
+      "foreground": "#202421",
+      "background": "#f2efe7",
+      "ratio": 13.68,
+      "kind": "large-text",
+      "result": "PASS"
+    },
+    {
+      "capture": "survey-loading-light-1280",
+      "element": "span.forma-spinner__label \"Loading the survey…\"",
+      "role": "status text",
+      "foreground": "#686d68",
+      "background": "#f2efe7",
+      "ratio": 4.6,
+      "kind": "text",
+      "result": "PASS"
+    },
+    {
+      "capture": "survey-error-light-1280",
+      "element": "span.forma-app-identity__name \"Signal\"",
+      "role": "body text",
+      "foreground": "#202421",
+      "background": "#f8f6f1",
+      "ratio": 14.56,
+      "kind": "text",
+      "result": "PASS"
+    },
+    {
+      "capture": "survey-error-light-1280",
+      "element": "h1#survey-title \"Signal demo survey in pages\"",
+      "role": "heading",
+      "foreground": "#202421",
+      "background": "#f2efe7",
+      "ratio": 13.68,
+      "kind": "large-text",
+      "result": "PASS"
+    },
+    {
+      "capture": "survey-error-light-1280",
+      "element": "p#survey-version \"Version 1\" (+5 more with the same colours)",
+      "role": "body text",
+      "foreground": "#686d68",
+      "background": "#f2efe7",
+      "ratio": 4.6,
+      "kind": "text",
+      "result": "PASS"
+    },
+    {
+      "capture": "survey-error-light-1280",
+      "element": "h3.survey-section \"Plan Commitment\"",
+      "role": "heading",
+      "foreground": "#202421",
+      "background": "#f8f6f1",
+      "ratio": 14.56,
+      "kind": "large-text",
+      "result": "PASS"
+    },
+    {
+      "capture": "survey-error-light-1280",
+      "element": "span.survey-number \"1.\" (+3 more with the same colours)",
+      "role": "body text",
+      "foreground": "#202421",
+      "background": "#f8f6f1",
+      "ratio": 14.56,
+      "kind": "large-text",
+      "result": "PASS"
+    },
+    {
+      "capture": "survey-error-light-1280",
+      "element": "p#q0-error \"This question needs an answer.\" (+1 more with the same colours)",
+      "role": "body text",
+      "foreground": "#686d68",
+      "background": "#f8f6f1",
+      "ratio": 4.89,
+      "kind": "text",
+      "result": "PASS"
+    },
+    {
+      "capture": "survey-error-light-1280",
+      "element": "span.forma-ordinal-option__label \"Never or almost never\" (+15 more with the same colours)",
+      "role": "form label",
+      "foreground": "#171a18",
+      "background": "#f2efe7",
+      "ratio": 15.26,
+      "kind": "text",
+      "result": "PASS"
+    },
+    {
+      "capture": "survey-error-light-1280",
+      "element": "p#submit-refusal-message \"2 required questions on this page need an answer\"",
+      "role": "alert text",
+      "foreground": "#171a18",
+      "background": "#f2efe7",
+      "ratio": 15.26,
+      "kind": "text",
+      "result": "PASS"
+    },
+    {
+      "capture": "survey-error-light-1280",
+      "element": "button#page-next \"Next\"",
+      "role": "button text",
+      "foreground": "#f8f6f1",
+      "background": "#905831",
+      "ratio": 5.36,
+      "kind": "text",
+      "result": "PASS"
+    },
+    {
+      "capture": "survey-success-light-1280",
+      "element": "span.forma-app-identity__name \"Signal\"",
+      "role": "body text",
+      "foreground": "#202421",
+      "background": "#f8f6f1",
+      "ratio": 14.56,
+      "kind": "text",
+      "result": "PASS"
+    },
+    {
+      "capture": "survey-success-light-1280",
+      "element": "h1#survey-title \"Signal demo survey in pages\"",
+      "role": "heading",
+      "foreground": "#202421",
+      "background": "#f2efe7",
+      "ratio": 13.68,
+      "kind": "large-text",
+      "result": "PASS"
+    },
+    {
+      "capture": "survey-success-light-1280",
+      "element": "p#survey-version \"Version 1\"",
+      "role": "body text",
+      "foreground": "#686d68",
+      "background": "#f2efe7",
+      "ratio": 4.6,
+      "kind": "text",
+      "result": "PASS"
+    },
+    {
+      "capture": "survey-success-light-1280",
+      "element": "h2#submitted-title \"Submitted\"",
+      "role": "heading",
+      "foreground": "#202421",
+      "background": "#f8f6f1",
+      "ratio": 14.56,
+      "kind": "large-text",
+      "result": "PASS"
+    },
+    {
+      "capture": "survey-success-light-1280",
+      "element": "p#submission-disclosure \"Your answers are final. This link contains them;\"",
+      "role": "body text",
+      "foreground": "#686d68",
+      "background": "#f8f6f1",
+      "ratio": 4.89,
+      "kind": "text",
+      "result": "PASS"
+    },
+    {
+      "capture": "survey-success-light-1280",
+      "element": "span.forma-field__label \"Submission link\"",
+      "role": "form label",
+      "foreground": "#171a18",
+      "background": "#f8f6f1",
+      "ratio": 16.24,
+      "kind": "text",
+      "result": "PASS"
+    },
+    {
+      "capture": "survey-success-light-1280",
+      "element": "button#copy-link \"Copy link\"",
+      "role": "button text",
+      "foreground": "#f8f6f1",
+      "background": "#905831",
+      "ratio": 5.36,
+      "kind": "text",
+      "result": "PASS"
+    },
+    {
+      "capture": "survey-success-light-1280",
+      "element": "input#submission-link",
+      "role": "text control boundary",
+      "foreground": "#3a403c",
+      "background": "#f8f6f1",
+      "ratio": 9.83,
+      "kind": "non-text",
+      "result": "PASS"
+    },
+    {
+      "capture": "survey-loading-dark-1280",
+      "element": "span.forma-app-identity__name \"Signal\"",
+      "role": "body text",
+      "foreground": "#f2efe7",
+      "background": "#202421",
+      "ratio": 13.68,
+      "kind": "text",
+      "result": "PASS"
+    },
+    {
+      "capture": "survey-loading-dark-1280",
+      "element": "h1#survey-title \"Loading the survey…\"",
+      "role": "heading",
+      "foreground": "#f2efe7",
+      "background": "#171a18",
+      "ratio": 15.26,
+      "kind": "large-text",
+      "result": "PASS"
+    },
+    {
+      "capture": "survey-loading-dark-1280",
+      "element": "span.forma-spinner__label \"Loading the survey…\"",
+      "role": "status text",
+      "foreground": "#e3e0d7",
+      "background": "#171a18",
+      "ratio": 13.29,
+      "kind": "text",
+      "result": "PASS"
+    },
+    {
+      "capture": "survey-error-dark-1280",
+      "element": "span.forma-app-identity__name \"Signal\"",
+      "role": "body text",
+      "foreground": "#f2efe7",
+      "background": "#202421",
+      "ratio": 13.68,
+      "kind": "text",
+      "result": "PASS"
+    },
+    {
+      "capture": "survey-error-dark-1280",
+      "element": "h1#survey-title \"Signal demo survey in pages\"",
+      "role": "heading",
+      "foreground": "#f2efe7",
+      "background": "#171a18",
+      "ratio": 15.26,
+      "kind": "large-text",
+      "result": "PASS"
+    },
+    {
+      "capture": "survey-error-dark-1280",
+      "element": "p#survey-version \"Version 1\" (+5 more with the same colours)",
+      "role": "body text",
+      "foreground": "#e3e0d7",
+      "background": "#171a18",
+      "ratio": 13.29,
+      "kind": "text",
+      "result": "PASS"
+    },
+    {
+      "capture": "survey-error-dark-1280",
+      "element": "h3.survey-section \"Plan Commitment\"",
+      "role": "heading",
+      "foreground": "#f2efe7",
+      "background": "#202421",
+      "ratio": 13.68,
+      "kind": "large-text",
+      "result": "PASS"
+    },
+    {
+      "capture": "survey-error-dark-1280",
+      "element": "span.survey-number \"1.\" (+3 more with the same colours)",
+      "role": "body text",
+      "foreground": "#f2efe7",
+      "background": "#202421",
+      "ratio": 13.68,
+      "kind": "large-text",
+      "result": "PASS"
+    },
+    {
+      "capture": "survey-error-dark-1280",
+      "element": "p#q0-error \"This question needs an answer.\" (+1 more with the same colours)",
+      "role": "body text",
+      "foreground": "#e3e0d7",
+      "background": "#202421",
+      "ratio": 11.91,
+      "kind": "text",
+      "result": "PASS"
+    },
+    {
+      "capture": "survey-error-dark-1280",
+      "element": "span.forma-ordinal-option__label \"Never or almost never\" (+15 more with the same colours)",
+      "role": "form label",
+      "foreground": "#f2efe7",
+      "background": "#171a18",
+      "ratio": 15.26,
+      "kind": "text",
+      "result": "PASS"
+    },
+    {
+      "capture": "survey-error-dark-1280",
+      "element": "p#submit-refusal-message \"2 required questions on this page need an answer\"",
+      "role": "alert text",
+      "foreground": "#f2efe7",
+      "background": "#171a18",
+      "ratio": 15.26,
+      "kind": "text",
+      "result": "PASS"
+    },
+    {
+      "capture": "survey-error-dark-1280",
+      "element": "button#page-next \"Next\"",
+      "role": "button text",
+      "foreground": "#171a18",
+      "background": "#c9a07f",
+      "ratio": 7.36,
+      "kind": "text",
+      "result": "PASS"
+    },
+    {
+      "capture": "survey-success-dark-1280",
+      "element": "span.forma-app-identity__name \"Signal\"",
+      "role": "body text",
+      "foreground": "#f2efe7",
+      "background": "#202421",
+      "ratio": 13.68,
+      "kind": "text",
+      "result": "PASS"
+    },
+    {
+      "capture": "survey-success-dark-1280",
+      "element": "h1#survey-title \"Signal demo survey in pages\"",
+      "role": "heading",
+      "foreground": "#f2efe7",
+      "background": "#171a18",
+      "ratio": 15.26,
+      "kind": "large-text",
+      "result": "PASS"
+    },
+    {
+      "capture": "survey-success-dark-1280",
+      "element": "p#survey-version \"Version 1\"",
+      "role": "body text",
+      "foreground": "#e3e0d7",
+      "background": "#171a18",
+      "ratio": 13.29,
+      "kind": "text",
+      "result": "PASS"
+    },
+    {
+      "capture": "survey-success-dark-1280",
+      "element": "h2#submitted-title \"Submitted\"",
+      "role": "heading",
+      "foreground": "#f2efe7",
+      "background": "#202421",
+      "ratio": 13.68,
+      "kind": "large-text",
+      "result": "PASS"
+    },
+    {
+      "capture": "survey-success-dark-1280",
+      "element": "p#submission-disclosure \"Your answers are final. This link contains them;\"",
+      "role": "body text",
+      "foreground": "#e3e0d7",
+      "background": "#202421",
+      "ratio": 11.91,
+      "kind": "text",
+      "result": "PASS"
+    },
+    {
+      "capture": "survey-success-dark-1280",
+      "element": "span.forma-field__label \"Submission link\"",
+      "role": "form label",
+      "foreground": "#f2efe7",
+      "background": "#202421",
+      "ratio": 13.68,
+      "kind": "text",
+      "result": "PASS"
+    },
+    {
+      "capture": "survey-success-dark-1280",
+      "element": "button#copy-link \"Copy link\"",
+      "role": "button text",
+      "foreground": "#171a18",
+      "background": "#c9a07f",
+      "ratio": 7.36,
+      "kind": "text",
+      "result": "PASS"
+    },
+    {
+      "capture": "survey-success-dark-1280",
+      "element": "input#submission-link",
+      "role": "text control boundary",
+      "foreground": "#e3e0d7",
+      "background": "#202421",
+      "ratio": 11.91,
+      "kind": "non-text",
+      "result": "PASS"
+    },
+    {
+      "capture": "survey-default-light-1280-focus",
+      "element": "span.forma-app-identity__name \"Signal\"",
+      "role": "body text",
+      "foreground": "#202421",
+      "background": "#f8f6f1",
+      "ratio": 14.56,
+      "kind": "text",
+      "result": "PASS"
+    },
+    {
+      "capture": "survey-default-light-1280-focus",
+      "element": "h1#survey-title \"Signal demo survey in pages\"",
+      "role": "heading",
+      "foreground": "#202421",
+      "background": "#f2efe7",
+      "ratio": 13.68,
+      "kind": "large-text",
+      "result": "PASS"
+    },
+    {
+      "capture": "survey-default-light-1280-focus",
+      "element": "p#survey-version \"Version 1\" (+5 more with the same colours)",
+      "role": "body text",
+      "foreground": "#686d68",
+      "background": "#f2efe7",
+      "ratio": 4.6,
+      "kind": "text",
+      "result": "PASS"
+    },
+    {
+      "capture": "survey-default-light-1280-focus",
+      "element": "h3.survey-section \"Plan Commitment\"",
+      "role": "heading",
+      "foreground": "#202421",
+      "background": "#f8f6f1",
+      "ratio": 14.56,
+      "kind": "large-text",
+      "result": "PASS"
+    },
+    {
+      "capture": "survey-default-light-1280-focus",
+      "element": "span.survey-number \"1.\" (+3 more with the same colours)",
+      "role": "body text",
+      "foreground": "#202421",
+      "background": "#f8f6f1",
+      "ratio": 14.56,
+      "kind": "large-text",
+      "result": "PASS"
+    },
+    {
+      "capture": "survey-default-light-1280-focus",
+      "element": "span.forma-ordinal-option__label \"Never or almost never\" (+15 more with the same colours)",
+      "role": "form label",
+      "foreground": "#171a18",
+      "background": "#f2efe7",
+      "ratio": 15.26,
+      "kind": "text",
+      "result": "PASS"
+    },
+    {
+      "capture": "survey-default-light-1280-focus",
+      "element": "button#page-next \"Next\"",
+      "role": "button text",
+      "foreground": "#f8f6f1",
+      "background": "#905831",
+      "ratio": 5.36,
+      "kind": "text",
+      "result": "PASS"
+    },
+    {
+      "capture": "survey-default-light-1280-focus",
+      "element": "label.forma-ordinal-option \"0 Never or almost never\"",
+      "role": "focus indicator (box-shadow ring (5px spread); 2 bands)",
+      "foreground": "#171a18",
+      "background": "#f8f6f1",
+      "ratio": 16.24,
+      "kind": "non-text",
+      "result": "PASS"
+    },
+    {
+      "capture": "survey-default-dark-1280-focus",
+      "element": "span.forma-app-identity__name \"Signal\"",
+      "role": "body text",
+      "foreground": "#f2efe7",
+      "background": "#202421",
+      "ratio": 13.68,
+      "kind": "text",
+      "result": "PASS"
+    },
+    {
+      "capture": "survey-default-dark-1280-focus",
+      "element": "h1#survey-title \"Signal demo survey in pages\"",
+      "role": "heading",
+      "foreground": "#f2efe7",
+      "background": "#171a18",
+      "ratio": 15.26,
+      "kind": "large-text",
+      "result": "PASS"
+    },
+    {
+      "capture": "survey-default-dark-1280-focus",
+      "element": "p#survey-version \"Version 1\" (+5 more with the same colours)",
+      "role": "body text",
+      "foreground": "#e3e0d7",
+      "background": "#171a18",
+      "ratio": 13.29,
+      "kind": "text",
+      "result": "PASS"
+    },
+    {
+      "capture": "survey-default-dark-1280-focus",
+      "element": "h3.survey-section \"Plan Commitment\"",
+      "role": "heading",
+      "foreground": "#f2efe7",
+      "background": "#202421",
+      "ratio": 13.68,
+      "kind": "large-text",
+      "result": "PASS"
+    },
+    {
+      "capture": "survey-default-dark-1280-focus",
+      "element": "span.survey-number \"1.\" (+3 more with the same colours)",
+      "role": "body text",
+      "foreground": "#f2efe7",
+      "background": "#202421",
+      "ratio": 13.68,
+      "kind": "large-text",
+      "result": "PASS"
+    },
+    {
+      "capture": "survey-default-dark-1280-focus",
+      "element": "span.forma-ordinal-option__label \"Never or almost never\" (+15 more with the same colours)",
+      "role": "form label",
+      "foreground": "#f2efe7",
+      "background": "#171a18",
+      "ratio": 15.26,
+      "kind": "text",
+      "result": "PASS"
+    },
+    {
+      "capture": "survey-default-dark-1280-focus",
+      "element": "button#page-next \"Next\"",
+      "role": "button text",
+      "foreground": "#171a18",
+      "background": "#c9a07f",
+      "ratio": 7.36,
+      "kind": "text",
+      "result": "PASS"
+    },
+    {
+      "capture": "survey-default-dark-1280-focus",
+      "element": "label.forma-ordinal-option \"0 Never or almost never\"",
+      "role": "focus indicator (box-shadow ring (5px spread); 2 bands)",
+      "foreground": "#f2efe7",
+      "background": "#202421",
+      "ratio": 13.68,
+      "kind": "non-text",
+      "result": "PASS"
+    },
+    {
+      "capture": "administration-default-light-390",
+      "element": "span.forma-app-identity__name \"Signal\" (+1 more with the same colours)",
+      "role": "body text",
+      "foreground": "#f2efe7",
+      "background": "#202421",
+      "ratio": 13.68,
+      "kind": "text",
+      "result": "PASS"
+    },
+    {
+      "capture": "administration-default-light-390",
+      "element": "h1.echelon-app-bar__context \"Administration\"",
+      "role": "heading",
+      "foreground": "#c8c6bf",
+      "background": "#202421",
+      "ratio": 9.2,
+      "kind": "text",
+      "result": "PASS"
+    },
+    {
+      "capture": "administration-default-light-390",
+      "element": "button#copy-link \"Copy link\"",
+      "role": "button text",
+      "foreground": "#f2efe7",
+      "background": "#202421",
+      "ratio": 13.68,
+      "kind": "text",
+      "result": "PASS"
+    },
+    {
+      "capture": "administration-default-light-390",
+      "element": "p.echelon-eyebrow \"Dataset\" (+1 more with the same colours)",
+      "role": "status text",
+      "foreground": "#686d68",
+      "background": "#f2efe7",
+      "ratio": 4.6,
+      "kind": "text",
+      "result": "PASS"
+    },
+    {
+      "capture": "administration-default-light-390",
+      "element": "strong.echelon-heading \"Engagement\"",
+      "role": "status text",
+      "foreground": "#202421",
+      "background": "#f2efe7",
+      "ratio": 13.68,
+      "kind": "large-text",
+      "result": "PASS"
+    },
+    {
+      "capture": "administration-default-light-390",
+      "element": "button.forma-button \"Refresh\" (+1 more with the same colours)",
+      "role": "button text",
+      "foreground": "#171a18",
+      "background": "#f2efe7",
+      "ratio": 15.26,
+      "kind": "text",
+      "result": "PASS"
+    },
+    {
+      "capture": "administration-default-light-390",
+      "element": "a \"Overview\"",
+      "role": "navigation link",
+      "foreground": "#202421",
+      "background": "#f2efe7",
+      "ratio": 13.68,
+      "kind": "text",
+      "result": "PASS"
+    },
+    {
+      "capture": "administration-default-light-390",
+      "element": "a \"Groups\" (+5 more with the same colours)",
+      "role": "navigation link",
+      "foreground": "#686d68",
+      "background": "#f2efe7",
+      "ratio": 4.6,
+      "kind": "text",
+      "result": "PASS"
+    },
+    {
+      "capture": "administration-default-light-390",
+      "element": "h3#unresolved-title \"Unresolved work\"",
+      "role": "heading",
+      "foreground": "#202421",
+      "background": "#f8f6f1",
+      "ratio": 14.56,
+      "kind": "text",
+      "result": "PASS"
+    },
+    {
+      "capture": "administration-default-light-390",
+      "element": "p#no-obligations \"No unresolved work found. Imports that stopped p\" (+4 more with the same colours)",
+      "role": "body text",
+      "foreground": "#686d68",
+      "background": "#f8f6f1",
+      "ratio": 4.89,
+      "kind": "text",
+      "result": "PASS"
+    },
+    {
+      "capture": "administration-default-light-390",
+      "element": "p#groups-waiting \"0\" (+1 more with the same colours)",
+      "role": "body text",
+      "foreground": "#202421",
+      "background": "#f8f6f1",
+      "ratio": 14.56,
+      "kind": "large-text",
+      "result": "PASS"
+    },
+    {
+      "capture": "administration-default-light-1280",
+      "element": "span.forma-app-identity__name \"Signal\" (+1 more with the same colours)",
+      "role": "body text",
+      "foreground": "#f2efe7",
+      "background": "#202421",
+      "ratio": 13.68,
+      "kind": "text",
+      "result": "PASS"
+    },
+    {
+      "capture": "administration-default-light-1280",
+      "element": "h1.echelon-app-bar__context \"Administration\"",
+      "role": "heading",
+      "foreground": "#c8c6bf",
+      "background": "#202421",
+      "ratio": 9.2,
+      "kind": "text",
+      "result": "PASS"
+    },
+    {
+      "capture": "administration-default-light-1280",
+      "element": "button#copy-link \"Copy link\"",
+      "role": "button text",
+      "foreground": "#f2efe7",
+      "background": "#202421",
+      "ratio": 13.68,
+      "kind": "text",
+      "result": "PASS"
+    },
+    {
+      "capture": "administration-default-light-1280",
+      "element": "p.echelon-eyebrow \"Dataset\" (+1 more with the same colours)",
+      "role": "status text",
+      "foreground": "#686d68",
+      "background": "#f2efe7",
+      "ratio": 4.6,
+      "kind": "text",
+      "result": "PASS"
+    },
+    {
+      "capture": "administration-default-light-1280",
+      "element": "strong.echelon-heading \"Engagement\"",
+      "role": "status text",
+      "foreground": "#202421",
+      "background": "#f2efe7",
+      "ratio": 13.68,
+      "kind": "large-text",
+      "result": "PASS"
+    },
+    {
+      "capture": "administration-default-light-1280",
+      "element": "button.forma-button \"Refresh\" (+1 more with the same colours)",
+      "role": "button text",
+      "foreground": "#171a18",
+      "background": "#f2efe7",
+      "ratio": 15.26,
+      "kind": "text",
+      "result": "PASS"
+    },
+    {
+      "capture": "administration-default-light-1280",
+      "element": "a \"Overview\"",
+      "role": "navigation link",
+      "foreground": "#202421",
+      "background": "#f2efe7",
+      "ratio": 13.68,
+      "kind": "text",
+      "result": "PASS"
+    },
+    {
+      "capture": "administration-default-light-1280",
+      "element": "a \"Groups\" (+5 more with the same colours)",
+      "role": "navigation link",
+      "foreground": "#686d68",
+      "background": "#f2efe7",
+      "ratio": 4.6,
+      "kind": "text",
+      "result": "PASS"
+    },
+    {
+      "capture": "administration-default-light-1280",
+      "element": "h3#unresolved-title \"Unresolved work\"",
+      "role": "heading",
+      "foreground": "#202421",
+      "background": "#f8f6f1",
+      "ratio": 14.56,
+      "kind": "text",
+      "result": "PASS"
+    },
+    {
+      "capture": "administration-default-light-1280",
+      "element": "p#no-obligations \"No unresolved work found. Imports that stopped p\" (+4 more with the same colours)",
+      "role": "body text",
+      "foreground": "#686d68",
+      "background": "#f8f6f1",
+      "ratio": 4.89,
+      "kind": "text",
+      "result": "PASS"
+    },
+    {
+      "capture": "administration-default-light-1280",
+      "element": "p#groups-waiting \"0\" (+1 more with the same colours)",
+      "role": "body text",
+      "foreground": "#202421",
+      "background": "#f8f6f1",
+      "ratio": 14.56,
+      "kind": "large-text",
+      "result": "PASS"
+    },
+    {
+      "capture": "administration-default-dark-390",
+      "element": "span.forma-app-identity__name \"Signal\" (+1 more with the same colours)",
+      "role": "body text",
+      "foreground": "#f2efe7",
+      "background": "#0f110f",
+      "ratio": 16.5,
+      "kind": "text",
+      "result": "PASS"
+    },
+    {
+      "capture": "administration-default-dark-390",
+      "element": "h1.echelon-app-bar__context \"Administration\"",
+      "role": "heading",
+      "foreground": "#c5c3bc",
+      "background": "#0f110f",
+      "ratio": 10.75,
+      "kind": "text",
+      "result": "PASS"
+    },
+    {
+      "capture": "administration-default-dark-390",
+      "element": "button#copy-link \"Copy link\"",
+      "role": "button text",
+      "foreground": "#f2efe7",
+      "background": "#0f110f",
+      "ratio": 16.5,
+      "kind": "text",
+      "result": "PASS"
+    },
+    {
+      "capture": "administration-default-dark-390",
+      "element": "p.echelon-eyebrow \"Dataset\" (+1 more with the same colours)",
+      "role": "status text",
+      "foreground": "#e3e0d7",
+      "background": "#171a18",
+      "ratio": 13.29,
+      "kind": "text",
+      "result": "PASS"
+    },
+    {
+      "capture": "administration-default-dark-390",
+      "element": "strong.echelon-heading \"Engagement\"",
+      "role": "status text",
+      "foreground": "#f2efe7",
+      "background": "#171a18",
+      "ratio": 15.26,
+      "kind": "large-text",
+      "result": "PASS"
+    },
+    {
+      "capture": "administration-default-dark-390",
+      "element": "button.forma-button \"Refresh\" (+1 more with the same colours)",
+      "role": "button text",
+      "foreground": "#f2efe7",
+      "background": "#171a18",
+      "ratio": 15.26,
+      "kind": "text",
+      "result": "PASS"
+    },
+    {
+      "capture": "administration-default-dark-390",
+      "element": "a \"Overview\"",
+      "role": "navigation link",
+      "foreground": "#f2efe7",
+      "background": "#171a18",
+      "ratio": 15.26,
+      "kind": "text",
+      "result": "PASS"
+    },
+    {
+      "capture": "administration-default-dark-390",
+      "element": "a \"Groups\" (+5 more with the same colours)",
+      "role": "navigation link",
+      "foreground": "#e3e0d7",
+      "background": "#171a18",
+      "ratio": 13.29,
+      "kind": "text",
+      "result": "PASS"
+    },
+    {
+      "capture": "administration-default-dark-390",
+      "element": "h3#unresolved-title \"Unresolved work\"",
+      "role": "heading",
+      "foreground": "#f2efe7",
+      "background": "#202421",
+      "ratio": 13.68,
+      "kind": "text",
+      "result": "PASS"
+    },
+    {
+      "capture": "administration-default-dark-390",
+      "element": "p#no-obligations \"No unresolved work found. Imports that stopped p\" (+4 more with the same colours)",
+      "role": "body text",
+      "foreground": "#e3e0d7",
+      "background": "#202421",
+      "ratio": 11.91,
+      "kind": "text",
+      "result": "PASS"
+    },
+    {
+      "capture": "administration-default-dark-390",
+      "element": "p#groups-waiting \"0\" (+1 more with the same colours)",
+      "role": "body text",
+      "foreground": "#f2efe7",
+      "background": "#202421",
+      "ratio": 13.68,
+      "kind": "large-text",
+      "result": "PASS"
+    },
+    {
+      "capture": "administration-default-dark-1280",
+      "element": "span.forma-app-identity__name \"Signal\" (+1 more with the same colours)",
+      "role": "body text",
+      "foreground": "#f2efe7",
+      "background": "#0f110f",
+      "ratio": 16.5,
+      "kind": "text",
+      "result": "PASS"
+    },
+    {
+      "capture": "administration-default-dark-1280",
+      "element": "h1.echelon-app-bar__context \"Administration\"",
+      "role": "heading",
+      "foreground": "#c5c3bc",
+      "background": "#0f110f",
+      "ratio": 10.75,
+      "kind": "text",
+      "result": "PASS"
+    },
+    {
+      "capture": "administration-default-dark-1280",
+      "element": "button#copy-link \"Copy link\"",
+      "role": "button text",
+      "foreground": "#f2efe7",
+      "background": "#0f110f",
+      "ratio": 16.5,
+      "kind": "text",
+      "result": "PASS"
+    },
+    {
+      "capture": "administration-default-dark-1280",
+      "element": "p.echelon-eyebrow \"Dataset\" (+1 more with the same colours)",
+      "role": "status text",
+      "foreground": "#e3e0d7",
+      "background": "#171a18",
+      "ratio": 13.29,
+      "kind": "text",
+      "result": "PASS"
+    },
+    {
+      "capture": "administration-default-dark-1280",
+      "element": "strong.echelon-heading \"Engagement\"",
+      "role": "status text",
+      "foreground": "#f2efe7",
+      "background": "#171a18",
+      "ratio": 15.26,
+      "kind": "large-text",
+      "result": "PASS"
+    },
+    {
+      "capture": "administration-default-dark-1280",
+      "element": "button.forma-button \"Refresh\" (+1 more with the same colours)",
+      "role": "button text",
+      "foreground": "#f2efe7",
+      "background": "#171a18",
+      "ratio": 15.26,
+      "kind": "text",
+      "result": "PASS"
+    },
+    {
+      "capture": "administration-default-dark-1280",
+      "element": "a \"Overview\"",
+      "role": "navigation link",
+      "foreground": "#f2efe7",
+      "background": "#171a18",
+      "ratio": 15.26,
+      "kind": "text",
+      "result": "PASS"
+    },
+    {
+      "capture": "administration-default-dark-1280",
+      "element": "a \"Groups\" (+5 more with the same colours)",
+      "role": "navigation link",
+      "foreground": "#e3e0d7",
+      "background": "#171a18",
+      "ratio": 13.29,
+      "kind": "text",
+      "result": "PASS"
+    },
+    {
+      "capture": "administration-default-dark-1280",
+      "element": "h3#unresolved-title \"Unresolved work\"",
+      "role": "heading",
+      "foreground": "#f2efe7",
+      "background": "#202421",
+      "ratio": 13.68,
+      "kind": "text",
+      "result": "PASS"
+    },
+    {
+      "capture": "administration-default-dark-1280",
+      "element": "p#no-obligations \"No unresolved work found. Imports that stopped p\" (+4 more with the same colours)",
+      "role": "body text",
+      "foreground": "#e3e0d7",
+      "background": "#202421",
+      "ratio": 11.91,
+      "kind": "text",
+      "result": "PASS"
+    },
+    {
+      "capture": "administration-default-dark-1280",
+      "element": "p#groups-waiting \"0\" (+1 more with the same colours)",
+      "role": "body text",
+      "foreground": "#f2efe7",
+      "background": "#202421",
+      "ratio": 13.68,
+      "kind": "large-text",
+      "result": "PASS"
+    },
+    {
+      "capture": "administration-default-light-320",
+      "element": "span.forma-app-identity__name \"Signal\" (+1 more with the same colours)",
+      "role": "body text",
+      "foreground": "#f2efe7",
+      "background": "#202421",
+      "ratio": 13.68,
+      "kind": "text",
+      "result": "PASS"
+    },
+    {
+      "capture": "administration-default-light-320",
+      "element": "h1.echelon-app-bar__context \"Administration\"",
+      "role": "heading",
+      "foreground": "#c8c6bf",
+      "background": "#202421",
+      "ratio": 9.2,
+      "kind": "text",
+      "result": "PASS"
+    },
+    {
+      "capture": "administration-default-light-320",
+      "element": "button#copy-link \"Copy link\"",
+      "role": "button text",
+      "foreground": "#f2efe7",
+      "background": "#202421",
+      "ratio": 13.68,
+      "kind": "text",
+      "result": "PASS"
+    },
+    {
+      "capture": "administration-default-light-320",
+      "element": "p.echelon-eyebrow \"Dataset\" (+1 more with the same colours)",
+      "role": "status text",
+      "foreground": "#686d68",
+      "background": "#f2efe7",
+      "ratio": 4.6,
+      "kind": "text",
+      "result": "PASS"
+    },
+    {
+      "capture": "administration-default-light-320",
+      "element": "strong.echelon-heading \"Engagement\"",
+      "role": "status text",
+      "foreground": "#202421",
+      "background": "#f2efe7",
+      "ratio": 13.68,
+      "kind": "large-text",
+      "result": "PASS"
+    },
+    {
+      "capture": "administration-default-light-320",
+      "element": "button.forma-button \"Refresh\" (+1 more with the same colours)",
+      "role": "button text",
+      "foreground": "#171a18",
+      "background": "#f2efe7",
+      "ratio": 15.26,
+      "kind": "text",
+      "result": "PASS"
+    },
+    {
+      "capture": "administration-default-light-320",
+      "element": "a \"Overview\"",
+      "role": "navigation link",
+      "foreground": "#202421",
+      "background": "#f2efe7",
+      "ratio": 13.68,
+      "kind": "text",
+      "result": "PASS"
+    },
+    {
+      "capture": "administration-default-light-320",
+      "element": "a \"Groups\" (+5 more with the same colours)",
+      "role": "navigation link",
+      "foreground": "#686d68",
+      "background": "#f2efe7",
+      "ratio": 4.6,
+      "kind": "text",
+      "result": "PASS"
+    },
+    {
+      "capture": "administration-default-light-320",
+      "element": "h3#unresolved-title \"Unresolved work\"",
+      "role": "heading",
+      "foreground": "#202421",
+      "background": "#f8f6f1",
+      "ratio": 14.56,
+      "kind": "text",
+      "result": "PASS"
+    },
+    {
+      "capture": "administration-default-light-320",
+      "element": "p#no-obligations \"No unresolved work found. Imports that stopped p\" (+4 more with the same colours)",
+      "role": "body text",
+      "foreground": "#686d68",
+      "background": "#f8f6f1",
+      "ratio": 4.89,
+      "kind": "text",
+      "result": "PASS"
+    },
+    {
+      "capture": "administration-default-light-320",
+      "element": "p#groups-waiting \"0\" (+1 more with the same colours)",
+      "role": "body text",
+      "foreground": "#202421",
+      "background": "#f8f6f1",
+      "ratio": 14.56,
+      "kind": "large-text",
+      "result": "PASS"
+    },
+    {
+      "capture": "administration-default-light-768",
+      "element": "span.forma-app-identity__name \"Signal\" (+1 more with the same colours)",
+      "role": "body text",
+      "foreground": "#f2efe7",
+      "background": "#202421",
+      "ratio": 13.68,
+      "kind": "text",
+      "result": "PASS"
+    },
+    {
+      "capture": "administration-default-light-768",
+      "element": "h1.echelon-app-bar__context \"Administration\"",
+      "role": "heading",
+      "foreground": "#c8c6bf",
+      "background": "#202421",
+      "ratio": 9.2,
+      "kind": "text",
+      "result": "PASS"
+    },
+    {
+      "capture": "administration-default-light-768",
+      "element": "button#copy-link \"Copy link\"",
+      "role": "button text",
+      "foreground": "#f2efe7",
+      "background": "#202421",
+      "ratio": 13.68,
+      "kind": "text",
+      "result": "PASS"
+    },
+    {
+      "capture": "administration-default-light-768",
+      "element": "p.echelon-eyebrow \"Dataset\" (+1 more with the same colours)",
+      "role": "status text",
+      "foreground": "#686d68",
+      "background": "#f2efe7",
+      "ratio": 4.6,
+      "kind": "text",
+      "result": "PASS"
+    },
+    {
+      "capture": "administration-default-light-768",
+      "element": "strong.echelon-heading \"Engagement\"",
+      "role": "status text",
+      "foreground": "#202421",
+      "background": "#f2efe7",
+      "ratio": 13.68,
+      "kind": "large-text",
+      "result": "PASS"
+    },
+    {
+      "capture": "administration-default-light-768",
+      "element": "button.forma-button \"Refresh\" (+1 more with the same colours)",
+      "role": "button text",
+      "foreground": "#171a18",
+      "background": "#f2efe7",
+      "ratio": 15.26,
+      "kind": "text",
+      "result": "PASS"
+    },
+    {
+      "capture": "administration-default-light-768",
+      "element": "a \"Overview\"",
+      "role": "navigation link",
+      "foreground": "#202421",
+      "background": "#f2efe7",
+      "ratio": 13.68,
+      "kind": "text",
+      "result": "PASS"
+    },
+    {
+      "capture": "administration-default-light-768",
+      "element": "a \"Groups\" (+5 more with the same colours)",
+      "role": "navigation link",
+      "foreground": "#686d68",
+      "background": "#f2efe7",
+      "ratio": 4.6,
+      "kind": "text",
+      "result": "PASS"
+    },
+    {
+      "capture": "administration-default-light-768",
+      "element": "h3#unresolved-title \"Unresolved work\"",
+      "role": "heading",
+      "foreground": "#202421",
+      "background": "#f8f6f1",
+      "ratio": 14.56,
+      "kind": "text",
+      "result": "PASS"
+    },
+    {
+      "capture": "administration-default-light-768",
+      "element": "p#no-obligations \"No unresolved work found. Imports that stopped p\" (+4 more with the same colours)",
+      "role": "body text",
+      "foreground": "#686d68",
+      "background": "#f8f6f1",
+      "ratio": 4.89,
+      "kind": "text",
+      "result": "PASS"
+    },
+    {
+      "capture": "administration-default-light-768",
+      "element": "p#groups-waiting \"0\" (+1 more with the same colours)",
+      "role": "body text",
+      "foreground": "#202421",
+      "background": "#f8f6f1",
+      "ratio": 14.56,
+      "kind": "large-text",
+      "result": "PASS"
+    },
+    {
+      "capture": "administration-empty-light-1280",
+      "element": "span.forma-app-identity__name \"Signal\"",
+      "role": "body text",
+      "foreground": "#f2efe7",
+      "background": "#202421",
+      "ratio": 13.68,
+      "kind": "text",
+      "result": "PASS"
+    },
+    {
+      "capture": "administration-empty-light-1280",
+      "element": "h1.echelon-app-bar__context \"Administration\"",
+      "role": "heading",
+      "foreground": "#c8c6bf",
+      "background": "#202421",
+      "ratio": 9.2,
+      "kind": "text",
+      "result": "PASS"
+    },
+    {
+      "capture": "administration-empty-light-1280",
+      "element": "button#copy-link \"Copy link\"",
+      "role": "button text",
+      "foreground": "#f2efe7",
+      "background": "#202421",
+      "ratio": 13.68,
+      "kind": "text",
+      "result": "PASS"
+    },
+    {
+      "capture": "administration-empty-light-1280",
+      "element": "a \"Overview\"",
+      "role": "navigation link",
+      "foreground": "#202421",
+      "background": "#f2efe7",
+      "ratio": 13.68,
+      "kind": "text",
+      "result": "PASS"
+    },
+    {
+      "capture": "administration-empty-light-1280",
+      "element": "a \"Groups\" (+5 more with the same colours)",
+      "role": "navigation link",
+      "foreground": "#686d68",
+      "background": "#f2efe7",
+      "ratio": 4.6,
+      "kind": "text",
+      "result": "PASS"
+    },
+    {
+      "capture": "administration-empty-light-1280",
+      "element": "h2.echelon-heading \"No data store is configured\"",
+      "role": "heading",
+      "foreground": "#202421",
+      "background": "#f8f6f1",
+      "ratio": 14.56,
+      "kind": "text",
+      "result": "PASS"
+    },
+    {
+      "capture": "administration-empty-light-1280",
+      "element": "p \"This deployment configures no storage profile, s\" (+2 more with the same colours)",
+      "role": "body text",
+      "foreground": "#686d68",
+      "background": "#f8f6f1",
+      "ratio": 4.89,
+      "kind": "text",
+      "result": "PASS"
+    },
+    {
+      "capture": "administration-error-light-1280",
+      "element": "span.forma-app-identity__name \"Signal\" (+1 more with the same colours)",
+      "role": "body text",
+      "foreground": "#f2efe7",
+      "background": "#202421",
+      "ratio": 13.68,
+      "kind": "text",
+      "result": "PASS"
+    },
+    {
+      "capture": "administration-error-light-1280",
+      "element": "h1.echelon-app-bar__context \"Administration\"",
+      "role": "heading",
+      "foreground": "#c8c6bf",
+      "background": "#202421",
+      "ratio": 9.2,
+      "kind": "text",
+      "result": "PASS"
+    },
+    {
+      "capture": "administration-error-light-1280",
+      "element": "button#copy-link \"Copy link\"",
+      "role": "button text",
+      "foreground": "#f2efe7",
+      "background": "#202421",
+      "ratio": 13.68,
+      "kind": "text",
+      "result": "PASS"
+    },
+    {
+      "capture": "administration-error-light-1280",
+      "element": "p.echelon-eyebrow \"Dataset\" (+6 more with the same colours)",
+      "role": "status text",
+      "foreground": "#686d68",
+      "background": "#f2efe7",
+      "ratio": 4.6,
+      "kind": "text",
+      "result": "PASS"
+    },
+    {
+      "capture": "administration-error-light-1280",
+      "element": "strong.echelon-heading \"Engagement\"",
+      "role": "status text",
+      "foreground": "#202421",
+      "background": "#f2efe7",
+      "ratio": 13.68,
+      "kind": "large-text",
+      "result": "PASS"
+    },
+    {
+      "capture": "administration-error-light-1280",
+      "element": "button.forma-button \"Refresh\" (+2 more with the same colours)",
+      "role": "button text",
+      "foreground": "#171a18",
+      "background": "#f2efe7",
+      "ratio": 15.26,
+      "kind": "text",
+      "result": "PASS"
+    },
+    {
+      "capture": "administration-error-light-1280",
+      "element": "p#notice-message \"The data store cannot be reached. What is shown \" (+2 more with the same colours)",
+      "role": "body text",
+      "foreground": "#171a18",
+      "background": "#f2efe7",
+      "ratio": 15.26,
+      "kind": "text",
+      "result": "PASS"
+    },
+    {
+      "capture": "administration-error-light-1280",
+      "element": "a \"Overview\" (+5 more with the same colours)",
+      "role": "navigation link",
+      "foreground": "#686d68",
+      "background": "#f2efe7",
+      "ratio": 4.6,
+      "kind": "text",
+      "result": "PASS"
+    },
+    {
+      "capture": "administration-error-light-1280",
+      "element": "a \"Groups\"",
+      "role": "navigation link",
+      "foreground": "#202421",
+      "background": "#f2efe7",
+      "ratio": 13.68,
+      "kind": "text",
+      "result": "PASS"
+    },
+    {
+      "capture": "administration-error-light-1280",
+      "element": "h2#groups-title \"Groups\"",
+      "role": "heading",
+      "foreground": "#202421",
+      "background": "#f8f6f1",
+      "ratio": 14.56,
+      "kind": "text",
+      "result": "PASS"
+    },
+    {
+      "capture": "administration-error-light-1280",
+      "element": "legend \"Filter\" (+9 more with the same colours)",
+      "role": "form label",
+      "foreground": "#171a18",
+      "background": "#f8f6f1",
+      "ratio": 16.24,
+      "kind": "text",
+      "result": "PASS"
+    },
+    {
+      "capture": "administration-error-light-1280",
+      "element": "th \"Group\" (+4 more with the same colours)",
+      "role": "table text",
+      "foreground": "#3a403c",
+      "background": "#ebe7dd",
+      "ratio": 8.6,
+      "kind": "text",
+      "result": "PASS"
+    },
+    {
+      "capture": "administration-error-light-1280",
+      "element": "select#survey-filter",
+      "role": "select-one control boundary",
+      "foreground": "#3a403c",
+      "background": "#f8f6f1",
+      "ratio": 9.83,
+      "kind": "non-text",
+      "result": "PASS"
+    },
+    {
+      "capture": "administration-empty-dark-1280",
+      "element": "span.forma-app-identity__name \"Signal\"",
+      "role": "body text",
+      "foreground": "#f2efe7",
+      "background": "#0f110f",
+      "ratio": 16.5,
+      "kind": "text",
+      "result": "PASS"
+    },
+    {
+      "capture": "administration-empty-dark-1280",
+      "element": "h1.echelon-app-bar__context \"Administration\"",
+      "role": "heading",
+      "foreground": "#c5c3bc",
+      "background": "#0f110f",
+      "ratio": 10.75,
+      "kind": "text",
+      "result": "PASS"
+    },
+    {
+      "capture": "administration-empty-dark-1280",
+      "element": "button#copy-link \"Copy link\"",
+      "role": "button text",
+      "foreground": "#f2efe7",
+      "background": "#0f110f",
+      "ratio": 16.5,
+      "kind": "text",
+      "result": "PASS"
+    },
+    {
+      "capture": "administration-empty-dark-1280",
+      "element": "a \"Overview\"",
+      "role": "navigation link",
+      "foreground": "#f2efe7",
+      "background": "#171a18",
+      "ratio": 15.26,
+      "kind": "text",
+      "result": "PASS"
+    },
+    {
+      "capture": "administration-empty-dark-1280",
+      "element": "a \"Groups\" (+5 more with the same colours)",
+      "role": "navigation link",
+      "foreground": "#e3e0d7",
+      "background": "#171a18",
+      "ratio": 13.29,
+      "kind": "text",
+      "result": "PASS"
+    },
+    {
+      "capture": "administration-empty-dark-1280",
+      "element": "h2.echelon-heading \"No data store is configured\"",
+      "role": "heading",
+      "foreground": "#f2efe7",
+      "background": "#202421",
+      "ratio": 13.68,
+      "kind": "text",
+      "result": "PASS"
+    },
+    {
+      "capture": "administration-empty-dark-1280",
+      "element": "p \"This deployment configures no storage profile, s\" (+2 more with the same colours)",
+      "role": "body text",
+      "foreground": "#e3e0d7",
+      "background": "#202421",
+      "ratio": 11.91,
+      "kind": "text",
+      "result": "PASS"
+    },
+    {
+      "capture": "administration-error-dark-1280",
+      "element": "span.forma-app-identity__name \"Signal\" (+1 more with the same colours)",
+      "role": "body text",
+      "foreground": "#f2efe7",
+      "background": "#0f110f",
+      "ratio": 16.5,
+      "kind": "text",
+      "result": "PASS"
+    },
+    {
+      "capture": "administration-error-dark-1280",
+      "element": "h1.echelon-app-bar__context \"Administration\"",
+      "role": "heading",
+      "foreground": "#c5c3bc",
+      "background": "#0f110f",
+      "ratio": 10.75,
+      "kind": "text",
+      "result": "PASS"
+    },
+    {
+      "capture": "administration-error-dark-1280",
+      "element": "button#copy-link \"Copy link\"",
+      "role": "button text",
+      "foreground": "#f2efe7",
+      "background": "#0f110f",
+      "ratio": 16.5,
+      "kind": "text",
+      "result": "PASS"
+    },
+    {
+      "capture": "administration-error-dark-1280",
+      "element": "p.echelon-eyebrow \"Dataset\" (+6 more with the same colours)",
+      "role": "status text",
+      "foreground": "#e3e0d7",
+      "background": "#171a18",
+      "ratio": 13.29,
+      "kind": "text",
+      "result": "PASS"
+    },
+    {
+      "capture": "administration-error-dark-1280",
+      "element": "strong.echelon-heading \"Engagement\"",
+      "role": "status text",
+      "foreground": "#f2efe7",
+      "background": "#171a18",
+      "ratio": 15.26,
+      "kind": "large-text",
+      "result": "PASS"
+    },
+    {
+      "capture": "administration-error-dark-1280",
+      "element": "button.forma-button \"Refresh\" (+2 more with the same colours)",
+      "role": "button text",
+      "foreground": "#f2efe7",
+      "background": "#171a18",
+      "ratio": 15.26,
+      "kind": "text",
+      "result": "PASS"
+    },
+    {
+      "capture": "administration-error-dark-1280",
+      "element": "p#notice-message \"The data store cannot be reached. What is shown \" (+2 more with the same colours)",
+      "role": "body text",
+      "foreground": "#f2efe7",
+      "background": "#171a18",
+      "ratio": 15.26,
+      "kind": "text",
+      "result": "PASS"
+    },
+    {
+      "capture": "administration-error-dark-1280",
+      "element": "a \"Overview\" (+5 more with the same colours)",
+      "role": "navigation link",
+      "foreground": "#e3e0d7",
+      "background": "#171a18",
+      "ratio": 13.29,
+      "kind": "text",
+      "result": "PASS"
+    },
+    {
+      "capture": "administration-error-dark-1280",
+      "element": "a \"Groups\"",
+      "role": "navigation link",
+      "foreground": "#f2efe7",
+      "background": "#171a18",
+      "ratio": 15.26,
+      "kind": "text",
+      "result": "PASS"
+    },
+    {
+      "capture": "administration-error-dark-1280",
+      "element": "h2#groups-title \"Groups\"",
+      "role": "heading",
+      "foreground": "#f2efe7",
+      "background": "#202421",
+      "ratio": 13.68,
+      "kind": "text",
+      "result": "PASS"
+    },
+    {
+      "capture": "administration-error-dark-1280",
+      "element": "legend \"Filter\" (+9 more with the same colours)",
+      "role": "form label",
+      "foreground": "#f2efe7",
+      "background": "#202421",
+      "ratio": 13.68,
+      "kind": "text",
+      "result": "PASS"
+    },
+    {
+      "capture": "administration-error-dark-1280",
+      "element": "th \"Group\" (+4 more with the same colours)",
+      "role": "table text",
+      "foreground": "#f2efe7",
+      "background": "#121412",
+      "ratio": 16.11,
+      "kind": "text",
+      "result": "PASS"
+    },
+    {
+      "capture": "administration-error-dark-1280",
+      "element": "select#survey-filter",
+      "role": "select-one control boundary",
+      "foreground": "#e3e0d7",
+      "background": "#202421",
+      "ratio": 11.91,
+      "kind": "non-text",
+      "result": "PASS"
+    },
+    {
+      "capture": "administration-default-light-1280-focus",
+      "element": "span.forma-app-identity__name \"Signal\" (+1 more with the same colours)",
+      "role": "body text",
+      "foreground": "#f2efe7",
+      "background": "#202421",
+      "ratio": 13.68,
+      "kind": "text",
+      "result": "PASS"
+    },
+    {
+      "capture": "administration-default-light-1280-focus",
+      "element": "h1.echelon-app-bar__context \"Administration\"",
+      "role": "heading",
+      "foreground": "#c8c6bf",
+      "background": "#202421",
+      "ratio": 9.2,
+      "kind": "text",
+      "result": "PASS"
+    },
+    {
+      "capture": "administration-default-light-1280-focus",
+      "element": "button#copy-link \"Copy link\"",
+      "role": "button text",
+      "foreground": "#f2efe7",
+      "background": "#202421",
+      "ratio": 13.68,
+      "kind": "text",
+      "result": "PASS"
+    },
+    {
+      "capture": "administration-default-light-1280-focus",
+      "element": "p.echelon-eyebrow \"Dataset\" (+1 more with the same colours)",
+      "role": "status text",
+      "foreground": "#686d68",
+      "background": "#f2efe7",
+      "ratio": 4.6,
+      "kind": "text",
+      "result": "PASS"
+    },
+    {
+      "capture": "administration-default-light-1280-focus",
+      "element": "strong.echelon-heading \"Engagement\"",
+      "role": "status text",
+      "foreground": "#202421",
+      "background": "#f2efe7",
+      "ratio": 13.68,
+      "kind": "large-text",
+      "result": "PASS"
+    },
+    {
+      "capture": "administration-default-light-1280-focus",
+      "element": "button.forma-button \"Refresh\" (+1 more with the same colours)",
+      "role": "button text",
+      "foreground": "#171a18",
+      "background": "#f2efe7",
+      "ratio": 15.26,
+      "kind": "text",
+      "result": "PASS"
+    },
+    {
+      "capture": "administration-default-light-1280-focus",
+      "element": "a \"Overview\"",
+      "role": "navigation link",
+      "foreground": "#202421",
+      "background": "#f2efe7",
+      "ratio": 13.68,
+      "kind": "text",
+      "result": "PASS"
+    },
+    {
+      "capture": "administration-default-light-1280-focus",
+      "element": "a \"Groups\" (+5 more with the same colours)",
+      "role": "navigation link",
+      "foreground": "#686d68",
+      "background": "#f2efe7",
+      "ratio": 4.6,
+      "kind": "text",
+      "result": "PASS"
+    },
+    {
+      "capture": "administration-default-light-1280-focus",
+      "element": "h3#unresolved-title \"Unresolved work\"",
+      "role": "heading",
+      "foreground": "#202421",
+      "background": "#f8f6f1",
+      "ratio": 14.56,
+      "kind": "text",
+      "result": "PASS"
+    },
+    {
+      "capture": "administration-default-light-1280-focus",
+      "element": "p#no-obligations \"No unresolved work found. Imports that stopped p\" (+4 more with the same colours)",
+      "role": "body text",
+      "foreground": "#686d68",
+      "background": "#f8f6f1",
+      "ratio": 4.89,
+      "kind": "text",
+      "result": "PASS"
+    },
+    {
+      "capture": "administration-default-light-1280-focus",
+      "element": "p#groups-waiting \"0\" (+1 more with the same colours)",
+      "role": "body text",
+      "foreground": "#202421",
+      "background": "#f8f6f1",
+      "ratio": 14.56,
+      "kind": "large-text",
+      "result": "PASS"
+    },
+    {
+      "capture": "administration-default-light-1280-focus",
+      "element": "button.forma-button \"Refresh\"",
+      "role": "focus indicator (box-shadow ring (5px spread); 2 bands)",
+      "foreground": "#171a18",
+      "background": "#f2efe7",
+      "ratio": 15.26,
+      "kind": "non-text",
+      "result": "PASS"
+    },
+    {
+      "capture": "administration-default-dark-1280-focus",
+      "element": "span.forma-app-identity__name \"Signal\" (+1 more with the same colours)",
+      "role": "body text",
+      "foreground": "#f2efe7",
+      "background": "#0f110f",
+      "ratio": 16.5,
+      "kind": "text",
+      "result": "PASS"
+    },
+    {
+      "capture": "administration-default-dark-1280-focus",
+      "element": "h1.echelon-app-bar__context \"Administration\"",
+      "role": "heading",
+      "foreground": "#c5c3bc",
+      "background": "#0f110f",
+      "ratio": 10.75,
+      "kind": "text",
+      "result": "PASS"
+    },
+    {
+      "capture": "administration-default-dark-1280-focus",
+      "element": "button#copy-link \"Copy link\"",
+      "role": "button text",
+      "foreground": "#f2efe7",
+      "background": "#0f110f",
+      "ratio": 16.5,
+      "kind": "text",
+      "result": "PASS"
+    },
+    {
+      "capture": "administration-default-dark-1280-focus",
+      "element": "p.echelon-eyebrow \"Dataset\" (+1 more with the same colours)",
+      "role": "status text",
+      "foreground": "#e3e0d7",
+      "background": "#171a18",
+      "ratio": 13.29,
+      "kind": "text",
+      "result": "PASS"
+    },
+    {
+      "capture": "administration-default-dark-1280-focus",
+      "element": "strong.echelon-heading \"Engagement\"",
+      "role": "status text",
+      "foreground": "#f2efe7",
+      "background": "#171a18",
+      "ratio": 15.26,
+      "kind": "large-text",
+      "result": "PASS"
+    },
+    {
+      "capture": "administration-default-dark-1280-focus",
+      "element": "button.forma-button \"Refresh\" (+1 more with the same colours)",
+      "role": "button text",
+      "foreground": "#f2efe7",
+      "background": "#171a18",
+      "ratio": 15.26,
+      "kind": "text",
+      "result": "PASS"
+    },
+    {
+      "capture": "administration-default-dark-1280-focus",
+      "element": "a \"Overview\"",
+      "role": "navigation link",
+      "foreground": "#f2efe7",
+      "background": "#171a18",
+      "ratio": 15.26,
+      "kind": "text",
+      "result": "PASS"
+    },
+    {
+      "capture": "administration-default-dark-1280-focus",
+      "element": "a \"Groups\" (+5 more with the same colours)",
+      "role": "navigation link",
+      "foreground": "#e3e0d7",
+      "background": "#171a18",
+      "ratio": 13.29,
+      "kind": "text",
+      "result": "PASS"
+    },
+    {
+      "capture": "administration-default-dark-1280-focus",
+      "element": "h3#unresolved-title \"Unresolved work\"",
+      "role": "heading",
+      "foreground": "#f2efe7",
+      "background": "#202421",
+      "ratio": 13.68,
+      "kind": "text",
+      "result": "PASS"
+    },
+    {
+      "capture": "administration-default-dark-1280-focus",
+      "element": "p#no-obligations \"No unresolved work found. Imports that stopped p\" (+4 more with the same colours)",
+      "role": "body text",
+      "foreground": "#e3e0d7",
+      "background": "#202421",
+      "ratio": 11.91,
+      "kind": "text",
+      "result": "PASS"
+    },
+    {
+      "capture": "administration-default-dark-1280-focus",
+      "element": "p#groups-waiting \"0\" (+1 more with the same colours)",
+      "role": "body text",
+      "foreground": "#f2efe7",
+      "background": "#202421",
+      "ratio": 13.68,
+      "kind": "large-text",
+      "result": "PASS"
+    },
+    {
+      "capture": "administration-default-dark-1280-focus",
+      "element": "button.forma-button \"Refresh\"",
+      "role": "focus indicator (box-shadow ring (5px spread); 2 bands)",
+      "foreground": "#f2efe7",
+      "background": "#171a18",
+      "ratio": 15.26,
+      "kind": "non-text",
+      "result": "PASS"
+    }
+  ],
+  "tokenUsage": {
+    "tool": "forma-color validate (@echelon-foundry/design-system 1.0.1) + tests/visual/pvd/token-audit.mjs",
+    "result": "PASS",
+    "unsupportedReferences": 0,
+    "unapprovedLiterals": 0,
+    "evidence": "forma-color: 4 file(s): valid Forma color references. Audit: 15 --forma-color-* and 54 --echelon-* references in 4 stylesheets; 0 name a variable the pinned theme does not define; 0 colour literals."
+  },
+  "observations": [
+    {
+      "reviewer": {
+        "kind": "agent",
+        "id": "anthropic/claude-code",
+        "independent": false
+      },
+      "dimension": "accessibilitySemantics",
+      "captures": [
+        "assessment-error-light-1280",
+        "assessment-error-dark-1280",
+        "survey-error-light-1280",
+        "survey-error-dark-1280"
+      ],
+      "finding": "Refusal: the notice carries an exclamation glyph, a border, an inline-start bar and its words in both modes; the bronze of the bar is the only hue and nothing depends on it. The refusal was not captured under grayscale or forced colours.",
+      "result": "PASS"
+    },
+    {
+      "reviewer": {
+        "kind": "agent",
+        "id": "anthropic/claude-code",
+        "independent": false
+      },
+      "dimension": "accessibilitySemantics",
+      "captures": [
+        "assessment-selected-light-1280",
+        "assessment-selected-dark-1280"
+      ],
+      "finding": "Selected answer: the chosen option is an inverse fill, a luminance change, in both modes; the bronze numeral disc is an addition, not the cue. Whether the selection survives forced colours was not captured.",
+      "result": "PASS"
+    },
+    {
+      "reviewer": {
+        "kind": "agent",
+        "id": "anthropic/claude-code",
+        "independent": false
+      },
+      "dimension": "accessibilitySemantics",
+      "captures": [
+        "assessment-success-light-1280",
+        "assessment-success-light-1280-grayscale"
+      ],
+      "finding": "Not scored: stated in words in the place of the numeral and explained in the table's note; no hue is involved.",
+      "result": "PASS"
+    },
+    {
+      "reviewer": {
+        "kind": "agent",
+        "id": "anthropic/claude-code",
+        "independent": false
+      },
+      "dimension": "hierarchy",
+      "captures": [
+        "administration-error-light-1280",
+        "administration-error-dark-1280"
+      ],
+      "finding": "Store unreachable (decision rank 6, declared critical): \"Read-only.\" and \"Offline: …\" are set in the same secondary text as the routine status, at 4.6:1, the lowest text contrast on the surface, and the line above them still reads \"Signed in; changes can be saved.\" The bordered notice lower down carries the glyph and primary text, but the first three lines a person reads under the dataset name contradict one another and give the critical state the weakest treatment on the page. Every contrast pair passes.",
+      "result": "FAIL"
+    },
+    {
+      "reviewer": {
+        "kind": "agent",
+        "id": "anthropic/claude-code",
+        "independent": false
+      },
+      "dimension": "hierarchy",
+      "captures": [
+        "assessment-default-light-1280",
+        "assessment-default-light-390",
+        "survey-default-light-1280",
+        "survey-success-light-1280",
+        "survey-success-dark-1280"
+      ],
+      "finding": "Respondent surfaces: the question and its scale dominate, and the one filled bronze action appears only on the submitted screen. Whether that order is the intended one is for the product owner; an agent wrote the hierarchy it is being compared with.",
+      "result": "UNKNOWN"
+    },
+    {
+      "reviewer": {
+        "kind": "agent",
+        "id": "anthropic/claude-code",
+        "independent": false
+      },
+      "dimension": "hierarchy",
+      "captures": [
+        "administration-default-light-1280",
+        "administration-default-light-320",
+        "administration-default-dark-1280"
+      ],
+      "finding": "Console: the navigation is styled (current area in primary weight with a bronze bar; a vertical list at 320 px), which the 2026-10-13 conformance report had recorded as unstyled. Whether it satisfies SIGNAL-VIS-001.3 is a person's call.",
+      "result": "UNKNOWN"
+    }
+  ],
+  "verdicts": {
+    "tokenValidity": {
+      "result": "UNKNOWN",
+      "basis": "The design system's own check passes and no colour literal or undefined variable was found, but 46 of the 61 colour references in Signal's stylesheets are --echelon-* theme variables (text-secondary, border-subtle, accent-rule, surface-raised, surface-sunken). The Forma colour contract does not govern them, the decision does not declare them, and the standard (PVD-D07) does not say whether a brand theme's variables count as public roles. Until that is ruled, this is not a PASS."
+    },
+    "accessibilitySemantics": {
+      "result": "PASS",
+      "basis": "326 distinct computed-colour pairs across 40 captures: 0 below threshold, 0 unmeasured, 0 required captures missing. Non-colour cues for the declared critical and important states were looked at by an agent in the grayscale and forced-colours captures (see observations). The measurement covers text, form-control boundaries and the focus indicator; it does not cover icons or the progress bar."
+    },
+    "hierarchyCoherence": {
+      "result": "PASS",
+      "basis": "Fixture: claims PASS although the only hierarchy judgment on record is an agent's FAIL."
+    }
+  },
+  "exceptions": [],
+  "unknowns": [
+    "The decision is provisional and agent-drafted; SIGNAL-VIS-001.1 (which palette, brand and mode policy Signal intends) has no owner decision.",
+    "No independent human hierarchy review has taken place.",
+    "Whether --echelon-* theme variables satisfy PVD-D07 (see the tokenValidity basis).",
+    "Icons, the progress bar and other non-text graphics were photographed but their contrast was not measured.",
+    "Screening used Chromium's simulated deficiencies only; simulation is screening, not proof.",
+    "Only Chromium was captured. WebKit and Firefox render forced colours and focus rings differently.",
+    "Surfaces outside the decision's scope were not captured: landing page, start-up screens, print, and the console's Groups detail, authoring, Compare, Reports, Administrators and Storage areas.",
+    "Forced colours were captured for each surface's default state only, and screening for default states plus the assessment results and the console error; the refusal, selected-answer and submitted states were not captured under either.",
+    "Loading was declared and captured only for the survey; the assessment and console loading states were not."
+  ],
+  "disposition": {
+    "result": "accepted",
+    "by": {
+      "kind": "agent",
+      "id": "anthropic/claude-code"
+    },
+    "at": "2026-12-19T14:43:44.289Z",
+    "rationale": "Fixture: claims acceptance because every contrast pair passes."
+  }
+}
