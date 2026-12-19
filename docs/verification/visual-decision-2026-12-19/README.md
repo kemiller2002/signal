@@ -1,10 +1,10 @@
 # Signal Product Visual Decision pilot — 2026-12-19
 
-Standard: `visual-engineering/PRODUCT-VISUAL-DECISION@0.1.0` (**proposed**, not
-accepted; rule IDs PVD-D*, PVD-E*, PVD-R*, PVD-V*), piloted under
+Standard: `visual-engineering/PRODUCT-VISUAL-DECISION@0.2.0` (**proposed**, not
+accepted; first run against 0.1.0, re-run against 0.2.0 the same day; rule IDs PVD-D*, PVD-E*, PVD-R*, PVD-V*), piloted under
 [signal#125](https://github.com/kemiller2002/signal/issues/125)
 (SIGNAL-VIS-001) for visual-engineering work item WI-0027. Praxis work item
-here: `GH-125-PVD-PILOT`. Verdict vocabulary is the standard's: PASS, FAIL,
+here: `GH-125-PVD-PILOT`, then `GH-125-PVD-REV2` for the 0.2.0 re-run. Verdict vocabulary is the standard's: PASS, FAIL,
 UNKNOWN (no evidence), NOT_APPLICABLE, EXCEPTION.
 
 **Nothing here is accepted, and nothing here approves a palette.** The
@@ -16,8 +16,8 @@ SIGNAL-VIS-001.1 and reviews hierarchy.
 
 | Dimension | Verdict | Why |
 |---|---|---|
-| Token validity | **UNKNOWN** | `forma-color validate` passes on all four stylesheets, no colour literal and no undefined variable was found, but 46 of the 61 colour references in Signal's stylesheets are `--echelon-*` theme variables that Forma's colour contract does not govern and the standard does not yet classify. |
-| Accessibility semantics | **PASS** | 326 distinct computed-colour pairs measured in 40 captures, none below threshold, none unmeasured; 54 of 54 required captures present. Lowest text ratio is 4.6:1 (threshold 4.5). |
+| Token validity | **PASS** | Both colour sources the decision declares were checked at their pinned versions: 15 `--forma-color-*` references by `forma-color validate`, 54 `--echelon-*` references confirmed as defined by the pinned theme. No colour literal, and no colour reference outside those two sources. Under 0.1.0 this was UNKNOWN, because that version did not say whether a theme's variables count. |
+| Accessibility semantics | **PASS** | 326 distinct computed-colour pairs measured in 40 captures, none below threshold, none unmeasured; 54 of 54 required captures present and every screenshot digest verified. Lowest text ratio is 4.6:1 (threshold 4.5). The verdict is for the measured scope: text, form-control boundaries and the focus indicator. Icons, the progress bar and indicator bars were not measured. |
 | Hierarchy coherence | **UNKNOWN** | No independent human review. One agent observation records a failure (below). |
 
 Disposition: **provisional**.
@@ -45,9 +45,11 @@ Disposition: **provisional**.
 
 Each surface: default at 390 and 1280 px in light and dark, 320 and 768 px in
 light; every other state in light and dark; keyboard focus in light and dark;
-200% zoom; forced colours; and, for assessment and administration, grayscale,
-protan, deutan and tritan screening of the default state and of the results
-and the console error. 62 captures in all.
+200% zoom (a 640 px layout viewport at device pixel ratio 2); forced colours;
+and grayscale, protan, deutan and tritan screening of the two states declared
+as ones where colour could be read as a category: the assessment results and
+the console's unreachable-store state. 54 captures in all. (The 0.1.0 run
+also screened the default states, 62 captures; 0.2.0 no longer asks for that.)
 
 ## Findings
 
@@ -80,8 +82,7 @@ and the console error. 62 captures in all.
 
 The review record's `unknowns` is the authoritative list. In short: no owner
 decision on palette, brand or mode policy; no independent hierarchy review;
-the status of `--echelon-*` variables under PVD-D07; contrast of icons and
-the progress bar; only Chromium; simulated screening only; refusal,
+contrast of icons, the progress bar and indicator bars; only Chromium; simulated screening only; refusal,
 selected-answer and submitted states not captured under forced colours; and
 everything outside the three surfaces (landing, start-up, print, console
 Groups detail, authoring, Compare, Reports, Administrators, Storage), which
@@ -97,9 +98,9 @@ node --test tests/visual/pvd/plan.test.mjs                  # pure-function test
 node tests/visual/pvd/verify.mjs PATH/TO/visual-engineering # validator, digests, fixtures
 ```
 
-Run on 2026-12-19: capture 62 of 62 cells reached, no page errors; unit tests
-9 of 9 pass; `verify.mjs` 6 of 6 checks pass (decision valid, review valid,
-matrix 54/54, 62 screenshot digests match, both negative fixtures refused).
+Run on 2026-12-19 against 0.2.0: capture 54 of 54 cells reached, no page errors; unit tests
+12 of 12 pass; `verify.mjs` 6 of 6 checks pass (decision valid, review valid,
+matrix 54/54, 54 screenshot digests match, both negative fixtures refused).
 Not run here: `npm test`, `npm run test:browser`, `npm run ui:conformance`
 (no product code changed), WebKit, Firefox.
 
@@ -110,20 +111,21 @@ must refuse both (SIGNAL-VIS-001.6, rollout protocol stage 1 step 6).
 
 | Fixture | False claim | Refused for |
 |---|---|---|
-| `review.wrong-hierarchy-contrast-passes.json` | hierarchy PASS and disposition accepted, while every contrast pair passes and the only hierarchy judgment is an agent's FAIL | PVD-V05, PVD-V06, PVD-V07, PVD-V08 |
+| `review.wrong-hierarchy-contrast-passes.json` | hierarchy PASS and disposition accepted, while every contrast pair passes and the only hierarchy judgment is an agent's FAIL | PVD-V05, PVD-V07, PVD-V08 |
 | `review.low-contrast-dark.json` | one dark-mode text pair dimmed to below 4.5:1 but recorded PASS, accessibility PASS | PVD-R05, PVD-V03 |
 
-## Friction reported to the standard (visual-engineering#49)
+## Friction reported to the standard, and what 0.2.0 did with it
 
-- The validator is a script in another repository, not a package; this pilot
-  calls it by path (`verify.mjs`).
-- The validator does not check screenshot digests; `verify.mjs` does.
-- PVD-D07 does not say whether a brand theme's variables are public roles.
-- PVD-E07 pins screening to the default state, where colour rarely carries a
-  category; this pilot also screens the state that does.
-- PVD-E05 asks for browser zoom, which a headless browser cannot set; the
-  capture reproduces its effect exactly and says so.
-- Task-hierarchy ranks must be unique across the whole decision, not per
-  surface.
-- A focus ring drawn as a two-band box-shadow reads as 1:1 if only `outline`
-  is measured; the standard should say which band is the indicator.
+Reported on visual-engineering#49 after the 0.1.0 run; 0.2.0 answers all but
+one.
+
+| Friction | In 0.2.0 |
+|---|---|
+| PVD-D07 did not say whether a brand theme's variables are public roles | The decision declares its colour sources; each is checked (PVD-D07, PVD-V02) |
+| PVD-E07 pinned screening to the default state | Screening follows `colorCategoryStates` |
+| The validator did not check screenshot digests | It reads the files (PVD-E08) |
+| A two-band focus ring measured 1:1 from `outline` alone | The indicator is the band that differs most; the pair names its property (PVD-R04) |
+| PVD-E05 appeared to forbid the only automatable zoom | `device-pixel-ratio` is a recorded method |
+| Ranks unique across the whole decision | Unique per surface |
+| Which parts a PASS covers was unstated | `contrastScope` and `unmeasuredElements` (PVD-R09) |
+| The validator is a script in another repository | Unchanged; `verify.mjs` still calls it by path |

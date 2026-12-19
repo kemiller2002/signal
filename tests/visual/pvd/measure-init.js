@@ -68,9 +68,9 @@ window.__pvdMeasure = () => {
   };
   const samples = [];
   const unmeasured = [];
-  const push = (element, kind, roleName, foregroundCss, base, text) => {
+  const push = (element, kind, roleName, foregroundCss, base, text, part, source) => {
     const under = backdrop(base);
-    const entry = { element: label(element, text), role: roleName, kind };
+    const entry = { element: label(element, text), role: roleName, kind, part, ...(source ? { source } : {}) };
     if (under.problem) return unmeasured.push({ ...entry, reason: under.problem });
     const opacity = fade(element, under);
     if (opacity === null) return unmeasured.push({ ...entry, reason: "under an opacity that cannot be composed from computed styles" });
@@ -87,13 +87,13 @@ window.__pvdMeasure = () => {
     const size = parseFloat(style.fontSize);
     const weight = Number(style.fontWeight) || 400;
     const kind = size >= 24 || (size >= 18.66 && weight >= 700) ? "large-text" : "text";
-    push(element, kind, role(element), style.color, element, node.nodeValue);
+    push(element, kind, role(element), style.color, element, node.nodeValue, "text");
   }
   for (const control of document.querySelectorAll("input, select, textarea")) {
     if (!shown(control) || control.disabled || control.type === "hidden") continue;
     const style = getComputedStyle(control);
     if (parseFloat(style.borderTopWidth) <= 0 || style.borderTopStyle === "none") continue;
-    push(control, "non-text", `${control.type || control.tagName.toLowerCase()} control boundary`, style.borderTopColor, control.parentElement, "");
+    push(control, "non-text", `${control.type || control.tagName.toLowerCase()} control boundary`, style.borderTopColor, control.parentElement, "", "control-boundary", "border-top-color");
   }
   // The focus indicator. A ring may be an outline, a spread box-shadow, or
   // both (a two-tone ring whose inner band matches the surface). Every band
@@ -116,12 +116,12 @@ window.__pvdMeasure = () => {
     const under = backdrop(host.parentElement);
     const bands = [...outline, ...shadows];
     if (bands.length === 0 || under.problem) {
-      unmeasured.push({ element: label(host, name), role: "focus indicator", kind: "non-text", reason: under.problem ?? "no outline or ring on the focused element" });
+      unmeasured.push({ element: label(host, name), role: "focus indicator", kind: "non-text", part: "focus-indicator", reason: under.problem ?? "no outline or ring on the focused element" });
     } else {
       const base = under.layers[0];
       const distance = (band) => parse(band.colour).slice(0, 3).reduce((sum, channel, index) => sum + Math.abs(channel - base[index]), 0);
       const band = bands.reduce((best, candidate) => (distance(candidate) > distance(best) ? candidate : best));
-      push(host, "non-text", `focus indicator (${band.source}; ${bands.length} band${bands.length > 1 ? "s" : ""})`, band.colour, host.parentElement, name);
+      push(host, "non-text", `focus indicator (${band.source}; ${bands.length} band${bands.length > 1 ? "s" : ""})`, band.colour, host.parentElement, name, "focus-indicator", band.source.startsWith("outline") ? "outline-color" : `box-shadow (${band.source})`);
     }
   }
   return { samples, unmeasured };

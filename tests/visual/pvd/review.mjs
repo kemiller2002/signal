@@ -13,29 +13,41 @@ const reached = (fragment) => fragment.results.filter((result) => result.reached
 const unreached = (fragment) => fragment.results.filter((result) => !result.reached);
 
 export const surfacesOf = (fragment) =>
-  fragment.surfaces.map(({ id, route, critical, states, colorCarriesCategory }) => ({ id, route, critical, states, colorCarriesCategory }));
+  fragment.surfaces.map(({ id, route, critical, states, colorCategoryStates }) => ({ id, route, critical, states, colorCategoryStates }));
 
-export const tokenUsage = (audit, formaColor) => ({
-  tool: "forma-color validate (@echelon-foundry/design-system 1.0.1) + tests/visual/pvd/token-audit.mjs",
-  result: formaColor.valid && audit.undefinedEchelon.length === 0 && audit.literals.length === 0 ? "PASS" : "FAIL",
-  unsupportedReferences: (formaColor.valid ? 0 : formaColor.findings) + audit.undefinedEchelon.length,
-  unapprovedLiterals: audit.literals.length,
-  evidence: `forma-color: ${formaColor.summary}. Audit: ${audit.files.reduce((sum, file) => sum + file.formaColorReferences, 0)} --forma-color-* and ${audit.files.reduce((sum, file) => sum + file.echelonReferences, 0)} --echelon-* references in ${audit.files.length} stylesheets; ${audit.undefinedEchelon.length} name a variable the pinned theme does not define; ${audit.literals.length} colour literals.`
-});
+const sum = (items, value) => items.reduce((total, item) => total + value(item), 0);
+
+// One entry per colour source the decision declares (PVD-V02), from the
+// check that covers it.
+export const tokenUsage = (audit, formaColor) => {
+  const clean = formaColor.valid && audit.undefinedEchelon.length === 0 && audit.literals.length === 0 && audit.unclassified.length === 0;
+  return {
+    tool: "forma-color validate (@echelon-foundry/design-system 1.0.1) + tests/visual/pvd/token-audit.mjs",
+    result: clean ? "PASS" : "FAIL",
+    unsupportedReferences: (formaColor.valid ? 0 : formaColor.findings) + audit.undefinedEchelon.length,
+    unapprovedLiterals: audit.literals.length,
+    unclassifiedReferences: audit.unclassified.length,
+    sources: [
+      { source: "forma-color-contract", tool: "forma-color validate", references: sum(audit.files, (file) => file.formaColorReferences), unresolved: formaColor.valid ? 0 : formaColor.findings },
+      { source: "echelon-theme", tool: "tests/visual/pvd/token-audit.mjs", references: sum(audit.files, (file) => file.echelonReferences), unresolved: audit.undefinedEchelon.length }
+    ],
+    evidence: `forma-color: ${formaColor.summary}. Audit of ${audit.files.length} stylesheets: ${audit.undefinedEchelon.length} --echelon-* references the pinned theme does not define; ${audit.literals.length} colour literals; ${audit.unclassified.length} colour references outside the declared sources.`
+  };
+};
 
 const count = (items, test) => items.filter(test).length;
 
 // Verdicts follow from the evidence by rule; none is chosen by hand.
 export const verdicts = ({ token, contrast, unmeasured, missing }) => ({
   tokenValidity: {
-    result: token.result === "PASS" ? "UNKNOWN" : "FAIL",
+    result: token.result,
     basis: token.result === "PASS"
-      ? "The design system's own check passes and no colour literal or undefined variable was found, but 46 of the 61 colour references in Signal's stylesheets are --echelon-* theme variables (text-secondary, border-subtle, accent-rule, surface-raised, surface-sunken). The Forma colour contract does not govern them, the decision does not declare them, and the standard (PVD-D07) does not say whether a brand theme's variables count as public roles. Until that is ruled, this is not a PASS."
-      : "The token check reported unsupported references or colour literals."
+      ? "Each colour source the decision declares was checked at its pinned version: the Forma colour contract by Forma's own validator, the Echelon theme by confirming every --echelon-* reference is defined in the theme's CSS. No colour literal and no colour reference outside those sources was found in Signal's four stylesheets. Inline SVG in the HTML (the approved brand mark, web/brand/identity.json) is outside this check."
+      : "The token check reported unresolved references, colour literals, or colour references outside the declared sources."
   },
   accessibilitySemantics: {
     result: count(contrast, (pair) => pair.result === "FAIL") > 0 ? "FAIL" : missing > 0 || unmeasured > 0 ? "UNKNOWN" : "PASS",
-    basis: `${contrast.length} distinct computed-colour pairs across ${new Set(contrast.map((pair) => pair.capture)).size} captures: ${count(contrast, (pair) => pair.result === "FAIL")} below threshold, ${unmeasured} unmeasured, ${missing} required captures missing. Non-colour cues for the declared critical and important states were looked at by an agent in the grayscale and forced-colours captures (see observations). The measurement covers text, form-control boundaries and the focus indicator; it does not cover icons or the progress bar.`
+    basis: `${contrast.length} distinct computed-colour pairs across ${new Set(contrast.map((pair) => pair.capture)).size} captures: ${count(contrast, (pair) => pair.result === "FAIL")} below threshold, ${unmeasured} unmeasured, ${missing} required captures missing. Non-colour cues for the declared critical and important states were looked at by an agent in the grayscale and forced-colours captures (see observations). The verdict is for the stated scope (contrastScope): text, form-control boundaries and the focus indicator.`
   },
   hierarchyCoherence: {
     result: "UNKNOWN",
@@ -43,14 +55,21 @@ export const verdicts = ({ token, contrast, unmeasured, missing }) => ({
   }
 });
 
-export const buildReview = ({ fragment, decision, decisionSha256, revision, audit, formaColor, observations, unknowns, recordedAt }) => {
+const PART_ORDER = ["text", "control-boundary", "focus-indicator", "icon", "graphic", "status-indicator"];
+
+export const contrastScope = (contrast, notMeasured) => ({
+  measured: PART_ORDER.filter((part) => contrast.some((pair) => pair.part === part)),
+  notMeasured
+});
+
+export const buildReview = ({ fragment, decision, decisionSha256, revision, audit, formaColor, observations, unknowns, notMeasured, recordedAt }) => {
   const done = reached(fragment);
   const contrast = done.flatMap((result) => result.contrast);
   const unmeasured = done.flatMap((result) => result.unmeasured);
   const token = tokenUsage(audit, formaColor);
   return {
-    format: "ve.visual-review/0.1",
-    standardVersion: "0.1.0",
+    format: "ve.visual-review/0.2",
+    standardVersion: "0.2.0",
     repository: decision.application.repository,
     revision,
     reviewKind: "initial",
@@ -66,18 +85,19 @@ export const buildReview = ({ fragment, decision, decisionSha256, revision, audi
     environment: {
       browser: fragment.browser,
       capturedAt: fragment.capturedAt,
-      tool: "tests/visual/pvd/capture.spec.js through the real WASM engine and Limen kernel. 200% zoom is a 640 CSS px layout viewport at device pixel ratio 2 (1280 device px), which is what browser zoom produces; screening uses Chromium's emulated vision deficiencies; the signed-in console uses the browser suite's test-only GitHub and Fides fakes."
+      tool: "tests/visual/pvd/capture.spec.js through the real WASM engine and Limen kernel. Screening uses Chromium's emulated vision deficiencies; the signed-in console uses the browser suite's test-only GitHub and Fides fakes."
     },
     surfaces: surfacesOf(fragment),
     captures: done.map((result) => result.capture),
     contrast,
+    contrastScope: contrastScope(contrast, notMeasured),
+    unmeasuredElements: unmeasured.map(({ capture, element, part, reason }) => ({ capture, element, part, reason })),
     tokenUsage: token,
     observations,
     verdicts: verdicts({ token, contrast, unmeasured: unmeasured.length, missing: unreached(fragment).length }),
     exceptions: [],
     unknowns: [
       ...unknowns,
-      ...[...new Set(unmeasured.map((entry) => `Not measured (${entry.reason}): ${entry.role} ${entry.element}`))],
       ...unreached(fragment).map((result) => `Not captured: ${result.id} (${result.reason})`)
     ],
     disposition: {

@@ -4,9 +4,10 @@
 //
 //   node tests/visual/pvd/verify.mjs PATH/TO/visual-engineering [EVIDENCE_DIR]
 //
-// Passes when: the review is valid; every screenshot's bytes match its
-// recorded digest (which the validator does not check); and each negative
-// fixture is refused for the rules it breaks.
+// Passes when: the review is valid, which since standard 0.2.0 includes
+// every screenshot matching its recorded digest (PVD-E08, re-checked here
+// independently); and each negative fixture is refused for exactly the
+// rules it breaks.
 import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
@@ -17,7 +18,7 @@ const DECISION = "docs/visual-decision/signal.visual-decision.json";
 
 const validate = (review) => {
   try {
-    return JSON.parse(execFileSync("node", [join(resolve(validatorRoot), "scripts/visual-review.mjs"), "--decision", DECISION, "--review", review, "--json"], { encoding: "utf8" }));
+    return JSON.parse(execFileSync("node", [join(resolve(validatorRoot), "scripts/visual-review.mjs"), "--decision", DECISION, "--review", review, "--evidence-root", evidence, "--json"], { encoding: "utf8" }));
   } catch (error) {
     return JSON.parse(error.stdout);
   }
@@ -29,7 +30,7 @@ const review = JSON.parse(readFileSync(join(evidence, "visual-review.json"), "ut
 const real = validate(join(evidence, "visual-review.json"));
 const refused = (file, expected) => {
   const found = rules(validate(join(evidence, "fixtures", file)));
-  return { check: `${file} refused for ${expected.join(", ")}`, ok: expected.every((rule) => found.has(rule)), detail: [...found].join(", ") };
+  return { check: `${file} refused for exactly ${expected.join(", ")}`, ok: found.size === expected.length && expected.every((rule) => found.has(rule)), detail: [...found].join(", ") };
 };
 
 const checks = [

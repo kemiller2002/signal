@@ -51,13 +51,19 @@ const OBSERVATIONS = [
 const UNKNOWNS = [
   "The decision is provisional and agent-drafted; SIGNAL-VIS-001.1 (which palette, brand and mode policy Signal intends) has no owner decision.",
   "No independent human hierarchy review has taken place.",
-  "Whether --echelon-* theme variables satisfy PVD-D07 (see the tokenValidity basis).",
-  "Icons, the progress bar and other non-text graphics were photographed but their contrast was not measured.",
+  "Contrast of icons, graphics and status indicators (see contrastScope.notMeasured).",
   "Screening used Chromium's simulated deficiencies only; simulation is screening, not proof.",
   "Only Chromium was captured. WebKit and Firefox render forced colours and focus rings differently.",
   "Surfaces outside the decision's scope were not captured: landing page, start-up screens, print, and the console's Groups detail, authoring, Compare, Reports, Administrators and Storage areas.",
   "Forced colours were captured for each surface's default state only, and screening for default states plus the assessment results and the console error; the refusal, selected-answer and submitted states were not captured under either.",
   "Loading was declared and captured only for the survey; the assessment and console loading states were not."
+];
+
+// Parts photographed but not measured (PVD-R09), each with why.
+const NOT_MEASURED = [
+  { part: "icon", reason: "The notice's exclamation glyph, the brand mark and disclosure markers are inline SVG or generated content; their colours were not read." },
+  { part: "graphic", reason: "The progress bar's fill and track were not read." },
+  { part: "status-indicator", reason: "The current-area bar under the console navigation and the notice's inline-start bar are borders and pseudo-elements that the measurement does not read." }
 ];
 
 // Dims a pair's foreground toward its background until it falls below 4.4:1.
@@ -70,15 +76,17 @@ const dim = (pair) => {
 };
 
 const fragment = json(join(out, "fragment.json"));
+const decision = json(DECISION);
 const review = buildReview({
   fragment,
-  decision: json(DECISION),
+  decision,
   decisionSha256: createHash("sha256").update(readFileSync(DECISION)).digest("hex"),
   revision: process.env.PVD_REVISION ?? execFileSync("git", ["rev-parse", "HEAD"], { encoding: "utf8" }).trim(),
-  audit: audit(STYLESHEETS.map((path) => ({ path, css: read(path) })), THEME.map(read)),
+  audit: audit(STYLESHEETS.map((path) => ({ path, css: read(path) })), THEME.map(read), decision.designSystem.colorSources.map((source) => source.variablePrefix)),
   formaColor,
   observations: OBSERVATIONS,
   unknowns: UNKNOWNS,
+  notMeasured: NOT_MEASURED,
   recordedAt: new Date().toISOString()
 });
 

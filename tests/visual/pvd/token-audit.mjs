@@ -29,9 +29,32 @@ const LITERAL = /#[0-9a-fA-F]{3,8}\b|\b(?:rgba?|hsla?|oklch|oklab|lab|lch|color)
 export const literals = (css) =>
   matches(LITERAL, stripComments(css)).map((match) => ({ value: match[0], line: lineOf(css, match.index) }));
 
-export const auditFile = ({ path, css }, defined) => {
+// Variable references inside declarations that set a colour, whatever their
+// prefix: the properties that take a colour, and custom properties whose own
+// name says colour.
+const COLOUR_PROPERTY = /(?:^|[;{\s])((?:background(?:-color)?|color|border(?:-[a-z-]+)?|outline(?:-color)?|fill|stroke|box-shadow|text-decoration(?:-color)?|caret-color|accent-color|--[a-z0-9-]*colou?r[a-z0-9-]*))\s*:([^;}]*)/g;
+
+export const colourReferences = (css) => {
+  const clean = stripComments(css);
+  return matches(COLOUR_PROPERTY, clean).flatMap((declaration) =>
+    matches(/var\(\s*(--[a-z0-9-]+)/g, declaration[2]).map((reference) => ({ name: reference[1], property: declaration[1], line: lineOf(css, declaration.index) })));
+};
+
+// Colour references that belong to none of the declared source prefixes
+// (PVD-V02 unclassifiedReferences).
+// A shorthand such as `outline` also takes lengths and styles; a variable
+// named for one of those is not a colour reference.
+const NOT_A_COLOUR = /-(?:width|offset|radius|size|weight|style|spacing|gap)(?:-[a-z0-9]+)?$/;
+
+export const unclassified = (css, prefixes) =>
+  colourReferences(css)
+    .filter((reference) => !NOT_A_COLOUR.test(reference.name))
+    .filter((reference) => !prefixes.some((prefix) => reference.name.startsWith(prefix)));
+
+export const auditFile = ({ path, css }, defined, prefixes = []) => {
   const echelon = references(css, "echelon");
   return {
+    unclassified: unclassified(css, prefixes).map((reference) => ({ ...reference, path })),
     path,
     formaColorReferences: references(css, "forma-color").length,
     echelonReferences: echelon.length,
@@ -40,13 +63,14 @@ export const auditFile = ({ path, css }, defined) => {
   };
 };
 
-export const audit = (files, themeCss) => {
+export const audit = (files, themeCss, prefixes = []) => {
   const defined = definitions(themeCss.join("\n"), "echelon");
-  const perFile = files.map((file) => auditFile(file, defined));
+  const perFile = files.map((file) => auditFile(file, defined, prefixes));
   return {
     themeVariablesDefined: defined.size,
     files: perFile.map(({ path, formaColorReferences, echelonReferences }) => ({ path, formaColorReferences, echelonReferences })),
     undefinedEchelon: perFile.flatMap((file) => file.undefinedEchelon),
+    unclassified: perFile.flatMap((file) => file.unclassified),
     literals: perFile.flatMap((file) => file.literals)
   };
 };
@@ -60,6 +84,6 @@ export const THEME = [
 const read = (path) => readFileSync(path, "utf8");
 
 if (import.meta.url === pathToFileURL(process.argv[1] ?? "").href) {
-  const result = audit(STYLESHEETS.map((path) => ({ path, css: read(path) })), THEME.map(read));
+  const result = audit(STYLESHEETS.map((path) => ({ path, css: read(path) })), THEME.map(read), ["--forma-color-", "--echelon-"]);
   process.stdout.write(`${JSON.stringify(result, null, 2)}\n`);
 }

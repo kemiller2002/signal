@@ -4,7 +4,7 @@
   "repository": "echelon-signal",
   "actor": "claude",
   "startedAt": "2026-08-31T18:55:58.931Z",
-  "updatedAt": "2026-12-19T14:44:14.000Z",
+  "updatedAt": "2026-12-19T15:10:55.000Z",
   "baselineDirtyPaths": [],
   "workItems": [
     {
@@ -5983,6 +5983,17 @@
       },
       "completedAt": "2026-12-19T14:44:14.000Z",
       "conclusion": "Pilot evidence recorded: accessibility semantics PASS; token validity and hierarchy coherence UNKNOWN; disposition provisional pending owner decision and independent review"
+    },
+    {
+      "id": "GH-125-PVD-REV2",
+      "type": "research",
+      "state": "active",
+      "semanticState": "active",
+      "evidence": [],
+      "updatedAt": "2026-12-19T15:10:55.000Z",
+      "telemetryExecutionIds": [
+        "EXE-20261219T151056299Z-c11b2115"
+      ]
     }
   ]
 }

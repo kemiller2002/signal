@@ -1,5 +1,5 @@
 // Product Visual Decision pilot (signal#125; standard
-// visual-engineering/PRODUCT-VISUAL-DECISION@0.1.0): the pure half of the
+// visual-engineering/PRODUCT-VISUAL-DECISION@0.2.0): the pure half of the
 // evidence capture. Which surfaces are critical, which capture cells the
 // standard's evidence matrix (PVD-E02..E07) asks of each, how a capture is
 // named, and how measured colours become contrast records. No IO here;
@@ -19,33 +19,30 @@ export const VIEWPORTS = Object.freeze({
 
 export const SCREENING = Object.freeze(["grayscale", "protan", "deutan", "tritan"]);
 
-// Declared surfaces (PVD-E01). `screeningState` is the state in which colour
-// most plausibly carries a category, captured under screening in addition to
-// the default state the standard's covering set names.
+// Declared surfaces (PVD-E01). `colorCategoryStates` names the states in
+// which colour could be read as a category (a score against "Not scored", a
+// status); those are the states screened (PVD-E07).
 export const SURFACES = Object.freeze([
   Object.freeze({
     id: "assessment",
     route: "web/index.html",
     critical: true,
     states: Object.freeze(["default", "selected", "error", "success"]),
-    colorCarriesCategory: true,
-    screeningState: "success"
+    colorCategoryStates: Object.freeze(["success"])
   }),
   Object.freeze({
     id: "survey",
     route: "web/survey/#r=… (the published paged demo survey)",
     critical: true,
     states: Object.freeze(["default", "loading", "error", "success"]),
-    colorCarriesCategory: false,
-    screeningState: null
+    colorCategoryStates: Object.freeze([])
   }),
   Object.freeze({
     id: "administration",
     route: "web/admin/index.html",
     critical: true,
     states: Object.freeze(["default", "empty", "error"]),
-    colorCarriesCategory: true,
-    screeningState: "error"
+    colorCategoryStates: Object.freeze(["error"])
   })
 ]);
 
@@ -61,8 +58,7 @@ const cell = (surface, overrides) => Object.freeze({
 });
 
 // The covering set of the standard, with every "any mode / any viewport"
-// made concrete (the first mode at 1280 px), plus screening of the state
-// where colour carries a category.
+// made concrete (the first mode at 1280 px).
 export const cells = (surface, modes = MODES) => [
   ...modes.flatMap((mode) => [390, 1280].map((viewport) => cell(surface, { mode, viewport, rule: "PVD-E02" }))),
   ...[320, 768].map((viewport) => cell(surface, { viewport, rule: "PVD-E02" })),
@@ -70,12 +66,7 @@ export const cells = (surface, modes = MODES) => [
   ...modes.map((mode) => cell(surface, { mode, focus: true, rule: "PVD-E04" })),
   cell(surface, { zoom: 200, rule: "PVD-E05" }),
   cell(surface, { condition: "forced-colors", rule: "PVD-E06" }),
-  ...(surface.colorCarriesCategory
-    ? SCREENING.flatMap((condition) => [
-        cell(surface, { condition, rule: "PVD-E07" }),
-        ...(surface.screeningState ? [cell(surface, { condition, state: surface.screeningState, rule: "PVD-E07" })] : [])
-      ])
-    : [])
+  ...surface.colorCategoryStates.flatMap((state) => SCREENING.map((condition) => cell(surface, { condition, state, rule: "PVD-E07" })))
 ];
 
 export const plan = (surfaces = SURFACES, modes = MODES) => surfaces.flatMap((surface) => cells(surface, modes));
@@ -98,7 +89,7 @@ export const measuresContrast = (item) => item.condition === "none" && item.zoom
 // 200 % browser zoom at 1280 CSS px halves the layout viewport and doubles
 // the device pixel ratio. A headless browser has no zoom control, so that is
 // reproduced exactly: a 640 CSS px layout viewport at a device pixel ratio
-// of 2, which is 1280 device px wide. Recorded as a method, not hidden.
+// of 2, which is 1280 device px wide (PVD-E05, method device-pixel-ratio).
 export const contextOptions = (item) => {
   const size = VIEWPORTS[item.viewport];
   const zoomFactor = item.zoom / 100;
@@ -112,6 +103,12 @@ export const contextOptions = (item) => {
 };
 
 // Chromium's emulated vision deficiencies for the standard's screening names.
+// What a zoomed capture records about how it was zoomed.
+export const zoomRecord = (item) =>
+  item.zoom === 100
+    ? {}
+    : { zoomMethod: "device-pixel-ratio", layoutViewport: contextOptions(item).viewport.width, devicePixelRatio: item.zoom / 100 };
+
 export const VISION = Object.freeze({ grayscale: "achromatopsia", protan: "protanopia", deutan: "deuteranopia", tritan: "tritanopia" });
 
 // ---------------------------------------------------------------------------
@@ -150,11 +147,13 @@ export const contrastRecord = (capture, sample) => {
     background: hex(background),
     ratio: Math.round(value * 100) / 100,
     kind: sample.kind,
+    part: sample.part,
+    ...(sample.source ? { source: sample.source } : {}),
     result: value >= THRESHOLDS[sample.kind] ? "PASS" : "FAIL"
   };
 };
 
-const pairKey = (record) => [record.capture, record.role, record.kind, record.foreground, record.background].join("|");
+const pairKey = (record) => [record.capture, record.role, record.kind, record.part, record.foreground, record.background].join("|");
 
 // One record per distinct (capture, role, kind, colours): the first element
 // seen stands for the rest, with how many it stands for.

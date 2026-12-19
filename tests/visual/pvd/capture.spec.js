@@ -16,7 +16,7 @@ import { expect, test } from "@playwright/test";
 import { FakeGitHubStore } from "../../browser/fakes/github-store.js";
 import { links, origin, routeSignIn } from "../../browser/ui-conformance-fixtures.mjs";
 import { pick } from "../../browser/survey-answers.mjs";
-import { SURFACES, VISION, captureId, contextOptions, contrastRecord, distinctPairs, measuresContrast, plan } from "./plan.mjs";
+import { SURFACES, VISION, captureId, contextOptions, contrastRecord, distinctPairs, measuresContrast, plan, zoomRecord } from "./plan.mjs";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const OUT = resolve(process.env.PVD_OUT ?? "pvd-capture");
@@ -191,7 +191,7 @@ const captureCell = async (browser, item) => {
     }));
     return {
       reached: true,
-      capture: { id, surface: item.surface, state: item.state, mode: item.mode, viewport: item.viewport, zoom: item.zoom, focus: item.focus, condition: item.condition, screenshot: { path: `captures/${id}.png`, sha256: sha256(file) } },
+      capture: { id, surface: item.surface, state: item.state, mode: item.mode, viewport: item.viewport, zoom: item.zoom, focus: item.focus, condition: item.condition, ...zoomRecord(item), screenshot: { path: `captures/${id}.png`, sha256: sha256(file) } },
       rule: item.rule,
       focused,
       environment,

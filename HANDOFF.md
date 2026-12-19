@@ -260,20 +260,23 @@ The behaviour and data under the owner-approved "foundry ledger" refinement. It 
 
 ## Product Visual Decision pilot (GH-125-PVD-PILOT, signal#125, 2026-12-19)
 
-Pilot of the **proposed** `visual-engineering/PRODUCT-VISUAL-DECISION@0.1.0`
+Pilot of the **proposed** `visual-engineering/PRODUCT-VISUAL-DECISION@0.2.0`
 for SIGNAL-VIS-001 (visual-engineering WI-0027). No product code changed.
 
 - Decision: `docs/visual-decision/signal.visual-decision.json`
   (`PVD-SIGNAL-2026-0001`), **provisional**, drafted by an agent from what
   ships at `20afb0f`. It is not the owner decision SIGNAL-VIS-001.1 asks for.
 - Evidence and report: `docs/verification/visual-decision-2026-12-19/`
-  (README, `visual-review.json`, 62 screenshots, two negative fixtures).
+  (README, `visual-review.json`, 54 screenshots, two negative fixtures).
 - Tooling: `tests/visual/pvd/` (`plan.mjs`, `review.mjs`, `token-audit.mjs`
   pure; `capture.spec.js`, `build-review.mjs`, `verify.mjs` IO). Runs only
   through `tests/visual/pvd/pvd.config.js`; no CI workflow runs it.
-- Verdicts: token validity UNKNOWN, accessibility semantics PASS,
-  hierarchy coherence UNKNOWN. Disposition provisional.
-- Checks run: capture 62 of 62 cells; `npm run visual:decision:test` 9 of 9;
+- Re-run the same day against standard 0.2.0 (`GH-125-PVD-REV2`): records
+  are `/0.2`, 54 captures, colour sources declared in the decision.
+- Verdicts: token validity PASS (UNKNOWN under 0.1.0), accessibility
+  semantics PASS for the measured scope, hierarchy coherence UNKNOWN.
+  Disposition provisional.
+- Checks run: capture 54 of 54 cells; `npm run visual:decision:test` 12 of 12;
   `node tests/visual/pvd/verify.mjs PATH/TO/visual-engineering` 6 of 6. Not
   run: `npm test`, `npm run test:browser`, `npm run ui:conformance`.
 - Owner decisions needed: SIGNAL-VIS-001.1 (palette, brand, mode policy);

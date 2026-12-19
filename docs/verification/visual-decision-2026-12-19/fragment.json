@@ -1,5 +1,5 @@
 {
-  "capturedAt": "2026-12-19T14:42:13.072Z",
+  "capturedAt": "2026-12-19T15:14:38.731Z",
   "browser": "chromium 158.0.8127.88 (headless, Playwright)",
   "surfaces": [
     {
@@ -12,8 +12,9 @@
         "error",
         "success"
       ],
-      "colorCarriesCategory": true,
-      "screeningState": "success"
+      "colorCategoryStates": [
+        "success"
+      ]
     },
     {
       "id": "survey",
@@ -25,8 +26,7 @@
         "error",
         "success"
       ],
-      "colorCarriesCategory": false,
-      "screeningState": null
+      "colorCategoryStates": []
     },
     {
       "id": "administration",
@@ -37,11 +37,12 @@
         "empty",
         "error"
       ],
-      "colorCarriesCategory": true,
-      "screeningState": "error"
+      "colorCategoryStates": [
+        "error"
+      ]
     }
   ],
-  "planned": 62,
+  "planned": 54,
   "results": [
     {
       "reached": true,
@@ -79,6 +80,7 @@
           "background": "#f8f6f1",
           "ratio": 14.56,
           "kind": "text",
+          "part": "text",
           "result": "PASS"
         },
         {
@@ -89,6 +91,7 @@
           "background": "#f2efe7",
           "ratio": 13.68,
           "kind": "large-text",
+          "part": "text",
           "result": "PASS"
         },
         {
@@ -99,6 +102,7 @@
           "background": "#f2efe7",
           "ratio": 4.6,
           "kind": "text",
+          "part": "text",
           "result": "PASS"
         },
         {
@@ -109,6 +113,7 @@
           "background": "#f2efe7",
           "ratio": 15.26,
           "kind": "text",
+          "part": "text",
           "result": "PASS"
         },
         {
@@ -119,6 +124,7 @@
           "background": "#f2efe7",
           "ratio": 15.26,
           "kind": "text",
+          "part": "text",
           "result": "PASS"
         },
         {
@@ -129,6 +135,7 @@
           "background": "#f2efe7",
           "ratio": 15.26,
           "kind": "text",
+          "part": "text",
           "result": "PASS"
         }
       ],
@@ -171,6 +178,7 @@
           "background": "#f8f6f1",
           "ratio": 14.56,
           "kind": "text",
+          "part": "text",
           "result": "PASS"
         },
         {
@@ -181,6 +189,7 @@
           "background": "#f2efe7",
           "ratio": 13.68,
           "kind": "large-text",
+          "part": "text",
           "result": "PASS"
         },
         {
@@ -191,6 +200,7 @@
           "background": "#f2efe7",
           "ratio": 4.6,
           "kind": "text",
+          "part": "text",
           "result": "PASS"
         },
         {
@@ -201,6 +211,7 @@
           "background": "#f2efe7",
           "ratio": 15.26,
           "kind": "text",
+          "part": "text",
           "result": "PASS"
         },
         {
@@ -211,6 +222,7 @@
           "background": "#f2efe7",
           "ratio": 15.26,
           "kind": "text",
+          "part": "text",
           "result": "PASS"
         },
         {
@@ -221,6 +233,7 @@
           "background": "#f2efe7",
           "ratio": 15.26,
           "kind": "text",
+          "part": "text",
           "result": "PASS"
         }
       ],
@@ -263,6 +276,7 @@
           "background": "#202421",
           "ratio": 13.68,
           "kind": "text",
+          "part": "text",
           "result": "PASS"
         },
         {
@@ -273,6 +287,7 @@
           "background": "#171a18",
           "ratio": 15.26,
           "kind": "large-text",
+          "part": "text",
           "result": "PASS"
         },
         {
@@ -283,6 +298,7 @@
           "background": "#171a18",
           "ratio": 13.29,
           "kind": "text",
+          "part": "text",
           "result": "PASS"
         },
         {
@@ -293,6 +309,7 @@
           "background": "#171a18",
           "ratio": 15.26,
           "kind": "text",
+          "part": "text",
           "result": "PASS"
         },
         {
@@ -303,6 +320,7 @@
           "background": "#171a18",
           "ratio": 15.26,
           "kind": "text",
+          "part": "text",
           "result": "PASS"
         },
         {
@@ -313,6 +331,7 @@
           "background": "#171a18",
           "ratio": 15.26,
           "kind": "text",
+          "part": "text",
           "result": "PASS"
         }
       ],
@@ -355,6 +374,7 @@
           "background": "#202421",
           "ratio": 13.68,
           "kind": "text",
+          "part": "text",
           "result": "PASS"
         },
         {
@@ -365,6 +385,7 @@
           "background": "#171a18",
           "ratio": 15.26,
           "kind": "large-text",
+          "part": "text",
           "result": "PASS"
         },
         {
@@ -375,6 +396,7 @@
           "background": "#171a18",
           "ratio": 13.29,
           "kind": "text",
+          "part": "text",
           "result": "PASS"
         },
         {
@@ -385,6 +407,7 @@
           "background": "#171a18",
           "ratio": 15.26,
           "kind": "text",
+          "part": "text",
           "result": "PASS"
         },
         {
@@ -395,6 +418,7 @@
           "background": "#171a18",
           "ratio": 15.26,
           "kind": "text",
+          "part": "text",
           "result": "PASS"
         },
         {
@@ -405,6 +429,7 @@
           "background": "#171a18",
           "ratio": 15.26,
           "kind": "text",
+          "part": "text",
           "result": "PASS"
         }
       ],
@@ -447,6 +472,7 @@
           "background": "#f8f6f1",
           "ratio": 14.56,
           "kind": "text",
+          "part": "text",
           "result": "PASS"
         },
         {
@@ -457,6 +483,7 @@
           "background": "#f2efe7",
           "ratio": 13.68,
           "kind": "large-text",
+          "part": "text",
           "result": "PASS"
         },
         {
@@ -467,6 +494,7 @@
           "background": "#f2efe7",
           "ratio": 4.6,
           "kind": "text",
+          "part": "text",
           "result": "PASS"
         },
         {
@@ -477,6 +505,7 @@
           "background": "#f2efe7",
           "ratio": 15.26,
           "kind": "text",
+          "part": "text",
           "result": "PASS"
         },
         {
@@ -487,6 +516,7 @@
           "background": "#f2efe7",
           "ratio": 15.26,
           "kind": "text",
+          "part": "text",
           "result": "PASS"
         },
         {
@@ -497,6 +527,7 @@
           "background": "#f2efe7",
           "ratio": 15.26,
           "kind": "text",
+          "part": "text",
           "result": "PASS"
         }
       ],
@@ -539,6 +570,7 @@
           "background": "#f8f6f1",
           "ratio": 14.56,
           "kind": "text",
+          "part": "text",
           "result": "PASS"
         },
         {
@@ -549,6 +581,7 @@
           "background": "#f2efe7",
           "ratio": 13.68,
           "kind": "large-text",
+          "part": "text",
           "result": "PASS"
         },
         {
@@ -559,6 +592,7 @@
           "background": "#f2efe7",
           "ratio": 4.6,
           "kind": "text",
+          "part": "text",
           "result": "PASS"
         },
         {
@@ -569,6 +603,7 @@
           "background": "#f2efe7",
           "ratio": 15.26,
           "kind": "text",
+          "part": "text",
           "result": "PASS"
         },
         {
@@ -579,6 +614,7 @@
           "background": "#f2efe7",
           "ratio": 15.26,
           "kind": "text",
+          "part": "text",
           "result": "PASS"
         },
         {
@@ -589,6 +625,7 @@
           "background": "#f2efe7",
           "ratio": 15.26,
           "kind": "text",
+          "part": "text",
           "result": "PASS"
         }
       ],
@@ -631,6 +668,7 @@
           "background": "#f8f6f1",
           "ratio": 14.56,
           "kind": "text",
+          "part": "text",
           "result": "PASS"
         },
         {
@@ -641,6 +679,7 @@
           "background": "#f2efe7",
           "ratio": 13.68,
           "kind": "large-text",
+          "part": "text",
           "result": "PASS"
         },
         {
@@ -651,6 +690,7 @@
           "background": "#f2efe7",
           "ratio": 4.6,
           "kind": "text",
+          "part": "text",
           "result": "PASS"
         },
         {
@@ -661,6 +701,7 @@
           "background": "#f2efe7",
           "ratio": 15.26,
           "kind": "text",
+          "part": "text",
           "result": "PASS"
         },
         {
@@ -671,6 +712,7 @@
           "background": "#f2efe7",
           "ratio": 15.26,
           "kind": "text",
+          "part": "text",
           "result": "PASS"
         },
         {
@@ -681,6 +723,7 @@
           "background": "#202421",
           "ratio": 13.68,
           "kind": "text",
+          "part": "text",
           "result": "PASS"
         },
         {
@@ -691,6 +734,7 @@
           "background": "#f2efe7",
           "ratio": 15.26,
           "kind": "text",
+          "part": "text",
           "result": "PASS"
         }
       ],
@@ -733,6 +777,7 @@
           "background": "#f8f6f1",
           "ratio": 14.56,
           "kind": "text",
+          "part": "text",
           "result": "PASS"
         },
         {
@@ -743,6 +788,7 @@
           "background": "#f2efe7",
           "ratio": 13.68,
           "kind": "large-text",
+          "part": "text",
           "result": "PASS"
         },
         {
@@ -753,6 +799,7 @@
           "background": "#f2efe7",
           "ratio": 4.6,
           "kind": "text",
+          "part": "text",
           "result": "PASS"
         },
         {
@@ -763,6 +810,7 @@
           "background": "#f2efe7",
           "ratio": 15.26,
           "kind": "text",
+          "part": "text",
           "result": "PASS"
         },
         {
@@ -773,6 +821,7 @@
           "background": "#f2efe7",
           "ratio": 15.26,
           "kind": "text",
+          "part": "text",
           "result": "PASS"
         },
         {
@@ -783,6 +832,7 @@
           "background": "#f2efe7",
           "ratio": 15.26,
           "kind": "text",
+          "part": "text",
           "result": "PASS"
         },
         {
@@ -793,6 +843,7 @@
           "background": "#202421",
           "ratio": 13.68,
           "kind": "text",
+          "part": "text",
           "result": "PASS"
         },
         {
@@ -803,6 +854,7 @@
           "background": "#f2efe7",
           "ratio": 15.26,
           "kind": "text",
+          "part": "text",
           "result": "PASS"
         }
       ],
@@ -845,6 +897,7 @@
           "background": "#f8f6f1",
           "ratio": 14.56,
           "kind": "text",
+          "part": "text",
           "result": "PASS"
         },
         {
@@ -855,6 +908,7 @@
           "background": "#f2efe7",
           "ratio": 13.68,
           "kind": "large-text",
+          "part": "text",
           "result": "PASS"
         },
         {
@@ -865,6 +919,7 @@
           "background": "#f2efe7",
           "ratio": 4.6,
           "kind": "text",
+          "part": "text",
           "result": "PASS"
         },
         {
@@ -875,6 +930,7 @@
           "background": "#f2efe7",
           "ratio": 15.26,
           "kind": "text",
+          "part": "text",
           "result": "PASS"
         },
         {
@@ -885,6 +941,7 @@
           "background": "#e3e0d7",
           "ratio": 13.29,
           "kind": "text",
+          "part": "text",
           "result": "PASS"
         },
         {
@@ -895,6 +952,7 @@
           "background": "#f2efe7",
           "ratio": 15.26,
           "kind": "text",
+          "part": "text",
           "result": "PASS"
         },
         {
@@ -905,6 +963,7 @@
           "background": "#efe5da",
           "ratio": 8.54,
           "kind": "text",
+          "part": "text",
           "result": "PASS"
         },
         {
@@ -915,6 +974,7 @@
           "background": "#efe5da",
           "ratio": 8.54,
           "kind": "text",
+          "part": "text",
           "result": "PASS"
         },
         {
@@ -925,6 +985,7 @@
           "background": "#f2efe7",
           "ratio": 15.26,
           "kind": "text",
+          "part": "text",
           "result": "PASS"
         }
       ],
@@ -967,6 +1028,7 @@
           "background": "#202421",
           "ratio": 13.68,
           "kind": "text",
+          "part": "text",
           "result": "PASS"
         },
         {
@@ -977,6 +1039,7 @@
           "background": "#171a18",
           "ratio": 15.26,
           "kind": "large-text",
+          "part": "text",
           "result": "PASS"
         },
         {
@@ -987,6 +1050,7 @@
           "background": "#171a18",
           "ratio": 13.29,
           "kind": "text",
+          "part": "text",
           "result": "PASS"
         },
         {
@@ -997,6 +1061,7 @@
           "background": "#171a18",
           "ratio": 15.26,
           "kind": "text",
+          "part": "text",
           "result": "PASS"
         },
         {
@@ -1007,6 +1072,7 @@
           "background": "#171a18",
           "ratio": 15.26,
           "kind": "text",
+          "part": "text",
           "result": "PASS"
         },
         {
@@ -1017,6 +1083,7 @@
           "background": "#f2efe7",
           "ratio": 15.26,
           "kind": "text",
+          "part": "text",
           "result": "PASS"
         },
         {
@@ -1027,6 +1094,7 @@
           "background": "#171a18",
           "ratio": 15.26,
           "kind": "text",
+          "part": "text",
           "result": "PASS"
         }
       ],
@@ -1069,6 +1137,7 @@
           "background": "#202421",
           "ratio": 13.68,
           "kind": "text",
+          "part": "text",
           "result": "PASS"
         },
         {
@@ -1079,6 +1148,7 @@
           "background": "#171a18",
           "ratio": 15.26,
           "kind": "large-text",
+          "part": "text",
           "result": "PASS"
         },
         {
@@ -1089,6 +1159,7 @@
           "background": "#171a18",
           "ratio": 13.29,
           "kind": "text",
+          "part": "text",
           "result": "PASS"
         },
         {
@@ -1099,6 +1170,7 @@
           "background": "#171a18",
           "ratio": 15.26,
           "kind": "text",
+          "part": "text",
           "result": "PASS"
         },
         {
@@ -1109,6 +1181,7 @@
           "background": "#171a18",
           "ratio": 15.26,
           "kind": "text",
+          "part": "text",
           "result": "PASS"
         },
         {
@@ -1119,6 +1192,7 @@
           "background": "#171a18",
           "ratio": 15.26,
           "kind": "text",
+          "part": "text",
           "result": "PASS"
         },
         {
@@ -1129,6 +1203,7 @@
           "background": "#f2efe7",
           "ratio": 15.26,
           "kind": "text",
+          "part": "text",
           "result": "PASS"
         },
         {
@@ -1139,6 +1214,7 @@
           "background": "#171a18",
           "ratio": 15.26,
           "kind": "text",
+          "part": "text",
           "result": "PASS"
         }
       ],
@@ -1181,6 +1257,7 @@
           "background": "#202421",
           "ratio": 13.68,
           "kind": "text",
+          "part": "text",
           "result": "PASS"
         },
         {
@@ -1191,6 +1268,7 @@
           "background": "#171a18",
           "ratio": 15.26,
           "kind": "large-text",
+          "part": "text",
           "result": "PASS"
         },
         {
@@ -1201,6 +1279,7 @@
           "background": "#171a18",
           "ratio": 13.29,
           "kind": "text",
+          "part": "text",
           "result": "PASS"
         },
         {
@@ -1211,6 +1290,7 @@
           "background": "#171a18",
           "ratio": 15.26,
           "kind": "text",
+          "part": "text",
           "result": "PASS"
         },
         {
@@ -1221,6 +1301,7 @@
           "background": "#202421",
           "ratio": 13.68,
           "kind": "text",
+          "part": "text",
           "result": "PASS"
         },
         {
@@ -1231,6 +1312,7 @@
           "background": "#171a18",
           "ratio": 15.26,
           "kind": "text",
+          "part": "text",
           "result": "PASS"
         },
         {
@@ -1241,6 +1323,7 @@
           "background": "#2a2520",
           "ratio": 13.21,
           "kind": "text",
+          "part": "text",
           "result": "PASS"
         },
         {
@@ -1251,6 +1334,7 @@
           "background": "#2a2520",
           "ratio": 13.21,
           "kind": "text",
+          "part": "text",
           "result": "PASS"
         },
         {
@@ -1261,6 +1345,7 @@
           "background": "#171a18",
           "ratio": 15.26,
           "kind": "text",
+          "part": "text",
           "result": "PASS"
         }
       ],
@@ -1303,6 +1388,7 @@
           "background": "#f8f6f1",
           "ratio": 14.56,
           "kind": "text",
+          "part": "text",
           "result": "PASS"
         },
         {
@@ -1313,6 +1399,7 @@
           "background": "#f2efe7",
           "ratio": 13.68,
           "kind": "large-text",
+          "part": "text",
           "result": "PASS"
         },
         {
@@ -1323,6 +1410,7 @@
           "background": "#f2efe7",
           "ratio": 4.6,
           "kind": "text",
+          "part": "text",
           "result": "PASS"
         },
         {
@@ -1333,6 +1421,7 @@
           "background": "#f2efe7",
           "ratio": 15.26,
           "kind": "text",
+          "part": "text",
           "result": "PASS"
         },
         {
@@ -1343,6 +1432,7 @@
           "background": "#f2efe7",
           "ratio": 15.26,
           "kind": "text",
+          "part": "text",
           "result": "PASS"
         },
         {
@@ -1353,6 +1443,7 @@
           "background": "#f2efe7",
           "ratio": 15.26,
           "kind": "text",
+          "part": "text",
           "result": "PASS"
         },
         {
@@ -1363,6 +1454,8 @@
           "background": "#f2efe7",
           "ratio": 15.26,
           "kind": "non-text",
+          "part": "focus-indicator",
+          "source": "box-shadow (box-shadow ring (5px spread))",
           "result": "PASS"
         }
       ],
@@ -1405,6 +1498,7 @@
           "background": "#202421",
           "ratio": 13.68,
           "kind": "text",
+          "part": "text",
           "result": "PASS"
         },
         {
@@ -1415,6 +1509,7 @@
           "background": "#171a18",
           "ratio": 15.26,
           "kind": "large-text",
+          "part": "text",
           "result": "PASS"
         },
         {
@@ -1425,6 +1520,7 @@
           "background": "#171a18",
           "ratio": 13.29,
           "kind": "text",
+          "part": "text",
           "result": "PASS"
         },
         {
@@ -1435,6 +1531,7 @@
           "background": "#171a18",
           "ratio": 15.26,
           "kind": "text",
+          "part": "text",
           "result": "PASS"
         },
         {
@@ -1445,6 +1542,7 @@
           "background": "#171a18",
           "ratio": 15.26,
           "kind": "text",
+          "part": "text",
           "result": "PASS"
         },
         {
@@ -1455,6 +1553,7 @@
           "background": "#171a18",
           "ratio": 15.26,
           "kind": "text",
+          "part": "text",
           "result": "PASS"
         },
         {
@@ -1465,6 +1564,8 @@
           "background": "#171a18",
           "ratio": 15.26,
           "kind": "non-text",
+          "part": "focus-indicator",
+          "source": "box-shadow (box-shadow ring (5px spread))",
           "result": "PASS"
         }
       ],
@@ -1482,6 +1583,9 @@
         "zoom": 200,
         "focus": false,
         "condition": "none",
+        "zoomMethod": "device-pixel-ratio",
+        "layoutViewport": 640,
+        "devicePixelRatio": 2,
         "screenshot": {
           "path": "captures/assessment-default-light-1280-zoom200.png",
           "sha256": "b44b5fc0966e7a94ac9de1acda4fff923ed4fb841f01e48be0807f779f2a1efd"
@@ -1536,37 +1640,6 @@
     {
       "reached": true,
       "capture": {
-        "id": "assessment-default-light-1280-grayscale",
-        "surface": "assessment",
-        "state": "default",
-        "mode": "light",
-        "viewport": 1280,
-        "zoom": 100,
-        "focus": false,
-        "condition": "grayscale",
-        "screenshot": {
-          "path": "captures/assessment-default-light-1280-grayscale.png",
-          "sha256": "203f7e596c58821775e7e5db143dcada4955e9058cc9f6047409ed016ab00925"
-        }
-      },
-      "rule": "PVD-E07",
-      "focused": null,
-      "environment": {
-        "brand": "echelon",
-        "theme": null,
-        "innerWidth": 1280,
-        "devicePixelRatio": 1,
-        "prefersDark": false,
-        "forcedColors": false,
-        "url": "/web/index.html"
-      },
-      "contrast": [],
-      "unmeasured": [],
-      "consoleErrors": []
-    },
-    {
-      "reached": true,
-      "capture": {
         "id": "assessment-success-light-1280-grayscale",
         "surface": "assessment",
         "state": "success",
@@ -1578,37 +1651,6 @@
         "screenshot": {
           "path": "captures/assessment-success-light-1280-grayscale.png",
           "sha256": "0ad2160b6aa1c14a13cbf64f7f76e6b5f62b628157eefa787d520bdf2e4c6029"
-        }
-      },
-      "rule": "PVD-E07",
-      "focused": null,
-      "environment": {
-        "brand": "echelon",
-        "theme": null,
-        "innerWidth": 1280,
-        "devicePixelRatio": 1,
-        "prefersDark": false,
-        "forcedColors": false,
-        "url": "/web/index.html"
-      },
-      "contrast": [],
-      "unmeasured": [],
-      "consoleErrors": []
-    },
-    {
-      "reached": true,
-      "capture": {
-        "id": "assessment-default-light-1280-protan",
-        "surface": "assessment",
-        "state": "default",
-        "mode": "light",
-        "viewport": 1280,
-        "zoom": 100,
-        "focus": false,
-        "condition": "protan",
-        "screenshot": {
-          "path": "captures/assessment-default-light-1280-protan.png",
-          "sha256": "76d1ca07ab86fa1c441233c810df9047cb07f60d8b48f8eae418899e785993db"
         }
       },
       "rule": "PVD-E07",
@@ -1660,37 +1702,6 @@
     {
       "reached": true,
       "capture": {
-        "id": "assessment-default-light-1280-deutan",
-        "surface": "assessment",
-        "state": "default",
-        "mode": "light",
-        "viewport": 1280,
-        "zoom": 100,
-        "focus": false,
-        "condition": "deutan",
-        "screenshot": {
-          "path": "captures/assessment-default-light-1280-deutan.png",
-          "sha256": "709d08529d852e3843980755164102fb7932b2204152d9eb7f144057234d59fc"
-        }
-      },
-      "rule": "PVD-E07",
-      "focused": null,
-      "environment": {
-        "brand": "echelon",
-        "theme": null,
-        "innerWidth": 1280,
-        "devicePixelRatio": 1,
-        "prefersDark": false,
-        "forcedColors": false,
-        "url": "/web/index.html"
-      },
-      "contrast": [],
-      "unmeasured": [],
-      "consoleErrors": []
-    },
-    {
-      "reached": true,
-      "capture": {
         "id": "assessment-success-light-1280-deutan",
         "surface": "assessment",
         "state": "success",
@@ -1702,37 +1713,6 @@
         "screenshot": {
           "path": "captures/assessment-success-light-1280-deutan.png",
           "sha256": "13f169abb50c2ba654b6c5d7ffebf31cc0de847d63d570bddfa8e349e5170cdb"
-        }
-      },
-      "rule": "PVD-E07",
-      "focused": null,
-      "environment": {
-        "brand": "echelon",
-        "theme": null,
-        "innerWidth": 1280,
-        "devicePixelRatio": 1,
-        "prefersDark": false,
-        "forcedColors": false,
-        "url": "/web/index.html"
-      },
-      "contrast": [],
-      "unmeasured": [],
-      "consoleErrors": []
-    },
-    {
-      "reached": true,
-      "capture": {
-        "id": "assessment-default-light-1280-tritan",
-        "surface": "assessment",
-        "state": "default",
-        "mode": "light",
-        "viewport": 1280,
-        "zoom": 100,
-        "focus": false,
-        "condition": "tritan",
-        "screenshot": {
-          "path": "captures/assessment-default-light-1280-tritan.png",
-          "sha256": "84f2400c866cde37243d4304a3ef685279d403247d75d42bd1f00d35b4229f58"
         }
       },
       "rule": "PVD-E07",
@@ -1817,6 +1797,7 @@
           "background": "#f8f6f1",
           "ratio": 14.56,
           "kind": "text",
+          "part": "text",
           "result": "PASS"
         },
         {
@@ -1827,6 +1808,7 @@
           "background": "#f2efe7",
           "ratio": 13.68,
           "kind": "large-text",
+          "part": "text",
           "result": "PASS"
         },
         {
@@ -1837,6 +1819,7 @@
           "background": "#f2efe7",
           "ratio": 4.6,
           "kind": "text",
+          "part": "text",
           "result": "PASS"
         },
         {
@@ -1847,6 +1830,7 @@
           "background": "#f8f6f1",
           "ratio": 14.56,
           "kind": "large-text",
+          "part": "text",
           "result": "PASS"
         },
         {
@@ -1857,6 +1841,7 @@
           "background": "#f8f6f1",
           "ratio": 14.56,
           "kind": "large-text",
+          "part": "text",
           "result": "PASS"
         },
         {
@@ -1867,6 +1852,7 @@
           "background": "#f2efe7",
           "ratio": 15.26,
           "kind": "text",
+          "part": "text",
           "result": "PASS"
         },
         {
@@ -1877,6 +1863,7 @@
           "background": "#905831",
           "ratio": 5.36,
           "kind": "text",
+          "part": "text",
           "result": "PASS"
         }
       ],
@@ -1919,6 +1906,7 @@
           "background": "#f8f6f1",
           "ratio": 14.56,
           "kind": "text",
+          "part": "text",
           "result": "PASS"
         },
         {
@@ -1929,6 +1917,7 @@
           "background": "#f2efe7",
           "ratio": 13.68,
           "kind": "large-text",
+          "part": "text",
           "result": "PASS"
         },
         {
@@ -1939,6 +1928,7 @@
           "background": "#f2efe7",
           "ratio": 4.6,
           "kind": "text",
+          "part": "text",
           "result": "PASS"
         },
         {
@@ -1949,6 +1939,7 @@
           "background": "#f8f6f1",
           "ratio": 14.56,
           "kind": "large-text",
+          "part": "text",
           "result": "PASS"
         },
         {
@@ -1959,6 +1950,7 @@
           "background": "#f8f6f1",
           "ratio": 14.56,
           "kind": "large-text",
+          "part": "text",
           "result": "PASS"
         },
         {
@@ -1969,6 +1961,7 @@
           "background": "#f2efe7",
           "ratio": 15.26,
           "kind": "text",
+          "part": "text",
           "result": "PASS"
         },
         {
@@ -1979,6 +1972,7 @@
           "background": "#905831",
           "ratio": 5.36,
           "kind": "text",
+          "part": "text",
           "result": "PASS"
         }
       ],
@@ -2021,6 +2015,7 @@
           "background": "#202421",
           "ratio": 13.68,
           "kind": "text",
+          "part": "text",
           "result": "PASS"
         },
         {
@@ -2031,6 +2026,7 @@
           "background": "#171a18",
           "ratio": 15.26,
           "kind": "large-text",
+          "part": "text",
           "result": "PASS"
         },
         {
@@ -2041,6 +2037,7 @@
           "background": "#171a18",
           "ratio": 13.29,
           "kind": "text",
+          "part": "text",
           "result": "PASS"
         },
         {
@@ -2051,6 +2048,7 @@
           "background": "#202421",
           "ratio": 13.68,
           "kind": "large-text",
+          "part": "text",
           "result": "PASS"
         },
         {
@@ -2061,6 +2059,7 @@
           "background": "#202421",
           "ratio": 13.68,
           "kind": "large-text",
+          "part": "text",
           "result": "PASS"
         },
         {
@@ -2071,6 +2070,7 @@
           "background": "#171a18",
           "ratio": 15.26,
           "kind": "text",
+          "part": "text",
           "result": "PASS"
         },
         {
@@ -2081,6 +2081,7 @@
           "background": "#c9a07f",
           "ratio": 7.36,
           "kind": "text",
+          "part": "text",
           "result": "PASS"
         }
       ],
@@ -2123,6 +2124,7 @@
           "background": "#202421",
           "ratio": 13.68,
           "kind": "text",
+          "part": "text",
           "result": "PASS"
         },
         {
@@ -2133,6 +2135,7 @@
           "background": "#171a18",
           "ratio": 15.26,
           "kind": "large-text",
+          "part": "text",
           "result": "PASS"
         },
         {
@@ -2143,6 +2146,7 @@
           "background": "#171a18",
           "ratio": 13.29,
           "kind": "text",
+          "part": "text",
           "result": "PASS"
         },
         {
@@ -2153,6 +2157,7 @@
           "background": "#202421",
           "ratio": 13.68,
           "kind": "large-text",
+          "part": "text",
           "result": "PASS"
         },
         {
@@ -2163,6 +2168,7 @@
           "background": "#202421",
           "ratio": 13.68,
           "kind": "large-text",
+          "part": "text",
           "result": "PASS"
         },
         {
@@ -2173,6 +2179,7 @@
           "background": "#171a18",
           "ratio": 15.26,
           "kind": "text",
+          "part": "text",
           "result": "PASS"
         },
         {
@@ -2183,6 +2190,7 @@
           "background": "#c9a07f",
           "ratio": 7.36,
           "kind": "text",
+          "part": "text",
           "result": "PASS"
         }
       ],
@@ -2225,6 +2233,7 @@
           "background": "#f8f6f1",
           "ratio": 14.56,
           "kind": "text",
+          "part": "text",
           "result": "PASS"
         },
         {
@@ -2235,6 +2244,7 @@
           "background": "#f2efe7",
           "ratio": 13.68,
           "kind": "large-text",
+          "part": "text",
           "result": "PASS"
         },
         {
@@ -2245,6 +2255,7 @@
           "background": "#f2efe7",
           "ratio": 4.6,
           "kind": "text",
+          "part": "text",
           "result": "PASS"
         },
         {
@@ -2255,6 +2266,7 @@
           "background": "#f8f6f1",
           "ratio": 14.56,
           "kind": "large-text",
+          "part": "text",
           "result": "PASS"
         },
         {
@@ -2265,6 +2277,7 @@
           "background": "#f8f6f1",
           "ratio": 14.56,
           "kind": "large-text",
+          "part": "text",
           "result": "PASS"
         },
         {
@@ -2275,6 +2288,7 @@
           "background": "#f2efe7",
           "ratio": 15.26,
           "kind": "text",
+          "part": "text",
           "result": "PASS"
         },
         {
@@ -2285,6 +2299,7 @@
           "background": "#905831",
           "ratio": 5.36,
           "kind": "text",
+          "part": "text",
           "result": "PASS"
         }
       ],
@@ -2327,6 +2342,7 @@
           "background": "#f8f6f1",
           "ratio": 14.56,
           "kind": "text",
+          "part": "text",
           "result": "PASS"
         },
         {
@@ -2337,6 +2353,7 @@
           "background": "#f2efe7",
           "ratio": 13.68,
           "kind": "large-text",
+          "part": "text",
           "result": "PASS"
         },
         {
@@ -2347,6 +2364,7 @@
           "background": "#f2efe7",
           "ratio": 4.6,
           "kind": "text",
+          "part": "text",
           "result": "PASS"
         },
         {
@@ -2357,6 +2375,7 @@
           "background": "#f8f6f1",
           "ratio": 14.56,
           "kind": "large-text",
+          "part": "text",
           "result": "PASS"
         },
         {
@@ -2367,6 +2386,7 @@
           "background": "#f8f6f1",
           "ratio": 14.56,
           "kind": "large-text",
+          "part": "text",
           "result": "PASS"
         },
         {
@@ -2377,6 +2397,7 @@
           "background": "#f2efe7",
           "ratio": 15.26,
           "kind": "text",
+          "part": "text",
           "result": "PASS"
         },
         {
@@ -2387,6 +2408,7 @@
           "background": "#905831",
           "ratio": 5.36,
           "kind": "text",
+          "part": "text",
           "result": "PASS"
         }
       ],
@@ -2429,6 +2451,7 @@
           "background": "#f8f6f1",
           "ratio": 14.56,
           "kind": "text",
+          "part": "text",
           "result": "PASS"
         },
         {
@@ -2439,6 +2462,7 @@
           "background": "#f2efe7",
           "ratio": 13.68,
           "kind": "large-text",
+          "part": "text",
           "result": "PASS"
         },
         {
@@ -2449,6 +2473,7 @@
           "background": "#f2efe7",
           "ratio": 4.6,
           "kind": "text",
+          "part": "text",
           "result": "PASS"
         }
       ],
@@ -2491,6 +2516,7 @@
           "background": "#f8f6f1",
           "ratio": 14.56,
           "kind": "text",
+          "part": "text",
           "result": "PASS"
         },
         {
@@ -2501,6 +2527,7 @@
           "background": "#f2efe7",
           "ratio": 13.68,
           "kind": "large-text",
+          "part": "text",
           "result": "PASS"
         },
         {
@@ -2511,6 +2538,7 @@
           "background": "#f2efe7",
           "ratio": 4.6,
           "kind": "text",
+          "part": "text",
           "result": "PASS"
         },
         {
@@ -2521,6 +2549,7 @@
           "background": "#f8f6f1",
           "ratio": 14.56,
           "kind": "large-text",
+          "part": "text",
           "result": "PASS"
         },
         {
@@ -2531,6 +2560,7 @@
           "background": "#f8f6f1",
           "ratio": 14.56,
           "kind": "large-text",
+          "part": "text",
           "result": "PASS"
         },
         {
@@ -2541,6 +2571,7 @@
           "background": "#f8f6f1",
           "ratio": 4.89,
           "kind": "text",
+          "part": "text",
           "result": "PASS"
         },
         {
@@ -2551,6 +2582,7 @@
           "background": "#f2efe7",
           "ratio": 15.26,
           "kind": "text",
+          "part": "text",
           "result": "PASS"
         },
         {
@@ -2561,6 +2593,7 @@
           "background": "#f2efe7",
           "ratio": 15.26,
           "kind": "text",
+          "part": "text",
           "result": "PASS"
         },
         {
@@ -2571,6 +2604,7 @@
           "background": "#905831",
           "ratio": 5.36,
           "kind": "text",
+          "part": "text",
           "result": "PASS"
         }
       ],
@@ -2613,6 +2647,7 @@
           "background": "#f8f6f1",
           "ratio": 14.56,
           "kind": "text",
+          "part": "text",
           "result": "PASS"
         },
         {
@@ -2623,6 +2658,7 @@
           "background": "#f2efe7",
           "ratio": 13.68,
           "kind": "large-text",
+          "part": "text",
           "result": "PASS"
         },
         {
@@ -2633,6 +2669,7 @@
           "background": "#f2efe7",
           "ratio": 4.6,
           "kind": "text",
+          "part": "text",
           "result": "PASS"
         },
         {
@@ -2643,6 +2680,7 @@
           "background": "#f8f6f1",
           "ratio": 14.56,
           "kind": "large-text",
+          "part": "text",
           "result": "PASS"
         },
         {
@@ -2653,6 +2691,7 @@
           "background": "#f8f6f1",
           "ratio": 4.89,
           "kind": "text",
+          "part": "text",
           "result": "PASS"
         },
         {
@@ -2663,6 +2702,7 @@
           "background": "#f8f6f1",
           "ratio": 16.24,
           "kind": "text",
+          "part": "text",
           "result": "PASS"
         },
         {
@@ -2673,6 +2713,7 @@
           "background": "#905831",
           "ratio": 5.36,
           "kind": "text",
+          "part": "text",
           "result": "PASS"
         },
         {
@@ -2683,6 +2724,8 @@
           "background": "#f8f6f1",
           "ratio": 9.83,
           "kind": "non-text",
+          "part": "control-boundary",
+          "source": "border-top-color",
           "result": "PASS"
         }
       ],
@@ -2725,6 +2768,7 @@
           "background": "#202421",
           "ratio": 13.68,
           "kind": "text",
+          "part": "text",
           "result": "PASS"
         },
         {
@@ -2735,6 +2779,7 @@
           "background": "#171a18",
           "ratio": 15.26,
           "kind": "large-text",
+          "part": "text",
           "result": "PASS"
         },
         {
@@ -2745,6 +2790,7 @@
           "background": "#171a18",
           "ratio": 13.29,
           "kind": "text",
+          "part": "text",
           "result": "PASS"
         }
       ],
@@ -2787,6 +2833,7 @@
           "background": "#202421",
           "ratio": 13.68,
           "kind": "text",
+          "part": "text",
           "result": "PASS"
         },
         {
@@ -2797,6 +2844,7 @@
           "background": "#171a18",
           "ratio": 15.26,
           "kind": "large-text",
+          "part": "text",
           "result": "PASS"
         },
         {
@@ -2807,6 +2855,7 @@
           "background": "#171a18",
           "ratio": 13.29,
           "kind": "text",
+          "part": "text",
           "result": "PASS"
         },
         {
@@ -2817,6 +2866,7 @@
           "background": "#202421",
           "ratio": 13.68,
           "kind": "large-text",
+          "part": "text",
           "result": "PASS"
         },
         {
@@ -2827,6 +2877,7 @@
           "background": "#202421",
           "ratio": 13.68,
           "kind": "large-text",
+          "part": "text",
           "result": "PASS"
         },
         {
@@ -2837,6 +2888,7 @@
           "background": "#202421",
           "ratio": 11.91,
           "kind": "text",
+          "part": "text",
           "result": "PASS"
         },
         {
@@ -2847,6 +2899,7 @@
           "background": "#171a18",
           "ratio": 15.26,
           "kind": "text",
+          "part": "text",
           "result": "PASS"
         },
         {
@@ -2857,6 +2910,7 @@
           "background": "#171a18",
           "ratio": 15.26,
           "kind": "text",
+          "part": "text",
           "result": "PASS"
         },
         {
@@ -2867,6 +2921,7 @@
           "background": "#c9a07f",
           "ratio": 7.36,
           "kind": "text",
+          "part": "text",
           "result": "PASS"
         }
       ],
@@ -2909,6 +2964,7 @@
           "background": "#202421",
           "ratio": 13.68,
           "kind": "text",
+          "part": "text",
           "result": "PASS"
         },
         {
@@ -2919,6 +2975,7 @@
           "background": "#171a18",
           "ratio": 15.26,
           "kind": "large-text",
+          "part": "text",
           "result": "PASS"
         },
         {
@@ -2929,6 +2986,7 @@
           "background": "#171a18",
           "ratio": 13.29,
           "kind": "text",
+          "part": "text",
           "result": "PASS"
         },
         {
@@ -2939,6 +2997,7 @@
           "background": "#202421",
           "ratio": 13.68,
           "kind": "large-text",
+          "part": "text",
           "result": "PASS"
         },
         {
@@ -2949,6 +3008,7 @@
           "background": "#202421",
           "ratio": 11.91,
           "kind": "text",
+          "part": "text",
           "result": "PASS"
         },
         {
@@ -2959,6 +3019,7 @@
           "background": "#202421",
           "ratio": 13.68,
           "kind": "text",
+          "part": "text",
           "result": "PASS"
         },
         {
@@ -2969,6 +3030,7 @@
           "background": "#c9a07f",
           "ratio": 7.36,
           "kind": "text",
+          "part": "text",
           "result": "PASS"
         },
         {
@@ -2979,6 +3041,8 @@
           "background": "#202421",
           "ratio": 11.91,
           "kind": "non-text",
+          "part": "control-boundary",
+          "source": "border-top-color",
           "result": "PASS"
         }
       ],
@@ -3021,6 +3085,7 @@
           "background": "#f8f6f1",
           "ratio": 14.56,
           "kind": "text",
+          "part": "text",
           "result": "PASS"
         },
         {
@@ -3031,6 +3096,7 @@
           "background": "#f2efe7",
           "ratio": 13.68,
           "kind": "large-text",
+          "part": "text",
           "result": "PASS"
         },
         {
@@ -3041,6 +3107,7 @@
           "background": "#f2efe7",
           "ratio": 4.6,
           "kind": "text",
+          "part": "text",
           "result": "PASS"
         },
         {
@@ -3051,6 +3118,7 @@
           "background": "#f8f6f1",
           "ratio": 14.56,
           "kind": "large-text",
+          "part": "text",
           "result": "PASS"
         },
         {
@@ -3061,6 +3129,7 @@
           "background": "#f8f6f1",
           "ratio": 14.56,
           "kind": "large-text",
+          "part": "text",
           "result": "PASS"
         },
         {
@@ -3071,6 +3140,7 @@
           "background": "#f2efe7",
           "ratio": 15.26,
           "kind": "text",
+          "part": "text",
           "result": "PASS"
         },
         {
@@ -3081,6 +3151,7 @@
           "background": "#905831",
           "ratio": 5.36,
           "kind": "text",
+          "part": "text",
           "result": "PASS"
         },
         {
@@ -3091,6 +3162,8 @@
           "background": "#f8f6f1",
           "ratio": 16.24,
           "kind": "non-text",
+          "part": "focus-indicator",
+          "source": "box-shadow (box-shadow ring (5px spread))",
           "result": "PASS"
         }
       ],
@@ -3133,6 +3206,7 @@
           "background": "#202421",
           "ratio": 13.68,
           "kind": "text",
+          "part": "text",
           "result": "PASS"
         },
         {
@@ -3143,6 +3217,7 @@
           "background": "#171a18",
           "ratio": 15.26,
           "kind": "large-text",
+          "part": "text",
           "result": "PASS"
         },
         {
@@ -3153,6 +3228,7 @@
           "background": "#171a18",
           "ratio": 13.29,
           "kind": "text",
+          "part": "text",
           "result": "PASS"
         },
         {
@@ -3163,6 +3239,7 @@
           "background": "#202421",
           "ratio": 13.68,
           "kind": "large-text",
+          "part": "text",
           "result": "PASS"
         },
         {
@@ -3173,6 +3250,7 @@
           "background": "#202421",
           "ratio": 13.68,
           "kind": "large-text",
+          "part": "text",
           "result": "PASS"
         },
         {
@@ -3183,6 +3261,7 @@
           "background": "#171a18",
           "ratio": 15.26,
           "kind": "text",
+          "part": "text",
           "result": "PASS"
         },
         {
@@ -3193,6 +3272,7 @@
           "background": "#c9a07f",
           "ratio": 7.36,
           "kind": "text",
+          "part": "text",
           "result": "PASS"
         },
         {
@@ -3203,6 +3283,8 @@
           "background": "#202421",
           "ratio": 13.68,
           "kind": "non-text",
+          "part": "focus-indicator",
+          "source": "box-shadow (box-shadow ring (5px spread))",
           "result": "PASS"
         }
       ],
@@ -3220,6 +3302,9 @@
         "zoom": 200,
         "focus": false,
         "condition": "none",
+        "zoomMethod": "device-pixel-ratio",
+        "layoutViewport": 640,
+        "devicePixelRatio": 2,
         "screenshot": {
           "path": "captures/survey-default-light-1280-zoom200.png",
           "sha256": "81e849bc250d9b317db1bae45fe5467e8dc0f114336bcb4c7ac4278bb919f726"
@@ -3307,6 +3392,7 @@
           "background": "#202421",
           "ratio": 13.68,
           "kind": "text",
+          "part": "text",
           "result": "PASS"
         },
         {
@@ -3317,6 +3403,7 @@
           "background": "#202421",
           "ratio": 9.2,
           "kind": "text",
+          "part": "text",
           "result": "PASS"
         },
         {
@@ -3327,6 +3414,7 @@
           "background": "#202421",
           "ratio": 13.68,
           "kind": "text",
+          "part": "text",
           "result": "PASS"
         },
         {
@@ -3337,6 +3425,7 @@
           "background": "#f2efe7",
           "ratio": 4.6,
           "kind": "text",
+          "part": "text",
           "result": "PASS"
         },
         {
@@ -3347,6 +3436,7 @@
           "background": "#f2efe7",
           "ratio": 13.68,
           "kind": "large-text",
+          "part": "text",
           "result": "PASS"
         },
         {
@@ -3357,6 +3447,7 @@
           "background": "#f2efe7",
           "ratio": 15.26,
           "kind": "text",
+          "part": "text",
           "result": "PASS"
         },
         {
@@ -3367,6 +3458,7 @@
           "background": "#f2efe7",
           "ratio": 13.68,
           "kind": "text",
+          "part": "text",
           "result": "PASS"
         },
         {
@@ -3377,6 +3469,7 @@
           "background": "#f2efe7",
           "ratio": 4.6,
           "kind": "text",
+          "part": "text",
           "result": "PASS"
         },
         {
@@ -3387,6 +3480,7 @@
           "background": "#f8f6f1",
           "ratio": 14.56,
           "kind": "text",
+          "part": "text",
           "result": "PASS"
         },
         {
@@ -3397,6 +3491,7 @@
           "background": "#f8f6f1",
           "ratio": 4.89,
           "kind": "text",
+          "part": "text",
           "result": "PASS"
         },
         {
@@ -3407,6 +3502,7 @@
           "background": "#f8f6f1",
           "ratio": 14.56,
           "kind": "large-text",
+          "part": "text",
           "result": "PASS"
         }
       ],
@@ -3449,6 +3545,7 @@
           "background": "#202421",
           "ratio": 13.68,
           "kind": "text",
+          "part": "text",
           "result": "PASS"
         },
         {
@@ -3459,6 +3556,7 @@
           "background": "#202421",
           "ratio": 9.2,
           "kind": "text",
+          "part": "text",
           "result": "PASS"
         },
         {
@@ -3469,6 +3567,7 @@
           "background": "#202421",
           "ratio": 13.68,
           "kind": "text",
+          "part": "text",
           "result": "PASS"
         },
         {
@@ -3479,6 +3578,7 @@
           "background": "#f2efe7",
           "ratio": 4.6,
           "kind": "text",
+          "part": "text",
           "result": "PASS"
         },
         {
@@ -3489,6 +3589,7 @@
           "background": "#f2efe7",
           "ratio": 13.68,
           "kind": "large-text",
+          "part": "text",
           "result": "PASS"
         },
         {
@@ -3499,6 +3600,7 @@
           "background": "#f2efe7",
           "ratio": 15.26,
           "kind": "text",
+          "part": "text",
           "result": "PASS"
         },
         {
@@ -3509,6 +3611,7 @@
           "background": "#f2efe7",
           "ratio": 13.68,
           "kind": "text",
+          "part": "text",
           "result": "PASS"
         },
         {
@@ -3519,6 +3622,7 @@
           "background": "#f2efe7",
           "ratio": 4.6,
           "kind": "text",
+          "part": "text",
           "result": "PASS"
         },
         {
@@ -3529,6 +3633,7 @@
           "background": "#f8f6f1",
           "ratio": 14.56,
           "kind": "text",
+          "part": "text",
           "result": "PASS"
         },
         {
@@ -3539,6 +3644,7 @@
           "background": "#f8f6f1",
           "ratio": 4.89,
           "kind": "text",
+          "part": "text",
           "result": "PASS"
         },
         {
@@ -3549,6 +3655,7 @@
           "background": "#f8f6f1",
           "ratio": 14.56,
           "kind": "large-text",
+          "part": "text",
           "result": "PASS"
         }
       ],
@@ -3591,6 +3698,7 @@
           "background": "#0f110f",
           "ratio": 16.5,
           "kind": "text",
+          "part": "text",
           "result": "PASS"
         },
         {
@@ -3601,6 +3709,7 @@
           "background": "#0f110f",
           "ratio": 10.75,
           "kind": "text",
+          "part": "text",
           "result": "PASS"
         },
         {
@@ -3611,6 +3720,7 @@
           "background": "#0f110f",
           "ratio": 16.5,
           "kind": "text",
+          "part": "text",
           "result": "PASS"
         },
         {
@@ -3621,6 +3731,7 @@
           "background": "#171a18",
           "ratio": 13.29,
           "kind": "text",
+          "part": "text",
           "result": "PASS"
         },
         {
@@ -3631,6 +3742,7 @@
           "background": "#171a18",
           "ratio": 15.26,
           "kind": "large-text",
+          "part": "text",
           "result": "PASS"
         },
         {
@@ -3641,6 +3753,7 @@
           "background": "#171a18",
           "ratio": 15.26,
           "kind": "text",
+          "part": "text",
           "result": "PASS"
         },
         {
@@ -3651,6 +3764,7 @@
           "background": "#171a18",
           "ratio": 15.26,
           "kind": "text",
+          "part": "text",
           "result": "PASS"
         },
         {
@@ -3661,6 +3775,7 @@
           "background": "#171a18",
           "ratio": 13.29,
           "kind": "text",
+          "part": "text",
           "result": "PASS"
         },
         {
@@ -3671,6 +3786,7 @@
           "background": "#202421",
           "ratio": 13.68,
           "kind": "text",
+          "part": "text",
           "result": "PASS"
         },
         {
@@ -3681,6 +3797,7 @@
           "background": "#202421",
           "ratio": 11.91,
           "kind": "text",
+          "part": "text",
           "result": "PASS"
         },
         {
@@ -3691,6 +3808,7 @@
           "background": "#202421",
           "ratio": 13.68,
           "kind": "large-text",
+          "part": "text",
           "result": "PASS"
         }
       ],
@@ -3733,6 +3851,7 @@
           "background": "#0f110f",
           "ratio": 16.5,
           "kind": "text",
+          "part": "text",
           "result": "PASS"
         },
         {
@@ -3743,6 +3862,7 @@
           "background": "#0f110f",
           "ratio": 10.75,
           "kind": "text",
+          "part": "text",
           "result": "PASS"
         },
         {
@@ -3753,6 +3873,7 @@
           "background": "#0f110f",
           "ratio": 16.5,
           "kind": "text",
+          "part": "text",
           "result": "PASS"
         },
         {
@@ -3763,6 +3884,7 @@
           "background": "#171a18",
           "ratio": 13.29,
           "kind": "text",
+          "part": "text",
           "result": "PASS"
         },
         {
@@ -3773,6 +3895,7 @@
           "background": "#171a18",
           "ratio": 15.26,
           "kind": "large-text",
+          "part": "text",
           "result": "PASS"
         },
         {
@@ -3783,6 +3906,7 @@
           "background": "#171a18",
           "ratio": 15.26,
           "kind": "text",
+          "part": "text",
           "result": "PASS"
         },
         {
@@ -3793,6 +3917,7 @@
           "background": "#171a18",
           "ratio": 15.26,
           "kind": "text",
+          "part": "text",
           "result": "PASS"
         },
         {
@@ -3803,6 +3928,7 @@
           "background": "#171a18",
           "ratio": 13.29,
           "kind": "text",
+          "part": "text",
           "result": "PASS"
         },
         {
@@ -3813,6 +3939,7 @@
           "background": "#202421",
           "ratio": 13.68,
           "kind": "text",
+          "part": "text",
           "result": "PASS"
         },
         {
@@ -3823,6 +3950,7 @@
           "background": "#202421",
           "ratio": 11.91,
           "kind": "text",
+          "part": "text",
           "result": "PASS"
         },
         {
@@ -3833,6 +3961,7 @@
           "background": "#202421",
           "ratio": 13.68,
           "kind": "large-text",
+          "part": "text",
           "result": "PASS"
         }
       ],
@@ -3875,6 +4004,7 @@
           "background": "#202421",
           "ratio": 13.68,
           "kind": "text",
+          "part": "text",
           "result": "PASS"
         },
         {
@@ -3885,6 +4015,7 @@
           "background": "#202421",
           "ratio": 9.2,
           "kind": "text",
+          "part": "text",
           "result": "PASS"
         },
         {
@@ -3895,6 +4026,7 @@
           "background": "#202421",
           "ratio": 13.68,
           "kind": "text",
+          "part": "text",
           "result": "PASS"
         },
         {
@@ -3905,6 +4037,7 @@
           "background": "#f2efe7",
           "ratio": 4.6,
           "kind": "text",
+          "part": "text",
           "result": "PASS"
         },
         {
@@ -3915,6 +4048,7 @@
           "background": "#f2efe7",
           "ratio": 13.68,
           "kind": "large-text",
+          "part": "text",
           "result": "PASS"
         },
         {
@@ -3925,6 +4059,7 @@
           "background": "#f2efe7",
           "ratio": 15.26,
           "kind": "text",
+          "part": "text",
           "result": "PASS"
         },
         {
@@ -3935,6 +4070,7 @@
           "background": "#f2efe7",
           "ratio": 13.68,
           "kind": "text",
+          "part": "text",
           "result": "PASS"
         },
         {
@@ -3945,6 +4081,7 @@
           "background": "#f2efe7",
           "ratio": 4.6,
           "kind": "text",
+          "part": "text",
           "result": "PASS"
         },
         {
@@ -3955,6 +4092,7 @@
           "background": "#f8f6f1",
           "ratio": 14.56,
           "kind": "text",
+          "part": "text",
           "result": "PASS"
         },
         {
@@ -3965,6 +4103,7 @@
           "background": "#f8f6f1",
           "ratio": 4.89,
           "kind": "text",
+          "part": "text",
           "result": "PASS"
         },
         {
@@ -3975,6 +4114,7 @@
           "background": "#f8f6f1",
           "ratio": 14.56,
           "kind": "large-text",
+          "part": "text",
           "result": "PASS"
         }
       ],
@@ -4017,6 +4157,7 @@
           "background": "#202421",
           "ratio": 13.68,
           "kind": "text",
+          "part": "text",
           "result": "PASS"
         },
         {
@@ -4027,6 +4168,7 @@
           "background": "#202421",
           "ratio": 9.2,
           "kind": "text",
+          "part": "text",
           "result": "PASS"
         },
         {
@@ -4037,6 +4179,7 @@
           "background": "#202421",
           "ratio": 13.68,
           "kind": "text",
+          "part": "text",
           "result": "PASS"
         },
         {
@@ -4047,6 +4190,7 @@
           "background": "#f2efe7",
           "ratio": 4.6,
           "kind": "text",
+          "part": "text",
           "result": "PASS"
         },
         {
@@ -4057,6 +4201,7 @@
           "background": "#f2efe7",
           "ratio": 13.68,
           "kind": "large-text",
+          "part": "text",
           "result": "PASS"
         },
         {
@@ -4067,6 +4212,7 @@
           "background": "#f2efe7",
           "ratio": 15.26,
           "kind": "text",
+          "part": "text",
           "result": "PASS"
         },
         {
@@ -4077,6 +4223,7 @@
           "background": "#f2efe7",
           "ratio": 13.68,
           "kind": "text",
+          "part": "text",
           "result": "PASS"
         },
         {
@@ -4087,6 +4234,7 @@
           "background": "#f2efe7",
           "ratio": 4.6,
           "kind": "text",
+          "part": "text",
           "result": "PASS"
         },
         {
@@ -4097,6 +4245,7 @@
           "background": "#f8f6f1",
           "ratio": 14.56,
           "kind": "text",
+          "part": "text",
           "result": "PASS"
         },
         {
@@ -4107,6 +4256,7 @@
           "background": "#f8f6f1",
           "ratio": 4.89,
           "kind": "text",
+          "part": "text",
           "result": "PASS"
         },
         {
@@ -4117,6 +4267,7 @@
           "background": "#f8f6f1",
           "ratio": 14.56,
           "kind": "large-text",
+          "part": "text",
           "result": "PASS"
         }
       ],
@@ -4159,6 +4310,7 @@
           "background": "#202421",
           "ratio": 13.68,
           "kind": "text",
+          "part": "text",
           "result": "PASS"
         },
         {
@@ -4169,6 +4321,7 @@
           "background": "#202421",
           "ratio": 9.2,
           "kind": "text",
+          "part": "text",
           "result": "PASS"
         },
         {
@@ -4179,6 +4332,7 @@
           "background": "#202421",
           "ratio": 13.68,
           "kind": "text",
+          "part": "text",
           "result": "PASS"
         },
         {
@@ -4189,6 +4343,7 @@
           "background": "#f2efe7",
           "ratio": 13.68,
           "kind": "text",
+          "part": "text",
           "result": "PASS"
         },
         {
@@ -4199,6 +4354,7 @@
           "background": "#f2efe7",
           "ratio": 4.6,
           "kind": "text",
+          "part": "text",
           "result": "PASS"
         },
         {
@@ -4209,6 +4365,7 @@
           "background": "#f8f6f1",
           "ratio": 14.56,
           "kind": "text",
+          "part": "text",
           "result": "PASS"
         },
         {
@@ -4219,6 +4376,7 @@
           "background": "#f8f6f1",
           "ratio": 4.89,
           "kind": "text",
+          "part": "text",
           "result": "PASS"
         }
       ],
@@ -4238,7 +4396,7 @@
         "condition": "none",
         "screenshot": {
           "path": "captures/administration-error-light-1280.png",
-          "sha256": "34e527c5b00ac63e95bf290ffedd9cb4b26709e0a09b862a08347762278a3d8b"
+          "sha256": "5b8e54d817ad7c595e06d6e9aad331b5594995cb06349a5baab6e7639e33b0b0"
         }
       },
       "rule": "PVD-E03",
@@ -4261,6 +4419,7 @@
           "background": "#202421",
           "ratio": 13.68,
           "kind": "text",
+          "part": "text",
           "result": "PASS"
         },
         {
@@ -4271,6 +4430,7 @@
           "background": "#202421",
           "ratio": 9.2,
           "kind": "text",
+          "part": "text",
           "result": "PASS"
         },
         {
@@ -4281,6 +4441,7 @@
           "background": "#202421",
           "ratio": 13.68,
           "kind": "text",
+          "part": "text",
           "result": "PASS"
         },
         {
@@ -4291,6 +4452,7 @@
           "background": "#f2efe7",
           "ratio": 4.6,
           "kind": "text",
+          "part": "text",
           "result": "PASS"
         },
         {
@@ -4301,6 +4463,7 @@
           "background": "#f2efe7",
           "ratio": 13.68,
           "kind": "large-text",
+          "part": "text",
           "result": "PASS"
         },
         {
@@ -4311,6 +4474,7 @@
           "background": "#f2efe7",
           "ratio": 15.26,
           "kind": "text",
+          "part": "text",
           "result": "PASS"
         },
         {
@@ -4321,6 +4485,7 @@
           "background": "#f2efe7",
           "ratio": 15.26,
           "kind": "text",
+          "part": "text",
           "result": "PASS"
         },
         {
@@ -4331,6 +4496,7 @@
           "background": "#f2efe7",
           "ratio": 4.6,
           "kind": "text",
+          "part": "text",
           "result": "PASS"
         },
         {
@@ -4341,6 +4507,7 @@
           "background": "#f2efe7",
           "ratio": 13.68,
           "kind": "text",
+          "part": "text",
           "result": "PASS"
         },
         {
@@ -4351,6 +4518,7 @@
           "background": "#f8f6f1",
           "ratio": 14.56,
           "kind": "text",
+          "part": "text",
           "result": "PASS"
         },
         {
@@ -4361,6 +4529,7 @@
           "background": "#f8f6f1",
           "ratio": 16.24,
           "kind": "text",
+          "part": "text",
           "result": "PASS"
         },
         {
@@ -4371,6 +4540,7 @@
           "background": "#ebe7dd",
           "ratio": 8.6,
           "kind": "text",
+          "part": "text",
           "result": "PASS"
         },
         {
@@ -4381,6 +4551,8 @@
           "background": "#f8f6f1",
           "ratio": 9.83,
           "kind": "non-text",
+          "part": "control-boundary",
+          "source": "border-top-color",
           "result": "PASS"
         }
       ],
@@ -4423,6 +4595,7 @@
           "background": "#0f110f",
           "ratio": 16.5,
           "kind": "text",
+          "part": "text",
           "result": "PASS"
         },
         {
@@ -4433,6 +4606,7 @@
           "background": "#0f110f",
           "ratio": 10.75,
           "kind": "text",
+          "part": "text",
           "result": "PASS"
         },
         {
@@ -4443,6 +4617,7 @@
           "background": "#0f110f",
           "ratio": 16.5,
           "kind": "text",
+          "part": "text",
           "result": "PASS"
         },
         {
@@ -4453,6 +4628,7 @@
           "background": "#171a18",
           "ratio": 15.26,
           "kind": "text",
+          "part": "text",
           "result": "PASS"
         },
         {
@@ -4463,6 +4639,7 @@
           "background": "#171a18",
           "ratio": 13.29,
           "kind": "text",
+          "part": "text",
           "result": "PASS"
         },
         {
@@ -4473,6 +4650,7 @@
           "background": "#202421",
           "ratio": 13.68,
           "kind": "text",
+          "part": "text",
           "result": "PASS"
         },
         {
@@ -4483,6 +4661,7 @@
           "background": "#202421",
           "ratio": 11.91,
           "kind": "text",
+          "part": "text",
           "result": "PASS"
         }
       ],
@@ -4502,7 +4681,7 @@
         "condition": "none",
         "screenshot": {
           "path": "captures/administration-error-dark-1280.png",
-          "sha256": "f1f22619d35ee3612622593c6240d8b516086ce80a62f70c1fde82032b33f85d"
+          "sha256": "af2216daa866cfd9e8a38f2f5c22ff751e6ce3f66c1b218c80b32a8fe8342933"
         }
       },
       "rule": "PVD-E03",
@@ -4525,6 +4704,7 @@
           "background": "#0f110f",
           "ratio": 16.5,
           "kind": "text",
+          "part": "text",
           "result": "PASS"
         },
         {
@@ -4535,6 +4715,7 @@
           "background": "#0f110f",
           "ratio": 10.75,
           "kind": "text",
+          "part": "text",
           "result": "PASS"
         },
         {
@@ -4545,6 +4726,7 @@
           "background": "#0f110f",
           "ratio": 16.5,
           "kind": "text",
+          "part": "text",
           "result": "PASS"
         },
         {
@@ -4555,6 +4737,7 @@
           "background": "#171a18",
           "ratio": 13.29,
           "kind": "text",
+          "part": "text",
           "result": "PASS"
         },
         {
@@ -4565,6 +4748,7 @@
           "background": "#171a18",
           "ratio": 15.26,
           "kind": "large-text",
+          "part": "text",
           "result": "PASS"
         },
         {
@@ -4575,6 +4759,7 @@
           "background": "#171a18",
           "ratio": 15.26,
           "kind": "text",
+          "part": "text",
           "result": "PASS"
         },
         {
@@ -4585,6 +4770,7 @@
           "background": "#171a18",
           "ratio": 15.26,
           "kind": "text",
+          "part": "text",
           "result": "PASS"
         },
         {
@@ -4595,6 +4781,7 @@
           "background": "#171a18",
           "ratio": 13.29,
           "kind": "text",
+          "part": "text",
           "result": "PASS"
         },
         {
@@ -4605,6 +4792,7 @@
           "background": "#171a18",
           "ratio": 15.26,
           "kind": "text",
+          "part": "text",
           "result": "PASS"
         },
         {
@@ -4615,6 +4803,7 @@
           "background": "#202421",
           "ratio": 13.68,
           "kind": "text",
+          "part": "text",
           "result": "PASS"
         },
         {
@@ -4625,6 +4814,7 @@
           "background": "#202421",
           "ratio": 13.68,
           "kind": "text",
+          "part": "text",
           "result": "PASS"
         },
         {
@@ -4635,6 +4825,7 @@
           "background": "#121412",
           "ratio": 16.11,
           "kind": "text",
+          "part": "text",
           "result": "PASS"
         },
         {
@@ -4645,6 +4836,8 @@
           "background": "#202421",
           "ratio": 11.91,
           "kind": "non-text",
+          "part": "control-boundary",
+          "source": "border-top-color",
           "result": "PASS"
         }
       ],
@@ -4687,6 +4880,7 @@
           "background": "#202421",
           "ratio": 13.68,
           "kind": "text",
+          "part": "text",
           "result": "PASS"
         },
         {
@@ -4697,6 +4891,7 @@
           "background": "#202421",
           "ratio": 9.2,
           "kind": "text",
+          "part": "text",
           "result": "PASS"
         },
         {
@@ -4707,6 +4902,7 @@
           "background": "#202421",
           "ratio": 13.68,
           "kind": "text",
+          "part": "text",
           "result": "PASS"
         },
         {
@@ -4717,6 +4913,7 @@
           "background": "#f2efe7",
           "ratio": 4.6,
           "kind": "text",
+          "part": "text",
           "result": "PASS"
         },
         {
@@ -4727,6 +4924,7 @@
           "background": "#f2efe7",
           "ratio": 13.68,
           "kind": "large-text",
+          "part": "text",
           "result": "PASS"
         },
         {
@@ -4737,6 +4935,7 @@
           "background": "#f2efe7",
           "ratio": 15.26,
           "kind": "text",
+          "part": "text",
           "result": "PASS"
         },
         {
@@ -4747,6 +4946,7 @@
           "background": "#f2efe7",
           "ratio": 13.68,
           "kind": "text",
+          "part": "text",
           "result": "PASS"
         },
         {
@@ -4757,6 +4957,7 @@
           "background": "#f2efe7",
           "ratio": 4.6,
           "kind": "text",
+          "part": "text",
           "result": "PASS"
         },
         {
@@ -4767,6 +4968,7 @@
           "background": "#f8f6f1",
           "ratio": 14.56,
           "kind": "text",
+          "part": "text",
           "result": "PASS"
         },
         {
@@ -4777,6 +4979,7 @@
           "background": "#f8f6f1",
           "ratio": 4.89,
           "kind": "text",
+          "part": "text",
           "result": "PASS"
         },
         {
@@ -4787,6 +4990,7 @@
           "background": "#f8f6f1",
           "ratio": 14.56,
           "kind": "large-text",
+          "part": "text",
           "result": "PASS"
         },
         {
@@ -4797,6 +5001,8 @@
           "background": "#f2efe7",
           "ratio": 15.26,
           "kind": "non-text",
+          "part": "focus-indicator",
+          "source": "box-shadow (box-shadow ring (5px spread))",
           "result": "PASS"
         }
       ],
@@ -4839,6 +5045,7 @@
           "background": "#0f110f",
           "ratio": 16.5,
           "kind": "text",
+          "part": "text",
           "result": "PASS"
         },
         {
@@ -4849,6 +5056,7 @@
           "background": "#0f110f",
           "ratio": 10.75,
           "kind": "text",
+          "part": "text",
           "result": "PASS"
         },
         {
@@ -4859,6 +5067,7 @@
           "background": "#0f110f",
           "ratio": 16.5,
           "kind": "text",
+          "part": "text",
           "result": "PASS"
         },
         {
@@ -4869,6 +5078,7 @@
           "background": "#171a18",
           "ratio": 13.29,
           "kind": "text",
+          "part": "text",
           "result": "PASS"
         },
         {
@@ -4879,6 +5089,7 @@
           "background": "#171a18",
           "ratio": 15.26,
           "kind": "large-text",
+          "part": "text",
           "result": "PASS"
         },
         {
@@ -4889,6 +5100,7 @@
           "background": "#171a18",
           "ratio": 15.26,
           "kind": "text",
+          "part": "text",
           "result": "PASS"
         },
         {
@@ -4899,6 +5111,7 @@
           "background": "#171a18",
           "ratio": 15.26,
           "kind": "text",
+          "part": "text",
           "result": "PASS"
         },
         {
@@ -4909,6 +5122,7 @@
           "background": "#171a18",
           "ratio": 13.29,
           "kind": "text",
+          "part": "text",
           "result": "PASS"
         },
         {
@@ -4919,6 +5133,7 @@
           "background": "#202421",
           "ratio": 13.68,
           "kind": "text",
+          "part": "text",
           "result": "PASS"
         },
         {
@@ -4929,6 +5144,7 @@
           "background": "#202421",
           "ratio": 11.91,
           "kind": "text",
+          "part": "text",
           "result": "PASS"
         },
         {
@@ -4939,6 +5155,7 @@
           "background": "#202421",
           "ratio": 13.68,
           "kind": "large-text",
+          "part": "text",
           "result": "PASS"
         },
         {
@@ -4949,6 +5166,8 @@
           "background": "#171a18",
           "ratio": 15.26,
           "kind": "non-text",
+          "part": "focus-indicator",
+          "source": "box-shadow (box-shadow ring (5px spread))",
           "result": "PASS"
         }
       ],
@@ -4966,6 +5185,9 @@
         "zoom": 200,
         "focus": false,
         "condition": "none",
+        "zoomMethod": "device-pixel-ratio",
+        "layoutViewport": 640,
+        "devicePixelRatio": 2,
         "screenshot": {
           "path": "captures/administration-default-light-1280-zoom200.png",
           "sha256": "c1f516a1be1beac821d038cc54c16568a04eaa07a1621761313849dd73bfb0cc"
@@ -5020,37 +5242,6 @@
     {
       "reached": true,
       "capture": {
-        "id": "administration-default-light-1280-grayscale",
-        "surface": "administration",
-        "state": "default",
-        "mode": "light",
-        "viewport": 1280,
-        "zoom": 100,
-        "focus": false,
-        "condition": "grayscale",
-        "screenshot": {
-          "path": "captures/administration-default-light-1280-grayscale.png",
-          "sha256": "1a520542a25c83171efd7e2d3a91f7f61812154a5bbf9a7b6fd8b048a406cf5d"
-        }
-      },
-      "rule": "PVD-E07",
-      "focused": null,
-      "environment": {
-        "brand": "echelon",
-        "theme": null,
-        "innerWidth": 1280,
-        "devicePixelRatio": 1,
-        "prefersDark": false,
-        "forcedColors": false,
-        "url": "/web/admin/index.html"
-      },
-      "contrast": [],
-      "unmeasured": [],
-      "consoleErrors": []
-    },
-    {
-      "reached": true,
-      "capture": {
         "id": "administration-error-light-1280-grayscale",
         "surface": "administration",
         "state": "error",
@@ -5061,38 +5252,7 @@
         "condition": "grayscale",
         "screenshot": {
           "path": "captures/administration-error-light-1280-grayscale.png",
-          "sha256": "edf48234581c1dd761551929e0e78863fc8a2bc2010cb377009fe4c9a6dd4aa5"
-        }
-      },
-      "rule": "PVD-E07",
-      "focused": null,
-      "environment": {
-        "brand": "echelon",
-        "theme": null,
-        "innerWidth": 1280,
-        "devicePixelRatio": 1,
-        "prefersDark": false,
-        "forcedColors": false,
-        "url": "/web/admin/index.html"
-      },
-      "contrast": [],
-      "unmeasured": [],
-      "consoleErrors": []
-    },
-    {
-      "reached": true,
-      "capture": {
-        "id": "administration-default-light-1280-protan",
-        "surface": "administration",
-        "state": "default",
-        "mode": "light",
-        "viewport": 1280,
-        "zoom": 100,
-        "focus": false,
-        "condition": "protan",
-        "screenshot": {
-          "path": "captures/administration-default-light-1280-protan.png",
-          "sha256": "b840feb801dfb695c507bf009bce6dc06e62a5af3a884bd15dc73d95a4bb2722"
+          "sha256": "463ffe0d35b9c5234ca68a7dbb4f61ce1095b79e6bbce2f6143145f93650f8cb"
         }
       },
       "rule": "PVD-E07",
@@ -5123,38 +5283,7 @@
         "condition": "protan",
         "screenshot": {
           "path": "captures/administration-error-light-1280-protan.png",
-          "sha256": "2bc983e809dbbb139b65dba7c7afb27833832db16e5d12c135db61171878183b"
-        }
-      },
-      "rule": "PVD-E07",
-      "focused": null,
-      "environment": {
-        "brand": "echelon",
-        "theme": null,
-        "innerWidth": 1280,
-        "devicePixelRatio": 1,
-        "prefersDark": false,
-        "forcedColors": false,
-        "url": "/web/admin/index.html"
-      },
-      "contrast": [],
-      "unmeasured": [],
-      "consoleErrors": []
-    },
-    {
-      "reached": true,
-      "capture": {
-        "id": "administration-default-light-1280-deutan",
-        "surface": "administration",
-        "state": "default",
-        "mode": "light",
-        "viewport": 1280,
-        "zoom": 100,
-        "focus": false,
-        "condition": "deutan",
-        "screenshot": {
-          "path": "captures/administration-default-light-1280-deutan.png",
-          "sha256": "b3d1503b312398aa8477177f0c1803fda3b33bbe8ee3e55b565eaca1399310d8"
+          "sha256": "ddd8a8cabf5e76a6eb56359a7dfdaeb8d43e55ab1e9e13ccc15d731fccedd9d9"
         }
       },
       "rule": "PVD-E07",
@@ -5185,38 +5314,7 @@
         "condition": "deutan",
         "screenshot": {
           "path": "captures/administration-error-light-1280-deutan.png",
-          "sha256": "bb28cdc0731e5c188b098d512b2f53d59865209a63308d49743d25c628327a52"
-        }
-      },
-      "rule": "PVD-E07",
-      "focused": null,
-      "environment": {
-        "brand": "echelon",
-        "theme": null,
-        "innerWidth": 1280,
-        "devicePixelRatio": 1,
-        "prefersDark": false,
-        "forcedColors": false,
-        "url": "/web/admin/index.html"
-      },
-      "contrast": [],
-      "unmeasured": [],
-      "consoleErrors": []
-    },
-    {
-      "reached": true,
-      "capture": {
-        "id": "administration-default-light-1280-tritan",
-        "surface": "administration",
-        "state": "default",
-        "mode": "light",
-        "viewport": 1280,
-        "zoom": 100,
-        "focus": false,
-        "condition": "tritan",
-        "screenshot": {
-          "path": "captures/administration-default-light-1280-tritan.png",
-          "sha256": "f9b1ad30f9efdcbc7063bd87717439f991ce097b3f5bf34a03e424961c969b50"
+          "sha256": "9a5147e2be2da12b002b01b8d75b9c3d941a37b4efac6401a5ed72ee489d636e"
         }
       },
       "rule": "PVD-E07",
@@ -5247,7 +5345,7 @@
         "condition": "tritan",
         "screenshot": {
           "path": "captures/administration-error-light-1280-tritan.png",
-          "sha256": "3d8219f5b3e5600913a6ca94893054eb3567373b9e12e0c634aa70c1f6932709"
+          "sha256": "8f00c46b6d58c3db6a073f7ac7a9fc6c078af64ba65731fdcf464e80ed69b928"
         }
       },
       "rule": "PVD-E07",
