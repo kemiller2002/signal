@@ -1,0 +1,184 @@
+{
+  "format": "ve.visual-decision/0.2",
+  "standardVersion": "0.2.0",
+  "decisionId": "PVD-SIGNAL-2026-0001",
+  "application": {
+    "repository": "kemiller2002/signal",
+    "scope": "Assessment (web/), respondent survey (web/survey/) and administrator console (web/admin/) as built at 20afb0f"
+  },
+  "status": "provisional",
+  "requirements": [
+    "SIGNAL-VIS-001.1",
+    "SIGNAL-VIS-001.2",
+    "SIGNAL-VIS-001.4",
+    "VE-COLOR-001.2"
+  ],
+  "designSystem": {
+    "name": "@echelon-foundry/design-system",
+    "version": "1.0.1",
+    "colorContract": "forma.color-contract/1.0.0",
+    "brand": "echelon (data-forma-brand=\"echelon\", from @echelon-foundry/echelon-theme 1.1.0)",
+    "modes": [
+      "light",
+      "dark"
+    ],
+    "themes": {
+      "light": "Echelon brand light scheme, selected by prefers-color-scheme: light",
+      "dark": "Echelon brand dark scheme, selected by prefers-color-scheme: dark"
+    },
+    "userPreference": "follows-system",
+    "colorSources": [
+      {
+        "id": "forma-color-contract",
+        "kind": "design-system-contract",
+        "package": "@echelon-foundry/design-system",
+        "version": "1.0.1",
+        "variablePrefix": "--forma-color-",
+        "checkedBy": "forma-color validate"
+      },
+      {
+        "id": "echelon-theme",
+        "kind": "theme-package",
+        "package": "@echelon-foundry/echelon-theme",
+        "version": "1.1.0",
+        "variablePrefix": "--echelon-",
+        "checkedBy": "tests/visual/pvd/token-audit.mjs (every reference is defined by the pinned theme's CSS)"
+      }
+    ]
+  },
+  "identity": {
+    "intent": "As built: Signal inherits the Echelon family brand unchanged (warm neutral surfaces, near-black text, one bronze accent) and claims no product colour of its own. Whether that is the intended product identity is the open owner decision SIGNAL-VIS-001.1.",
+    "aestheticFit": "As built: restrained and document-like. An assessment asks people to judge their own practice, so the page avoids colours that could read as a verdict on an answer."
+  },
+  "taskHierarchy": [
+    {
+      "rank": 1,
+      "element": "The current question and its answer scale",
+      "surface": "assessment, survey",
+      "treatment": "Question prompt in the heaviest body weight; the scale as the only bordered group in the question",
+      "reason": "Answering the wrong question, or misreading the scale direction, corrupts the result silently."
+    },
+    {
+      "rank": 2,
+      "element": "A refusal to go on (unanswered required questions)",
+      "surface": "assessment, survey",
+      "treatment": "Bordered notice with an exclamation glyph, a bronze inline-start bar and the reason in body text, placed where the person acted",
+      "reason": "A missed refusal leaves the person believing answers were accepted."
+    },
+    {
+      "rank": 3,
+      "element": "The selected answer",
+      "surface": "assessment, survey",
+      "treatment": "Inverse fill (dark on light, light on dark) of the chosen option; bronze numeral disc",
+      "reason": "A person must be able to confirm what they answered before results or submission, which are final for a survey."
+    },
+    {
+      "rank": 4,
+      "element": "Scores, and a dimension that was not scored",
+      "surface": "assessment",
+      "treatment": "Display numerals per dimension; \"Not scored\" as words in the same position, with the reason in the table's note",
+      "reason": "Reading a missing score as a low score misreports a team."
+    },
+    {
+      "rank": 5,
+      "element": "Submission is final, and the submission link",
+      "surface": "survey",
+      "treatment": "\"Submitted\" heading receiving focus, the link in a dashed read-only field, one filled bronze action (Copy link)",
+      "reason": "The link is the only copy of the answers; losing it loses the response."
+    },
+    {
+      "rank": 6,
+      "element": "Whether the data store can be written",
+      "surface": "administration",
+      "treatment": "Status lines under the dataset name; a bordered notice with exclamation glyph when the store cannot be reached",
+      "reason": "An administrator who believes a change was saved when the store is read-only loses work or publishes nothing."
+    },
+    {
+      "rank": 7,
+      "element": "The current area of the console",
+      "surface": "administration",
+      "treatment": "Navigation link in primary text weight with a bronze bar under (wide) or beside (narrow) it; other areas in secondary text",
+      "reason": "Acting in the wrong area (for example finalising the wrong group) is hard to undo."
+    }
+  ],
+  "semanticStates": [
+    {
+      "id": "refusal",
+      "meaning": "An action was refused and nothing changed",
+      "role": "primary text on page surface, bronze accent bar",
+      "criticality": "critical",
+      "nonColorCues": [
+        "text",
+        "icon",
+        "border",
+        "position"
+      ]
+    },
+    {
+      "id": "store-unreachable",
+      "meaning": "The data store cannot be reached; the console is read-only and what is shown may be out of date",
+      "role": "primary text on page surface, bronze accent bar; secondary text for the status lines",
+      "criticality": "critical",
+      "nonColorCues": [
+        "text",
+        "icon",
+        "border"
+      ]
+    },
+    {
+      "id": "selected-answer",
+      "meaning": "This option is the person's answer",
+      "role": "inverse surface with inverse text",
+      "criticality": "important",
+      "nonColorCues": [
+        "shape",
+        "position"
+      ]
+    },
+    {
+      "id": "not-scored",
+      "meaning": "Too few numeric answers to score the dimension; not a score of zero",
+      "role": "secondary text on raised surface",
+      "criticality": "important",
+      "nonColorCues": [
+        "text",
+        "typography"
+      ]
+    },
+    {
+      "id": "submitted",
+      "meaning": "Answers are final",
+      "role": "heading text on raised surface",
+      "criticality": "important",
+      "nonColorCues": [
+        "text",
+        "position"
+      ]
+    },
+    {
+      "id": "current-area",
+      "meaning": "The console area being shown",
+      "role": "primary text with bronze indicator bar",
+      "criticality": "supporting",
+      "nonColorCues": [
+        "typography",
+        "border",
+        "position"
+      ]
+    }
+  ],
+  "dataColor": {
+    "use": "none",
+    "maximumSeries": 0,
+    "nonColorEncoding": "No chart is rendered on the three surfaces in this scope; scores are numerals and words. Compare and Reports visualisations are outside this record (see unknowns)."
+  },
+  "exceptions": [],
+  "unknowns": [
+    "SIGNAL-VIS-001.1 is not decided: no person has chosen between inheriting the Echelon brand and selecting another supported theme or brand. This record describes what is built; it is not that decision.",
+    "Whether following the system colour scheme with no in-product switch is intended.",
+    "The task hierarchy above was written by an agent from the rendered product. No product owner has confirmed that these are the elements that matter most, or their order.",
+    "Administrator authoring, lifecycle, export/report, Compare and any chart or graph (SIGNAL-VIS-001.2, .4) are not in this scope and have no decision.",
+    "The landing page (web/home/), the pre-runtime start-up screens and print output are not in this scope."
+  ],
+  "rationale": "Drafted by an agent for the Product Visual Decision pilot (visual-engineering WI-0027, signal#125) so that rendered evidence has a decision to be judged against. It records the palette, brand, modes and treatments Signal ships at 20afb0f, and what is unknown. Revised to standard 0.2.0, which adds the declared colour sources. It is provisional (PVD-D03): an agent cannot approve it, and nothing reviewed against it can be accepted until a person approves or replaces it."
+}

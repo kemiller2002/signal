@@ -6,6 +6,8 @@
 | FOUNDATIONS-APPLICABILITY | FOUNDATIONS-APPLICABILITY | complete |  |  |
 | GH-104 | Assess and adopt universal UI layout/action conformance (UI-LAYOUT-INTERACTION@1.0.0) | complete | ui-conformance, visual-engineering | high |
 | GH-113 | Follow-ups on signal#113: CI to green, signed-in administration views exercised against a test-only fake GitHub store, survey questions grouped in fieldsets | complete | ui-conformance, visual-engineering | high |
+| GH-125-PVD-PILOT | GH-125-PVD-PILOT | complete |  |  |
+| GH-125-PVD-REV2 | GH-125-PVD-REV2 | active |  |  |
 | GH-5 | Prepare Signal implementation baseline | abandoned | readiness,bootstrap | high |
 | INGEST-REQS-20261018 | Ingest outstanding Praxis requirement sources | complete | requirements, ingestion | high |
 | LIMEN-0-7-0 | LIMEN-0-7-0 | complete |  |  |
